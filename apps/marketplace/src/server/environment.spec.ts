@@ -22,6 +22,7 @@ describe(readEnvironment, () => {
     expect(readEnvironment({})).toMatchObject({
       port: 4000,
       isDemo: true,
+      isLively: true,
       dataFile: undefined,
       admin: undefined,
       trustProxy: false,
@@ -39,6 +40,8 @@ describe(readEnvironment, () => {
     });
     expect(env.admin?.email).toBe('boss@shop.example');
     expect(env.sessions.length).toBe(7_200_000);
+    // Made-up people have no place among real ones.
+    expect(env.isLively).toBe(false);
     const trusted = env.trustProxy as (address: string, hop: number) => boolean;
     expect([trusted('', 0), trusted('', 1)]).toEqual([true, false]);
   });
