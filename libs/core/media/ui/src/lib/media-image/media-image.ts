@@ -8,6 +8,7 @@ import {
 import {
   Picture,
   PictureSizes,
+  backdropOf,
   focusOf,
   sizesOf,
   srcsetOf,
@@ -40,7 +41,8 @@ import {
   styleUrl: './media-image.scss',
   host: {
     '[style.aspect-ratio]': 'ratio() ?? picture().width / picture().height',
-    '[class.whole]': 'whole()',
+    '[class.whole]': 'whole() || picture().isCutOut',
+    '[style.background]': 'backdrop()',
   },
 })
 export class MediaImage {
@@ -53,6 +55,12 @@ export class MediaImage {
   /** Shows all of it with space around, instead of cutting the edges off. */
   readonly whole = input(false, { transform: booleanAttribute });
 
+  /** A cut-out stands in front of its color, unless the page has a scene for it. */
+  readonly bare = input(false, { transform: booleanAttribute });
+
+  protected readonly backdrop = computed(() =>
+    this.bare() ? 'none' : backdropOf(this.picture()),
+  );
   protected readonly srcset = computed(() => srcsetOf(this.picture()));
   protected readonly sizesText = computed(() =>
     this.srcset() ? sizesOf(this.sizes()) : undefined,
