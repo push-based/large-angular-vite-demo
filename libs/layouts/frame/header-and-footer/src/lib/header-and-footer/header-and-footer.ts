@@ -21,6 +21,8 @@ import { HEADER_AND_FOOTER_OPTIONS } from '../header-and-footer-options';
   host: {
     '[attr.data-width]': 'options().width',
     '[attr.data-navigation]': 'options().navigation',
+    '[attr.data-header-look]': 'options().header',
+    '[attr.data-footer]': 'options().footer',
   },
 })
 export class HeaderAndFooter {

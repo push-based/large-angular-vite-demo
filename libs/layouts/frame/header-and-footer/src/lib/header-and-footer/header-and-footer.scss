@@ -126,3 +126,106 @@ footer {
     padding-block: calc(var(--space) * 12);
   }
 }
+
+/*
+ * A header of glass. Pages that begin with a picture pull it up under it, and
+ * where nobody has scrolled yet nothing separates the two.
+ */
+:host([data-header-look='clear']) {
+  header {
+    border-block-end-color: transparent;
+    background: color-mix(in srgb, var(--color-background) 82%, transparent);
+    backdrop-filter: blur(18px) saturate(1.6);
+  }
+
+  main {
+    --frame-over: 57px;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    header {
+      animation: turns-to-glass linear both;
+      animation-timeline: scroll();
+      animation-range: 0 96px;
+    }
+  }
+}
+
+@keyframes turns-to-glass {
+  from {
+    background: transparent;
+    backdrop-filter: blur(0) saturate(1);
+  }
+}
+
+/* Dark and light change places, also for everything somebody puts in here. */
+:host([data-footer='dark']) footer {
+  --ink: var(--color-text);
+  --paper: var(--color-background);
+
+  border: 0;
+  background: var(--ink);
+  color: color-mix(in srgb, var(--paper) 72%, var(--ink));
+}
+
+:host([data-footer='dark']) footer > * {
+  --color-text: var(--paper);
+  --color-text-muted: color-mix(in srgb, var(--paper) 72%, var(--ink));
+  --color-background: var(--ink);
+  --color-surface: color-mix(in srgb, var(--paper) 10%, var(--ink));
+  --color-border: color-mix(in srgb, var(--paper) 28%, var(--ink));
+  --color-focus: var(--paper);
+}
+
+@media (width >= 48rem) {
+  :host([data-header-look='clear']) {
+    --menu-icon: none;
+
+    header {
+      row-gap: 0;
+      padding-block: calc(var(--space) * 1.5);
+    }
+
+    .brand,
+    nav {
+      flex: 1 0 100%;
+    }
+
+    .sticky ~ .body {
+      --frame-top: 101px;
+    }
+
+    main {
+      --frame-over: 101px;
+    }
+  }
+}
+
+/* With enough room, the menu stands in the middle and the search behind its button. */
+@media (width >= 68rem) {
+  :host([data-header-look='clear']) {
+    --edge: clamp(24px, 3.5vw, 56px);
+
+    header {
+      --header-search: none;
+      --header-search-opener: grid;
+    }
+
+    nav {
+      position: absolute;
+      inset: 0 auto 0 50%;
+      display: grid;
+      align-items: center;
+      translate: -50% 0;
+    }
+
+    .sticky ~ .body {
+      --frame-top: 73px;
+      --frame-edge: var(--edge);
+    }
+
+    main {
+      --frame-over: 73px;
+    }
+  }
+}
