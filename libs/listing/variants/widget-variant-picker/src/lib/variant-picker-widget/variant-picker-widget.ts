@@ -61,7 +61,7 @@ export class VariantPickerWidget {
   private readonly widget = injectWidget<VariantPickerOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(VariantsStore);
-  private readonly chosen = shareWithPage(CHOSEN_VARIANT);
+  protected readonly chosen = shareWithPage(CHOSEN_VARIANT);
   protected readonly listingId = this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'swatches';
   protected readonly options = readVariantPickerOptions(this.widget.options);

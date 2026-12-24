@@ -7,6 +7,28 @@
   "tags": ["layer:app", "type:app"],
   "targets": {
     "build": {
+      "cache": true,
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/dist/apps/marketplace"],
+      "inputs": [
+        "production",
+        "^production",
+        {
+          "externalDependencies": [
+            "vite",
+            "@push-based/vite-plugin-ngp",
+            "@angular/core",
+            "@angular/ssr",
+            "sass"
+          ]
+        }
+      ],
+      "options": {
+        "command": "vite build",
+        "cwd": "apps/marketplace"
+      }
+    },
+    "build-legacy": {
       "executor": "@nx/angular:application",
       "dependsOn": [],
       "outputs": ["{options.outputPath}"],
@@ -58,14 +80,22 @@
         }
       }
     },
-    "build-incremental": {
+    "build-legacy-incremental": {
       "dependsOn": ["^build"],
       "executor": "nx:run-commands",
       "options": {
-        "command": "nx build marketplace --buildLibsFromSource=false --outputStyle=static"
+        "command": "nx build-legacy marketplace --buildLibsFromSource=false --tsConfig=apps/marketplace/tsconfig.app.incremental.json --outputStyle=static"
       }
     },
     "serve": {
+      "continuous": true,
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vite",
+        "cwd": "apps/marketplace"
+      }
+    },
+    "serve-legacy": {
       "continuous": true,
       "readyWhen": {
         "signal": true
@@ -74,30 +104,29 @@
       "defaultConfiguration": "development",
       "configurations": {
         "production": {
-          "buildTarget": "marketplace:build:production"
+          "buildTarget": "marketplace:build-legacy:production"
         },
         "development": {
-          "buildTarget": "marketplace:build:development"
+          "buildTarget": "marketplace:build-legacy:development"
         }
       }
     },
-    "serve-incremental": {
+    "serve-legacy-incremental": {
       "continuous": true,
       "readyWhen": {
         "signal": true
       },
-      "dependsOn": ["^build", "watch-libs"],
+      "dependsOn": ["^build", "watch-libs-legacy"],
       "executor": "@angular/build:dev-server",
       "options": {
-        "buildTarget": "marketplace:build:development,incremental"
+        "buildTarget": "marketplace:build-legacy:development,incremental"
       }
     },
-    "test": {
-      "executor": "@nx/angular:unit-test",
+    "test": {},
+    "test-legacy": {
       "options": {
-        "buildTarget": "marketplace:build:development",
-        "tsConfig": "apps/marketplace/tsconfig.spec.json",
-        "watch": false
+        "buildTarget": "marketplace:build-legacy:development",
+        "tsConfig": "apps/marketplace/tsconfig.spec.json"
       }
     },
     "test-ssr": {
@@ -114,7 +143,7 @@
         "command": "node --test apps/marketplace/browser-tests/start-pages.test.mjs"
       }
     },
-    "watch-libs": {
+    "watch-libs-legacy": {
       "continuous": true,
       "executor": "nx:run-commands",
       "options": {
@@ -126,7 +155,7 @@
       "dependsOn": ["build"],
       "executor": "nx:run-commands",
       "options": {
-        "command": "node dist/apps/marketplace/server/server.mjs"
+        "command": "node dist/apps/marketplace/server/server.js"
       }
     }
   }

@@ -6,6 +6,10 @@
  *
  * It only touches libraries that don't exist yet or say `origin:generated` in their README.
  * The same plan always gives the same code. The texts in it are listed in `texts/`.
+ *
+ * Only the tests listed in `tests.json` are written. The others repeat one of those for
+ * another library, and would only find the same mistake again. A generator that gives a
+ * new kind of test needs one of them on the list.
  */
 import {
   existsSync,
@@ -37,7 +41,12 @@ const KINDS = [
   [/^/, './areas/index.mjs'],
 ];
 
+const testsToWrite = new Set(
+  JSON.parse(readFileSync(new URL('tests.json', import.meta.url), 'utf8')),
+);
+
 let written = 0;
+let leftOut = 0;
 const touched = new Set();
 const skipped = [];
 for (const library of plan.values()) {
@@ -59,6 +68,13 @@ for (const library of plan.values()) {
   }
   rmSync(join(folder, 'src'), { recursive: true, force: true });
   for (const [name, code] of Object.entries(files)) {
+    if (
+      name.endsWith('.spec.ts') &&
+      !testsToWrite.has(`${library.path}/${name}`)
+    ) {
+      leftOut++;
+      continue;
+    }
     const file = join(folder, 'src', name);
     mkdirSync(dirname(file), { recursive: true });
     writeFileSync(file, await tidy(file, code));
@@ -72,7 +88,9 @@ for (const library of plan.values()) {
 }
 
 if (skipped.length) console.log(`No generator yet for ${skipped.join(', ')}`);
-console.log(`${written} libraries generated`);
+console.log(
+  `${written} libraries generated, without ${leftOut} tests that repeat others`,
+);
 // The map can already plan a page that nobody has described yet.
 await writeFirstRows(root).catch(({ message }) =>
   console.warn(`The first rows of lists stay as they are: ${message}`),

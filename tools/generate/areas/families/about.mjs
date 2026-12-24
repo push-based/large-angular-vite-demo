@@ -26,7 +26,7 @@ export function seedOf(at, value) {
  * the domains that know both.
  */
 const SELLER_OF_PAGE = {
-  injects: `  private readonly offered = this.store.listing(() =>
+  injects: `  protected readonly offered = this.store.listing(() =>
     this.widget.context['sellerId'] ? undefined : this.widget.context['listingId'],
   );
   private readonly sellerId = computed(

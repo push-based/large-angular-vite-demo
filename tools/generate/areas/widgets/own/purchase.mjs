@@ -31,7 +31,7 @@ export function buyBox(at) {
     injects: `${base.injects}
   private readonly actions = inject(Actions);
   private readonly chosen = readFromPage(CHOSEN_VARIANT);
-  private readonly howMany = shareWithPage(CHOSEN_QUANTITY);`,
+  protected readonly howMany = shareWithPage(CHOSEN_QUANTITY);`,
     resources: [
       {
         ...listing,
@@ -222,7 +222,8 @@ export function bagSummary(at) {
   const TOTAL = `.total { display: flex; justify-content: space-between; margin: 0; font-size: 1.125rem; }`;
   const change = '{ readonly id: string; readonly quantity: number }';
   return {
-    injects: injectStore(at),
+    // The template reads it.
+    injects: injectStore(at).replace('private', 'protected'),
     resources: [
       {
         name: 'listings',

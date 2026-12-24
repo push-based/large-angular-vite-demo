@@ -70,7 +70,7 @@ export class BuyBoxWidget {
   private readonly actions = inject(Actions);
   private readonly pictures = inject(SharedPictures);
   private readonly chosen = readFromPage(CHOSEN_VARIANT);
-  private readonly howMany = shareWithPage(CHOSEN_QUANTITY);
+  protected readonly howMany = shareWithPage(CHOSEN_QUANTITY);
   private readonly terms = personalSetting(
     inject(PersonalStore),
     'prices',

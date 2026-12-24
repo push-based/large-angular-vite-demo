@@ -47,4 +47,4 @@ Server rendering must keep what is personal out of anything cached for everyone.
 | 2026-12-23 | the same, again     |     10,205 |               4 min 8 s |
 | 2026-12-23 | presets, not copies |      9,211 |              5 min 23 s |
 
-CI hands out different machines, so one build says little: the last row is the median of 10, from 3 min 35 s to 6 min 31 s. The median of 6 builds before it was 6 min 42 s. The build should stay at 5 minutes or more, so no more widgets become presets for now. To measure it again: `gh workflow run ci.yml --ref <branch> -f builds='[1,2,3,4,5,6,7,8,9,10]'`.
+CI hands out different machines, so one build says little: the last row is the median of 10, from 3 min 35 s to 6 min 31 s. The median of 6 builds before it was 6 min 42 s. The build should stay at 5 minutes or more, so no more widgets become presets for now. All of this is the Angular CLI. The app is built [with Vite](migrating-to-vite.md) since, which takes about half as long. To measure the CLI again: `gh workflow run benchmarks.yml --ref <branch> -f what=build -f setups=legacy -f rounds=10`.

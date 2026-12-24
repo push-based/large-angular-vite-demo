@@ -16,7 +16,7 @@ export const CHROME = [
   '/usr/bin/chromium',
 ].find((path) => path && existsSync(path));
 
-export async function openBrowser() {
+export async function openBrowser(flags = []) {
   const profile = mkdtempSync(join(tmpdir(), 'marketplace-'));
   const chrome = spawn(
     CHROME,
@@ -26,6 +26,7 @@ export async function openBrowser() {
       `--user-data-dir=${profile}`,
       '--no-first-run',
       '--hide-scrollbars',
+      ...flags,
       'about:blank',
     ],
     { stdio: ['ignore', 'ignore', 'pipe'] },
@@ -61,6 +62,8 @@ export async function openBrowser() {
       }
     },
     evaluate: tab.evaluate,
+    /** Anything else of https://chromedevtools.github.io/devtools-protocol */
+    send: tab.send,
     screenshot: async (params = {}) =>
       Buffer.from(
         (await tab.send('Page.captureScreenshot', params)).data,

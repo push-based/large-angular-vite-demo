@@ -41,7 +41,7 @@ export class MoreFromThisSellerWidget {
   private readonly widget = injectWidget<MoreFromThisSellerOptions>();
   protected readonly label = this.widget.label;
   private readonly store = inject(SellersStore);
-  private readonly offered = this.store.listing(() =>
+  protected readonly offered = this.store.listing(() =>
     this.widget.context['sellerId']
       ? undefined
       : this.widget.context['listingId'],

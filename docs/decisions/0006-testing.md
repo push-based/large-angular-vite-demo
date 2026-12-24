@@ -1,6 +1,6 @@
 # 6. Test through the DOM, with real collaborators
 
-Status: accepted
+Status: accepted. [29](0029-every-test-once.md) says how many.
 
 ## Context
 

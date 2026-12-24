@@ -1,6 +1,8 @@
 # The generator
 
-Writes the libraries nobody wrote by hand, from [the plan](../map/map.json). `index.mjs` explains how to run it. The code it writes follows [docs/building.md](../../docs/building.md) like any other code: no filler, real behavior, real tests.
+Writes the libraries nobody wrote by hand, from [the plan](../map/map.json). `index.mjs` explains how to run it. The code it writes follows [docs/building.md](../../docs/building.md) like any other code: no filler, real behavior.
+
+It can write tests for all of it, but only writes those in [`tests.json`](tests.json): [every test once](../../docs/decisions/0029-every-test-once.md).
 
 ## Names other libraries rely on
 

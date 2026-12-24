@@ -42,4 +42,4 @@ writeFileSync(
 );
 console.log(`Wrote ${file}. Serve it with:
 
-  MARKETS_DIR=${folder} MARKETS=${market} node dist/apps/marketplace/server/server.mjs`);
+  MARKETS_DIR=${folder} MARKETS=${market} node dist/apps/marketplace/server/server.js`);

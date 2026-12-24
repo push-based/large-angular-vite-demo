@@ -46,7 +46,7 @@ import { BagSummaryPanel } from '../bag-summary-panel/bag-summary-panel';
 export class BagSummaryWidget {
   private readonly widget = injectWidget<BagSummaryOptions>();
   protected readonly label = this.widget.label;
-  private readonly store = inject(BagStore);
+  protected readonly store = inject(BagStore);
   protected readonly design = this.widget.design ?? 'panel';
   protected readonly options = readBagSummaryOptions(this.widget.options);
   protected readonly listings = this.store.listings();

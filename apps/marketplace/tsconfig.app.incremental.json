@@ -1,5 +1,5 @@
-// The app compiled against the libraries' build output instead of their sources, for `nx serve`.
-// `nx build` gets the same mapping from @nx/angular:application.
+// The app compiled against the libraries' build output instead of their sources. Nx can only do
+// that by itself when the app's target has the name of the libraries', and theirs is `build`.
 {
   "extends": "./tsconfig.app.json",
   "compilerOptions": {

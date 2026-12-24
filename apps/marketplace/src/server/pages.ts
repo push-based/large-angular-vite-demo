@@ -13,8 +13,11 @@ export interface PagesOptions {
   ) => Promise<boolean>;
 }
 
-/** With a part of their content in their name, so they never change. */
-const HASHED = /-[A-Z0-9]{8}\.\w+$/;
+/**
+ * With a part of their content in their name, so they never change. Vite's have
+ * small letters too, but a folder of their own.
+ */
+const HASHED = /[\\/]assets[\\/].+-[\w-]{8}\.\w+$|-[A-Z0-9]{8}\.\w+$/;
 
 /**
  * The files of the app, and a page for every other address. Not a plugin of its

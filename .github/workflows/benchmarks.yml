@@ -1,0 +1,121 @@
+name: Benchmarks
+
+# Only by hand: Actions, Benchmarks, Run workflow. Or
+#
+#   gh workflow run benchmarks.yml -f what=build -f rounds=5
+#
+# Measures the setup from before (the Angular CLI) and Vite: see
+# tools/measure/compare.mjs. Each round has a machine of its own, and on each
+# machine the two take turns. The table is in the summary of the run.
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to measure. Everything takes hours, one takes minutes
+        type: choice
+        default: build
+        options:
+          - everything
+          - serve
+          - build
+          - one
+          - test
+          - suite
+          - pools
+          - incremental
+      setups:
+        description: Which setup. Pools has only Vite, incremental only the CLI
+        type: choice
+        default: both
+        options: [both, vite, legacy]
+      rounds:
+        description: How often. One says little, because the machines differ
+        type: number
+        default: 3
+
+run-name: Benchmarks, ${{ inputs.what }}, ${{ inputs.setups }}, ${{ inputs.rounds }} rounds
+
+permissions:
+  contents: read
+
+env:
+  # The same as in ci.yml.
+  VITEST_MAX_WORKERS: 1
+
+jobs:
+  plan:
+    name: Plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      jobs: ${{ steps.jobs.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - id: jobs
+        run: |
+          jobs=$(node tools/measure/jobs.mjs "$WHAT" "$SETUPS" "$ROUNDS")
+          echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
+        env:
+          WHAT: ${{ inputs.what }}
+          SETUPS: ${{ inputs.setups }}
+          ROUNDS: ${{ inputs.rounds }}
+
+  measure:
+    name: ${{ matrix.name }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      # Leaves machines for the checks of other branches.
+      max-parallel: 10
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    env:
+      NODE_OPTIONS: --max-old-space-size=${{ matrix.memory }}
+    steps:
+      # The CLI needs more memory for the whole app than the machine has.
+      - name: More swap
+        run: |
+          sudo fallocate -l 16G /mnt/more-swap
+          sudo chmod 600 /mnt/more-swap
+          sudo mkswap /mnt/more-swap
+          sudo swapon /mnt/more-swap
+          free -g
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      # Whoever goes first would read them from the disk for the other one.
+      - name: Read all files once
+        run: find node_modules apps libs -type f -print0 | xargs -0 -P4 cat > /dev/null
+      - name: Measure
+        run: node tools/measure/compare.mjs ${{ matrix.run }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ${{ matrix.file }}
+          path: |
+            tmp/compare/*.json
+            tmp/compare/*.log
+
+  report:
+    name: Report
+    needs: measure
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - uses: actions/download-artifact@v8
+        with:
+          path: results
+      - run: node tools/measure/compare.mjs report results/*/*.json | tee -a "$GITHUB_STEP_SUMMARY"
