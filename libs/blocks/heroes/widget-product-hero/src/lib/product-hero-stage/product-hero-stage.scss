@@ -1,0 +1,197 @@
+:host {
+  display: block;
+  container-type: inline-size;
+  background: var(--scene, var(--color-surface));
+  /* Always dark: the scene is a light version of its color, also at night. */
+  color: #111113;
+  transition: --scene calc(var(--motion) * 2.5) var(--ease-out);
+}
+.stage {
+  --x: 0;
+  --y: 0;
+  position: relative;
+  display: grid;
+  grid-template: 'words' auto 'things' 1fr 'about' auto / minmax(0, 1fr);
+  overflow: clip;
+  min-block-size: max(var(--hero-height, 0px), 40rem);
+  padding: calc(var(--frame-over, 0px) + var(--space) * 6)
+    max(var(--frame-edge, 0px), calc(var(--space) * 4)) calc(var(--space) * 6);
+  /* A lamp above and a floor below. */
+  background:
+    radial-gradient(60% 55% at 50% 42%, rgb(255 255 255 / 38%), transparent),
+    linear-gradient(transparent 68%, rgb(0 0 0 / 7%));
+}
+.behind {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 50%;
+  margin: 0;
+  color: #fff;
+  font: 900 calc(116cqi / var(--letters)) / 0.8 var(--font-heading);
+  letter-spacing: -0.045em;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0.62;
+  translate: calc(var(--x) * -10px) calc(-62% + var(--y) * -6px);
+  transition: translate 500ms var(--ease-out);
+}
+.things {
+  grid-area: things;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 15rem;
+}
+.thing {
+  grid-area: 1 / 1;
+  inline-size: min(112cqi, 40rem);
+  translate: calc(var(--x) * 14px) calc(var(--y) * 8px);
+  rotate: -7deg;
+  transition:
+    translate calc(var(--motion) * 2.2) var(--ease-out),
+    rotate calc(var(--motion) * 2.6) var(--ease-out),
+    scale calc(var(--motion) * 2.6) var(--ease-out),
+    opacity calc(var(--motion) * 1.2);
+}
+.thing[data-place='next'] {
+  opacity: 0;
+  scale: 0.78;
+  translate: 60cqi 0;
+  rotate: 16deg;
+}
+.thing[data-place='gone'] {
+  opacity: 0;
+  scale: 0.78;
+  translate: -60cqi 0;
+  rotate: -26deg;
+}
+.words {
+  grid-area: words;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: calc(var(--space) * 4);
+  max-inline-size: 26rem;
+}
+h1 {
+  margin: 0;
+  font: 800 clamp(1.75rem, 1.2rem + 2.4cqi, 3rem) / 1 var(--font-heading);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.words p {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.words a {
+  background: #111113;
+  color: #fff;
+}
+.about {
+  grid-area: about;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: calc(var(--space) * 4);
+}
+.name {
+  display: grid;
+  color: inherit;
+  text-decoration: none;
+}
+.name strong {
+  font: 700 1.125rem / 1.25 var(--font-body);
+}
+.name:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.picks {
+  display: flex;
+  align-items: center;
+}
+.pick,
+.play {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.pick::before {
+  content: '';
+  inline-size: 18px;
+  block-size: 18px;
+  border: 2px solid #fff;
+  border-radius: 99px;
+  background: var(--own);
+  transition:
+    inline-size var(--motion) var(--ease-out),
+    scale var(--motion);
+}
+.pick[aria-pressed='true']::before {
+  inline-size: 36px;
+}
+.pick:hover::before {
+  scale: 1.15;
+}
+:focus-visible {
+  outline-color: #111113;
+}
+.arrives {
+  animation: arrives calc(var(--motion) * 2.4) var(--ease-out);
+}
+.leaves {
+  animation: leaves calc(var(--motion) * 1.4) var(--ease-out) forwards;
+}
+.rises {
+  animation: rises calc(var(--motion) * 1.6) var(--ease-out);
+}
+@keyframes arrives {
+  from {
+    opacity: 0;
+    translate: 18cqi -62%;
+  }
+}
+@keyframes leaves {
+  to {
+    opacity: 0;
+    translate: -18cqi -62%;
+  }
+}
+@keyframes rises {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+@container (width >= 60rem) {
+  .stage {
+    grid-template: 'things things' 1fr 'words about' auto / minmax(0, 1fr) auto;
+    padding-block-end: calc(var(--space) * 10);
+  }
+  .things {
+    /* The words stand on the floor beside it. */
+    margin-block-end: -9rem;
+  }
+  .thing {
+    inline-size: min(62cqi, 74rem, 118cqb);
+  }
+  .behind {
+    inset-block-start: 44%;
+  }
+  .about {
+    flex-direction: column;
+    align-items: end;
+    text-align: end;
+  }
+}

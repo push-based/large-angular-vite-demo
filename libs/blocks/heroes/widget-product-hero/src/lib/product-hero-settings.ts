@@ -10,6 +10,8 @@ export const productheroSettings = widgetSettings(readProductHeroOptions, [
     type: 'choice',
     options: toOptions(['most-wanted', 'newest']),
   },
+  { name: 'title', label: 'Title', type: 'text' },
+  { name: 'text', label: 'Text', type: 'text' },
   { name: 'label', label: 'Text of the button', type: 'text' },
   {
     name: 'whenEmpty',

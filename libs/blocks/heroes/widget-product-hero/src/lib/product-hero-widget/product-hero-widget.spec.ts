@@ -7,6 +7,7 @@ import {
   provideHeroesFakes,
 } from '@marketplace/blocks/heroes/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
+import { Listing, listingTitle } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
   listingMother,
@@ -50,12 +51,53 @@ describe(ProductHeroWidget, () => {
       .toBeNull();
   });
 
-  it.each(['single', 'trio'])('says what matters as “%s”', async (design) => {
-    mountProductHero({ design });
+  it.each(['single', 'trio', 'stage'])(
+    'says what matters as “%s”',
+    async (design) => {
+      mountProductHero({ design });
 
-    expect(
-      (await screen.findAllByText(listingMother.list(1)[0].title)).length,
-    ).toBeGreaterThan(0);
+      expect(
+        (await screen.findAllByText(listingMother.list(1)[0].title)).length,
+      ).toBeGreaterThan(0);
+    },
+  );
+
+  it('lets people choose what stands on the stage', async () => {
+    const [first, second] = listingMother.list(2, { status: 'live' });
+    mountProductHero({
+      design: 'stage',
+      options: { title: 'Checked by hand' },
+      seed: {
+        listings: [painted(first, '#c4212b'), painted(second, '#2f55c4')],
+      },
+    });
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: listingTitle(second) }),
+    );
+
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
+      'Checked by hand',
+    );
+    await expect
+      .poll(() => screen.getAllByRole('link', { name: listingTitle(second) }))
+      .not.toHaveLength(0);
+  });
+
+  it('puts each colour on the stage once', async () => {
+    const listings = listingMother
+      .list(3, { status: 'live' })
+      .map((one) => painted(one, '#c4212b'));
+    mountProductHero({ design: 'stage', seed: { listings } });
+
+    await screen.findByRole('group', { name: 'Choose what to look at' });
+    expect(screen.getAllByRole('button', { pressed: true })).toHaveLength(1);
+    expect(screen.queryAllByRole('button', { pressed: false })).toEqual([]);
+  });
+
+  const painted = (listing: Listing, color: string): Listing => ({
+    ...listing,
+    pictures: [{ ...listing.pictures[0], color, isCutOut: true }],
   });
 
   function mountProductHero({
