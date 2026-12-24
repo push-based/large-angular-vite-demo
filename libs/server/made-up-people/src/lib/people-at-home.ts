@@ -95,6 +95,16 @@ export class PeopleAtHome {
       person.id === conversation.startedById
         ? buyerAnswer(facts)
         : sellerAnswer(facts);
+    // Whoever thinks about an answer has read it.
+    if (conversation.unread) {
+      await this.stage.change(
+        market,
+        'conversation',
+        found as Item,
+        { unread: 0 },
+        person,
+      );
+    }
     if (!text) return;
     this.type(market, conversation, person, text);
   }
