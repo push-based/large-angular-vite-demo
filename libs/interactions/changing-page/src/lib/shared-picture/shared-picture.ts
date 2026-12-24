@@ -7,6 +7,8 @@ import {
   input,
   signal,
 } from '@angular/core';
+import { NavigationStart, Router } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Interactions } from '@marketplace/core/interactions/util';
 import { changingPage } from '../changing-page';
 
@@ -20,9 +22,39 @@ export class SharedPictures {
   private readonly waiting = signal<
     readonly { readonly owner: object; readonly id: () => string | undefined }[]
   >([]);
+  /** In the address people leave, or in the one they go to. */
+  private readonly involved = signal<ReadonlySet<string>>(new Set());
 
-  /** The first one on the page wins, until it goes away. */
+  private readonly moves = signal(0);
+  /**
+   * While a page changes. A picture that is replaced now stops the movement, so
+   * whoever has a better one waits.
+   */
+  readonly isMoving = computed(() => this.moves() > 0);
+
+  constructor() {
+    const router = inject(Router);
+    router.events.pipe(takeUntilDestroyed()).subscribe((event) => {
+      if (!(event instanceof NavigationStart)) return;
+      this.involved.set(
+        new Set([...partsOf(router.url), ...partsOf(event.url)]),
+      );
+    });
+  }
+
+  /** Until it is over, however it ends. */
+  moveDuring(movement: Promise<unknown>): void {
+    this.moves.update((moves) => moves + 1);
+    const end = () => this.moves.update((moves) => moves - 1);
+    movement.then(end, end);
+  }
+
+  /**
+   * Only the listing people go to or come from: each picture that takes part
+   * costs the browser a copy. The first one on the page wins, until it goes away.
+   */
   takesPart(owner: object, id: string): boolean {
+    if (!this.involved().has(id)) return false;
     return this.waiting().find((other) => other.id() === id)?.owner === owner;
   }
 
@@ -34,6 +66,13 @@ export class SharedPictures {
       );
   }
 }
+
+/** The ids in an address are among its parts. */
+const partsOf = (url: string) =>
+  decodeURI(url)
+    .replace(/[?#].*/, '')
+    .split('/')
+    .map((part) => part.replaceAll('%3A', ':'));
 
 /**
  * For the picture on a card and the large one on the page it opens. With the
