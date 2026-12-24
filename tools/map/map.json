@@ -12544,6 +12544,12 @@
     },
     {
       "via": "topic",
+      "name": "message.received",
+      "from": "communication/messages",
+      "to": "communication/inbox"
+    },
+    {
+      "via": "topic",
       "name": "question.asked",
       "from": "listing/questions",
       "to": "communication/inbox"
@@ -13517,7 +13523,15 @@
       "purpose": "Reads and changes everything a market has, and decides who may",
       "uses": ["http", "session", "open-market"],
       "core": ["api", "editor", "configuration", "selling"],
-      "entities": ["article", "bid", "guide", "listing", "offer", "order", "payment"]
+      "entities": [
+        "article",
+        "bid",
+        "guide",
+        "listing",
+        "offer",
+        "order",
+        "payment"
+      ]
     },
     {
       "name": "publishing",
