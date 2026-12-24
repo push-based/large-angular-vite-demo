@@ -5,33 +5,35 @@
       intro="New today, close to you, and worth a look."
   /></ng-template>
   <ng-template coreSlot="main">
-    @if (list.hasValue()) {
-      <h2>{{ 'The newest' | text }}</h2>
-      @if (list.value().items.length) {
-        <entity-listing-collection
-          even
-          [label]="'The newest' | text"
-          link="listing/details"
-          [listings]="list.value().items"
+    <section>
+      @if (list.hasValue()) {
+        <h2>{{ 'The newest' | text }}</h2>
+        @if (list.value().items.length) {
+          <entity-listing-collection
+            even
+            [label]="'The newest' | text"
+            link="listing/details"
+            [listings]="list.value().items"
+          />
+        } @else {
+          <ds-empty-state
+            icon="tag"
+            [level]="3"
+            [heading]="'Nothing here yet' | text"
+          >
+            <p>{{ 'What is new shows up here first.' | text }}</p>
+          </ds-empty-state>
+        }
+      } @else if (list.error()) {
+        <core-error-message
+          message="We couldn’t load this page"
+          (retry)="list.reload()"
         />
       } @else {
-        <ds-empty-state
-          icon="tag"
-          [level]="3"
-          [heading]="'Nothing here yet' | text"
-        >
-          <p>{{ 'What is new shows up here first.' | text }}</p>
-        </ds-empty-state>
+        <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
       }
-    } @else if (list.error()) {
-      <core-error-message
-        message="We couldn’t load this page"
-        (retry)="list.reload()"
-      />
-    } @else {
-      <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
-    }
-    <section>
+    </section>
+    <section class="how">
       <h2>{{ 'How it works' | text }}</h2>
       <p>
         {{

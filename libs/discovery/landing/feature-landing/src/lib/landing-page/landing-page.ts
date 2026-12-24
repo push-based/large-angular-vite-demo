@@ -29,20 +29,23 @@ const REQUEST: ListRequest = { pageSize: 6 };
   styles: `
     h2 {
       margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
+      font: 600 var(--text-section) / 1.15 var(--font-heading);
+      letter-spacing: -0.02em;
     }
-    section {
-      display: block;
+    .how {
       margin-block-start: calc(var(--space) * 8);
     }
-    section h2 {
-      margin-block-end: var(--space);
-      font-size: 1.125rem;
+    .how h2 {
+      margin-block-end: calc(var(--space) * 2);
+      font: 600 1rem / 1.4 var(--font-body);
+      letter-spacing: normal;
     }
-    section p {
-      max-inline-size: 65ch;
+    .how p {
+      max-inline-size: 38ch;
       margin: 0;
-      color: var(--color-text-muted);
+      font-size: clamp(1.25rem, 1.05rem + 1vw, 1.75rem);
+      line-height: 1.35;
+      text-wrap: pretty;
     }
   `,
 })

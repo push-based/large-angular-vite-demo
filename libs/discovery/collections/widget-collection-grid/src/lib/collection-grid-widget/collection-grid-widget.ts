@@ -40,7 +40,8 @@ import {
     }
     h2 {
       margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
+      font: 600 var(--text-section) / 1.15 var(--font-heading);
+      letter-spacing: -0.02em;
       text-wrap: balance;
     }
     a[dsLink] {

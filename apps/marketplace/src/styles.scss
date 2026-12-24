@@ -26,6 +26,8 @@
   --space: 4px;
   --font-body: system-ui, sans-serif;
   --font-heading: var(--font-body);
+  /* The headings of the parts of a page. */
+  --text-section: clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem);
   --motion: 200ms;
   /* Fast at first, then it settles. The second one goes a little too far and comes back. */
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
