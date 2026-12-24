@@ -72,6 +72,23 @@ describe(BidHistoryWidget, () => {
     ).toBeGreaterThan(0);
   });
 
+  it('leads to the lot, with the latest bid first', async () => {
+    const bids = [
+      bidMother.build({ id: 'demo:1', placedAt: '2026-03-01T10:00:00Z' }),
+      bidMother.build({
+        id: 'demo:2',
+        placedAt: '2026-03-01T11:00:00Z',
+        listingId: 'demo:7',
+        listingName: 'The old mill',
+      }),
+    ];
+    mountBidHistory({ seed: { bids }, options: { show: 'latest' } });
+
+    await screen.findByRole('link', { name: 'The old mill' });
+    const [first] = screen.getAllByRole('link');
+    expect(first.getAttribute('href')).toContain('listing/details/demo:7');
+  });
+
   function mountBidHistory({
     seed = {
       bids: bidMother.list(4, {

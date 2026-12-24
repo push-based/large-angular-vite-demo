@@ -1,8 +1,8 @@
 import { Component, input } from '@angular/core';
 import {
+  AgoPipe,
   DatePipe,
   MoneyPipe,
-  NumberPipe,
   TextPipe,
 } from '@marketplace/core/localization/ui';
 import { CardLink } from '@marketplace/design-system/card';
@@ -17,6 +17,7 @@ import { BidTitlePipe } from '../bid-title-pipe';
 @Component({
   selector: 'entity-bid-row',
   imports: [
+    AgoPipe,
     BidLabel,
     BidTitlePipe,
     CardLink,
@@ -24,7 +25,6 @@ import { BidTitlePipe } from '../bid-title-pipe';
     Icon,
     MarketLink,
     MoneyPipe,
-    NumberPipe,
     TextPipe,
   ],
   templateUrl: './bid-row.html',

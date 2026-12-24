@@ -1,3 +1,4 @@
+import type { Bid } from '@marketplace/entities/bid/model';
 import { Component, effect, inject, signal } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Arrangement, Each } from '@marketplace/core/layout/ui';
@@ -63,6 +64,13 @@ export class BidHistoryWidget {
     filters: { ...(this.listingId && { listingId: this.listingId }) },
     pageSize: this.options.count,
   }));
+  /** From somewhere else to the lot, and from the lot to all about one bid. */
+  protected linkOf({ id, listingId }: Bid): string {
+    return this.listingId
+      ? `purchase/auctions/${id}`
+      : `listing/details/${listingId}`;
+  }
+
   /** What is there from the start doesn't come in. */
   protected readonly isShown = signal(false);
 

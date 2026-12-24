@@ -9,8 +9,10 @@
 </div>
 <dl>
   <div>
-    <dt>{{ 'Position' | text }}</dt>
-    <dd>{{ bid().position | number }}</dd>
+    <dt>{{ 'Placed' | text }}</dt>
+    <dd>
+      <time [attr.datetime]="bid().placedAt">{{ bid().placedAt | ago }}</time>
+    </dd>
   </div>
   <div>
     <dt>{{ 'Auction ends' | text }}</dt>
