@@ -68,6 +68,11 @@ export const PICKED_FOR_YOU: WidgetPlacement = {
 export const BECAUSE_YOU_LOOKED: WidgetPlacement = {
   widget: 'discovery/recommendations/because-you-looked',
 };
+/** The questions people ask most, and a place to write to the seller. */
+export const ASK_THE_SELLER: WidgetPlacement = {
+  widget: 'communication/messages/contact-seller',
+  design: 'chat',
+};
 export const SEEN_BEFORE: WidgetPlacement = {
   widget: 'discovery/recommendations/recently-viewed',
   design: 'carousel',

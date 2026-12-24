@@ -23,6 +23,7 @@ import {
   SHOPPING,
 } from './module-groups';
 import {
+  ASK_THE_SELLER,
   BECAUSE_YOU_LOOKED,
   DETAILS,
   HOW_IT_WORKS,
@@ -87,6 +88,7 @@ export const farwharf: MarketDefinition = {
       'listing/pricing',
       'listing/location',
       'purchase/offers',
+      'communication/messages',
       'purchase/taxes',
       'purchase/gift-cards',
       // Goods cross borders here: duties, papers and rules of each country.
@@ -209,6 +211,7 @@ export const farwharf: MarketDefinition = {
               'purchase/bag/buy-box',
               'purchase/offers/offer-button',
               'listing/sellers/seller-card',
+              ASK_THE_SELLER,
             ]),
           ],
           main: [
@@ -231,7 +234,9 @@ export const farwharf: MarketDefinition = {
       },
     },
     notifications: [
-      { topic: 'offer.received', show: 'banner' },
+      { topic: 'offer.accepted', show: 'toast' },
+      { topic: 'offer.received', show: 'toast' },
+      { topic: 'message.received', show: 'toast' },
       { topic: 'order.shipped', show: 'toast' },
       { topic: 'search.new-match', show: 'inbox' },
     ],

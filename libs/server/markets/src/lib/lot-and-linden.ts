@@ -8,7 +8,16 @@ import {
   SELLING,
   SHOPPING,
 } from './module-groups';
-import { DETAILS, HOW_IT_WORKS, labelled, section } from './page-parts';
+import {
+  ASK_THE_SELLER,
+  BECAUSE_YOU_LOOKED,
+  DETAILS,
+  HOW_IT_WORKS,
+  LANDING,
+  labelled,
+  section,
+  widget,
+} from './page-parts';
 import { auctionHouse } from './presets';
 
 /** Art under the hammer. */
@@ -50,6 +59,7 @@ export const lotAndLinden: MarketDefinition = {
       'listing/history',
       'purchase/auctions',
       'purchase/escrow',
+      'communication/messages',
     ],
     catalog: {
       art: {
@@ -127,9 +137,36 @@ export const lotAndLinden: MarketDefinition = {
       },
     ],
     pages: {
+      [LANDING]: {
+        slots: {
+          main: [
+            section('stack', ['blocks/listings/listing-carousel']),
+            section('stack', [
+              widget('purchase/auctions/bid-history', {
+                title: 'Under the hammer right now',
+                show: 'latest',
+                count: 6,
+              }),
+            ]),
+            section('stack', ['discovery/events/upcoming-events']),
+            section('stack', [BECAUSE_YOU_LOOKED]),
+            section('stack', ['discovery/categories/category-grid']),
+          ],
+        },
+      },
       [DETAILS]: {
         template: 'split-screen',
         slots: {
+          summary: [
+            section('stack', [
+              'listing/details/key-facts',
+              'purchase/auctions/countdown',
+              { widget: 'purchase/auctions/bid-box', design: 'live' },
+            ]),
+          ],
+          side: [
+            section('stack', ['listing/sellers/seller-card', ASK_THE_SELLER]),
+          ],
           main: [
             section('tabs', [
               labelled('About this lot', 'listing/details/description'),
@@ -142,6 +179,7 @@ export const lotAndLinden: MarketDefinition = {
     },
     notifications: [
       { topic: 'auction.outbid', show: 'banner' },
+      { topic: 'message.received', show: 'toast' },
       { topic: 'order.shipped', show: 'toast' },
     ],
   },
