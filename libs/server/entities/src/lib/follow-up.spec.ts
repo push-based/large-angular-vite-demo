@@ -92,6 +92,39 @@ describe(followUp, () => {
     expect(changes.map(({ item }) => item)).toEqual([listing('demo:many', 3)]);
   });
 
+  it('knows that an offer is paid once somebody ordered it for that', async () => {
+    const euros = (amount: number) => ({ amount, currency: 'EUR' });
+    const offer = {
+      id: 'demo:o1',
+      listingId: 'demo:last',
+      buyerId: ORDER['buyerId'] ?? 'demo:ada',
+      status: 'accepted',
+      amount: euros(80),
+      counterAmount: euros(90),
+    };
+    const order = (price: number) => ({
+      ...ORDER,
+      buyerId: offer.buyerId,
+      lines: [{ listingId: 'demo:last', quantity: 1, price: euros(price) }],
+    });
+
+    const paid = await follow(
+      'order',
+      order(90),
+      { listing: [], offer: [offer] },
+      null,
+    );
+    const other = await follow(
+      'order',
+      order(70),
+      { listing: [], offer: [offer] },
+      null,
+    );
+
+    expect(paid.map(({ item }) => item)).toMatchObject([{ status: 'paid' }]);
+    expect(other).toEqual([]);
+  });
+
   describe('of an article', () => {
     const body = [{ id: 'b1', kind: 'heading', title: 'Hello', level: 2 }];
     const article: Item = {

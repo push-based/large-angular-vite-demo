@@ -3,6 +3,7 @@ import { wordsOfBlocks, countWords } from '@marketplace/core/editor/util';
 import type { Article } from '@marketplace/entities/article/model';
 import type { Bid } from '@marketplace/entities/bid/model';
 import { Guide, canGuideBecome } from '@marketplace/entities/guide/model';
+import { Offer, amountOnTheTable } from '@marketplace/entities/offer/model';
 import { Order, canOrderBecome } from '@marketplace/entities/order/model';
 import { Payment, canPaymentBecome } from '@marketplace/entities/payment/model';
 import type { EntityChange } from './entity-routes';
@@ -68,7 +69,32 @@ async function afterSale(
     });
     changes.push({ ...change, kind: 'listing', item, before });
   }
-  return changes;
+  return [...changes, ...(await payOffers(change))];
+}
+
+/** Whoever pays what both agreed on, doesn't have to do it again. */
+async function payOffers(
+  change: EntityChange,
+): Promise<readonly EntityChange[]> {
+  const { data } = change.market;
+  const { buyerId, lines = [] } = change.item as Item & Partial<Order>;
+  const found = await Promise.all(
+    lines.map(async ({ listingId, price }) => {
+      const filters = {
+        listingId,
+        buyerId: String(buyerId),
+        status: 'accepted',
+      };
+      const offers = await data.all('offer', { filters });
+      return offers.filter(
+        (offer) =>
+          amountOnTheTable(offer as Item & Offer).amount === price?.amount,
+      );
+    }),
+  );
+  return Promise.all(
+    found.flat().map((offer) => move(change, 'offer', offer, 'paid')),
+  );
 }
 
 async function afterOrder(

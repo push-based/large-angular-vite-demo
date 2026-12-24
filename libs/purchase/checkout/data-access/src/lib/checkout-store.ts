@@ -15,10 +15,15 @@ import {
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { Notifications } from '@marketplace/core/notifications/util';
 import { NextStep } from '@marketplace/core/processes/util';
-import { AddressLoader } from '@marketplace/entities/address/data-access';
+import {
+  AddressLoader,
+  AddressRepository,
+} from '@marketplace/entities/address/data-access';
 import { Address } from '@marketplace/entities/address/model';
 import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
+import { OfferLoader } from '@marketplace/entities/offer/data-access';
+import { Offer, amountOnTheTable } from '@marketplace/entities/offer/model';
 import {
   OrderLoader,
   OrderRepository,
@@ -53,6 +58,8 @@ export class CheckoutStore {
   private readonly ordersLoader = inject(OrderLoader);
   private readonly addressesLoader = inject(AddressLoader);
   private readonly listingsLoader = inject(ListingLoader);
+  private readonly offersLoader = inject(OfferLoader);
+  private readonly addressRepository = inject(AddressRepository);
   private readonly repository = inject(OrderRepository);
   private readonly notifications = inject(Notifications);
   private readonly api = inject(ApiClient);
@@ -111,6 +118,30 @@ export class CheckoutStore {
   refresh(): void {
     this.version.update((version) => version + 1);
     this.paymentsStore.refresh();
+  }
+
+  /** Two people agreed on it, and now somebody pays. */
+  offer(id: () => string | undefined): ResourceRef<Offer | undefined> {
+    return this.offersLoader.one(id);
+  }
+
+  /** Orders it for what both agreed on. The backend knows then that the offer is paid. */
+  async payOffer(offer: Offer): Promise<Order> {
+    const { items } = await this.addressRepository.list({ pageSize: 1 });
+    return this.place({
+      buyerId: offer.buyerId,
+      sellerId: offer.sellerId,
+      lines: [
+        {
+          listingId: offer.listingId,
+          listingName: offer.listingName,
+          quantity: 1,
+          price: amountOnTheTable(offer),
+        },
+      ],
+      addressId: items[0]?.id ?? '',
+      deliveryMode: 'parcel',
+    });
   }
 
   addresses(
