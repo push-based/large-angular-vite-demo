@@ -25,6 +25,19 @@ describe(BecauseYouLookedWidget, () => {
     expect(screen.queryByRole('link', { name: 'Stool' })).toBeNull();
   });
 
+  it('goes on with more of its type where the category has only a few', async () => {
+    mountWidget(['demo:chair']);
+
+    await screen.findByRole('heading', { name: /Chair/ });
+    await screen.findByRole('link', { name: 'Shelf' });
+    expect(
+      screen
+        .getAllByRole('link')
+        .map((link) => link.textContent?.trim())
+        .filter((name) => name === 'Stool' || name === 'Shelf'),
+    ).toEqual(['Stool', 'Shelf']);
+  });
+
   it('can be about the last one of another kind', async () => {
     mountWidget(['demo:oak-lamp', 'demo:brass-lamp', 'demo:chair'], {
       options: { about: 2 },
@@ -56,10 +69,11 @@ describe(BecauseYouLookedWidget, () => {
         provideWidget(placed),
         provideRecommendationsFakes({
           listings: [
-            named('Oak lamp', 'demo:lamps'),
-            named('Brass lamp', 'demo:lamps'),
-            named('Chair', 'demo:chairs'),
-            named('Stool', 'demo:chairs'),
+            named('Oak lamp', 'demo:lamps', 'light'),
+            named('Brass lamp', 'demo:lamps', 'light'),
+            named('Chair', 'demo:chairs', 'furniture'),
+            named('Shelf', 'demo:storage', 'furniture'),
+            named('Stool', 'demo:chairs', 'furniture'),
           ],
         }),
         provideRouter([{ path: '**', children: [] }]),
@@ -73,10 +87,11 @@ describe(BecauseYouLookedWidget, () => {
     return fixture.nativeElement;
   }
 
-  const named = (title: string, categoryId: string): Listing =>
+  const named = (title: string, categoryId: string, type: string): Listing =>
     listingMother.build({
       id: `demo:${title.toLowerCase().replace(' ', '-')}`,
       title,
+      type,
       categoryId,
       status: 'live',
     });

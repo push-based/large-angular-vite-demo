@@ -9,6 +9,8 @@ import { rankByInterest } from './rank-by-interest';
 
 /** Enough to choose from, in one request. */
 const CANDIDATES = 60;
+/** Fewer than this in a row look like a mistake. */
+const A_FEW = 5;
 
 /** Listings for one person, and what they were chosen by. */
 export interface Suggestions {
@@ -59,30 +61,35 @@ export class Interests {
     };
   }
 
-  /** Others like one of the things somebody looked at. Nothing while there is no such thing. */
+  /**
+   * Others like one of the things somebody looked at: from its category, and
+   * where that has only a few, more of its type. Nothing while there is no such thing.
+   */
   like(
     subject: () => Listing | undefined,
     count: () => number,
   ): Signal<readonly Listing[]> {
-    const seen = this.seen.list();
-    const found = this.loader.list(() => {
+    const ofCategory = this.unseen(() => {
       const listing = subject();
-      return (
-        listing && {
-          sort: '-favorites',
-          pageSize: CANDIDATES,
-          filters: { status: 'live', categoryId: listing.categoryId },
-        }
-      );
+      return listing && { categoryId: listing.categoryId };
+    });
+    const ofType = this.unseen(() => {
+      const listing = subject();
+      const near = ofCategory();
+      return listing && near && near.length < Math.min(A_FEW, count())
+        ? { type: listing.type }
+        : undefined;
     });
     return computed(() => {
       const listing = subject();
-      const known = seen.hasValue() ? (seen.value() ?? []) : [];
-      const ids = new Set(known.map(({ id }) => id));
-      const others = (
-        found.hasValue() ? (found.value()?.items ?? []) : []
-      ).filter(({ id }) => !ids.has(id));
-      return listing ? rankByInterest(others, [listing], count()) : [];
+      if (!listing) return [];
+      const near = rankByInterest(ofCategory() ?? [], [listing], count());
+      const ids = new Set(near.map(({ id }) => id));
+      const further = (ofType() ?? []).filter(({ id }) => !ids.has(id));
+      return [
+        ...near,
+        ...rankByInterest(further, [listing], count() - near.length),
+      ];
     });
   }
 
@@ -98,6 +105,28 @@ export class Interests {
         ({ categoryId }, index) =>
           all.findIndex((one) => one.categoryId === categoryId) === index,
       );
+    });
+  }
+
+  /** The most liked of those, without what somebody looked at already. */
+  private unseen(
+    filters: () => ListRequest['filters'] | undefined,
+  ): Signal<readonly Listing[] | undefined> {
+    const found = this.loader.list(() => {
+      const chosen = filters();
+      return (
+        chosen && {
+          sort: '-favorites',
+          pageSize: CANDIDATES,
+          filters: { status: 'live', ...chosen },
+        }
+      );
+    });
+    return computed(() => {
+      const seen = new Set(this.seen.ids());
+      return found.hasValue()
+        ? found.value()?.items.filter(({ id }) => !seen.has(id))
+        : undefined;
     });
   }
 }
