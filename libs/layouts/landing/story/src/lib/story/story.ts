@@ -14,6 +14,7 @@ import { STORY_OPTIONS } from '../story-options';
   templateUrl: './story.html',
   styleUrl: './story.scss',
   host: {
+    '[attr.data-start]': 'options().start',
     '[attr.data-rhythm]': 'options().rhythm',
     '[attr.data-extra]': 'options().extra',
   },

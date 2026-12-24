@@ -23,8 +23,11 @@
   padding: var(--gap) var(--edge);
 }
 
-/* A picture at the top goes up to the edge, under a header one can see through. */
-.hero {
+/*
+ * A picture at the top goes up to the edge, under a header one can see through.
+ * It has to be light, or nobody can read the menu.
+ */
+:host([data-start='under']) .hero {
   margin-block-start: calc(var(--frame-over, 0px) * -1);
 }
 
@@ -77,6 +80,9 @@ footer {
     --edge: max(calc(var(--space) * 10), (100% - 1200px) / 2);
   }
   .hero {
+    --hero-height: calc(var(--frame-height, 100dvh) * 0.94);
+  }
+  :host([data-start='under']) .hero {
     --hero-height: calc(
       var(--frame-height, 100dvh) * 0.94 + var(--frame-over, 0px)
     );
