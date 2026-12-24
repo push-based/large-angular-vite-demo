@@ -13,6 +13,7 @@ import {
   DETAILS,
   HOW_IT_WORKS,
   LANDING,
+  RESULTS,
   section,
   sections,
 } from './page-parts';
@@ -105,7 +106,7 @@ export const solestead: MarketDefinition = {
       ...POINTS_PAGES,
       [LANDING]: {
         template: 'story',
-        options: { rhythm: 'close', extra: 'tinted' },
+        options: { start: 'under', rhythm: 'close', extra: 'tinted' },
         slots: {
           hero: [
             section('stack', [
@@ -178,6 +179,9 @@ export const solestead: MarketDefinition = {
           ],
         },
       },
+      [RESULTS]: {
+        options: { summary: 'beside' },
+      },
       [DETAILS]: {
         template: 'two-columns',
         options: { media: 'wide', actions: 'bar' },
@@ -188,11 +192,32 @@ export const solestead: MarketDefinition = {
             ]),
           ],
           summary: [
+            section(
+              'stack',
+              [
+                'listing/details/key-facts',
+                'listing/variants/variant-picker',
+                {
+                  widget: 'purchase/bag/buy-box',
+                  design: 'plain',
+                  only: 'desktop',
+                },
+                {
+                  widget: 'purchase/offers/offer-button',
+                  options: { look: 'quiet' },
+                },
+              ],
+              { gap: 'large' },
+            ),
+          ],
+          // On a phone the price and the button stay within reach.
+          actions: [
             section('stack', [
-              'listing/details/key-facts',
-              'listing/variants/variant-picker',
-              { widget: 'purchase/bag/buy-box', design: 'plain' },
-              'purchase/offers/offer-button',
+              {
+                widget: 'purchase/bag/buy-box',
+                design: 'sticky-bar',
+                only: 'phone',
+              },
             ]),
           ],
           main: [
@@ -211,6 +236,15 @@ export const solestead: MarketDefinition = {
                 ]),
                 label: 'Reviews',
               },
+            ]),
+          ],
+          related: [
+            section('stack', [
+              {
+                widget: 'discovery/recommendations/similar-listings',
+                options: { card: 'simple' },
+              },
+              'discovery/recommendations/recently-viewed',
             ]),
           ],
         },
