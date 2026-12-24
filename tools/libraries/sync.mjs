@@ -82,9 +82,12 @@ for (const path of paths) {
   if (library.type === 'ui' && imports.usesHttp)
     problems.push(`${path} is ui, so it can't ask a server for anything`);
 
-  // Interfaces, and lists that are written from the plan.
-  const isPlain = ['contract', 'registration'].includes(library.type);
-  if (imports.hasCode && !imports.tested && !isPlain) {
+  // Interfaces, lists that are written from the plan, routes the app tests all at
+  // once, and helpers of tests. For generated code see `tests.json` in tools/generate.
+  const isPlain = ['contract', 'registration', 'shell', 'testing'].includes(
+    library.type,
+  );
+  if (imports.hasCode && !imports.tested && !isPlain && !generated) {
     problems.push(`${path} has no tests`);
   }
 

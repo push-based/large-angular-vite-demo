@@ -109,12 +109,8 @@ export default await libraryConfig('${prefixOf(path)}');
           },
         },
         ...(tested
-          ? {
-              test: {
-                executor: '@nx/angular:unit-test',
-                options: { watch: false },
-              },
-            }
+          ? // How is in `targetDefaults` of nx.json, the same for every library.
+            { test: {}, 'test-legacy': {} }
           : {}),
       },
     }),

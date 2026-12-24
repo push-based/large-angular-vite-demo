@@ -90,7 +90,8 @@ It never assumes which page, slot or neighbor it has. It asks for things to happ
 
 Follow the [`angular-testing` skill](../.claude/skills/angular-testing/SKILL.md): it is this repo's testing guide.
 
-- Every library with code has tests. Only `contract` libraries, which hold nothing but types, may go without.
+- Handwritten code has tests. Not `contract` libraries, which hold nothing but types, and not the standard checks of routes, which [the app tests for all domains at once](decisions/0029-every-test-once.md).
+- Nothing is tested twice. The generator only writes the tests in [`tests.json`](../tools/generate/tests.json).
 - Test what a person or caller can see: a component through the DOM, a service through its public methods.
 - Use the real thing by default. Fake only what leaves the browser, with the fakes in the `testing` libraries.
 - Three to eight tests for most libraries. Each covers one behavior that could really break. No "it creates the component" tests.

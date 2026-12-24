@@ -36,7 +36,7 @@ const storeLocator = block((at, { heading, openNow, openingHours }) => {
     injects: join(
       loaded.injects,
       `  private readonly maps = inject(Maps);
-  private readonly position = inject(OwnPosition);
+  protected readonly position = inject(OwnPosition);
   private readonly texts = inject(Texts);`,
     ),
     mount: { ...loaded.mount, providers: ['provideApiClientFake()'] },

@@ -4,17 +4,18 @@ import { once } from 'node:events';
 import { createServer } from 'node:net';
 import { fileURLToPath } from 'node:url';
 
-const SERVER = fileURLToPath(
-  new URL('../../dist/apps/marketplace/server/server.mjs', import.meta.url),
+const FOLDER = fileURLToPath(
+  new URL('../../dist/apps/marketplace/server/', import.meta.url),
 );
 
 /**
  * Each on a port of its own: with a fixed one, tests of two checkouts at the
- * same time would wait forever, or ask the server of the other one.
+ * same time would wait forever, or ask the server of the other one. The Angular
+ * CLI calls the file `server.mjs`.
  */
-export async function startServer() {
+export async function startServer(file = 'server.js') {
   const port = await freePort();
-  const server = spawn(process.execPath, [SERVER], {
+  const server = spawn(process.execPath, [FOLDER + file], {
     env: { ...process.env, PORT: String(port), HOST: '127.0.0.1' },
     stdio: ['ignore', 'pipe', 'inherit'],
   });

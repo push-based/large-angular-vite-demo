@@ -14,6 +14,8 @@ import { join } from 'node:path';
 
 /** What a project costs before its first line, in lines. */
 const STARTING = 1000;
+/** What a test file costs, in lines: a DOM and an Angular of its own, whatever is in it. */
+const PER_TEST_FILE = 250;
 
 const [target, part, ...options] = process.argv.slice(2);
 const [index, count] = (part ?? '').split('/').map(Number);
@@ -29,13 +31,19 @@ const nx = (...args) =>
   });
 const { graph } = JSON.parse(nx('graph', '--print'));
 
+/** Tests cost by the file. Everything else costs by the line. */
+const costOf = (file) =>
+  target.startsWith('test')
+    ? PER_TEST_FILE
+    : readFileSync(file, 'utf8').split('\n').length;
 const sizeOf = (root) =>
-  globSync(join(root, '**/*.{ts,html,scss}'), {
-    exclude: ['**/node_modules/**'],
-  }).reduce(
-    (lines, file) => lines + readFileSync(file, 'utf8').split('\n').length,
-    STARTING,
-  );
+  globSync(
+    join(
+      root,
+      target.startsWith('test') ? '**/*.spec.ts' : '**/*.{ts,html,scss}',
+    ),
+    { exclude: ['**/node_modules/**'] },
+  ).reduce((size, file) => size + costOf(file), STARTING);
 
 const projects = Object.values(graph.nodes)
   .filter(({ data }) => data.targets?.[target])
@@ -51,7 +59,7 @@ for (const { name, size } of projects) {
 
 const { names, size } = parts[index - 1];
 console.log(
-  `Part ${part} of ${target}: ${names.length} of ${projects.length} projects, ${size} lines`,
+  `Part ${part} of ${target}: ${names.length} of ${projects.length} projects, size ${size}`,
 );
 if (!names.length) process.exit(0);
 const { status } = spawnSync(

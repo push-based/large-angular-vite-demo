@@ -69,7 +69,7 @@ export class StoreLocatorWidget {
   private readonly widget = injectWidget<StoreLocatorOptions>();
   private readonly store = inject(PlacesStore);
   private readonly maps = inject(Maps);
-  private readonly position = inject(OwnPosition);
+  protected readonly position = inject(OwnPosition);
   private readonly texts = inject(Texts);
   protected readonly options = readStoreLocatorOptions(this.widget.options);
   protected readonly stores = this.store.stores(() => ({

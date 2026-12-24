@@ -465,7 +465,7 @@ ${SOLD_OUT}`;
     ...base,
     doc: 'Sizes, colours and versions. The pictures, the price and the bag follow what somebody picks, and so does a shared link.',
     injects: `${base.injects}
-  private readonly chosen = shareWithPage(CHOSEN_VARIANT);`,
+  protected readonly chosen = shareWithPage(CHOSEN_VARIANT);`,
     options: [text('title', 'Heading', 'Choose yours')],
     above: HEADING,
     styles: `${WITH_HEADING}

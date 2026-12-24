@@ -96,7 +96,7 @@ const scenarios = {
   async incremental() {
     const build = () =>
       nx(
-        'build-incremental',
+        'build-legacy-incremental',
         'marketplace',
         `--parallel=${parallel}`,
         '--outputStyle=static',
@@ -113,7 +113,7 @@ const scenarios = {
   async serve() {
     await serve('source', 'serve');
     nx('run-many', '-t', 'build', `--parallel=${parallel}`);
-    await serve('built libraries', 'serve-incremental');
+    await serve('built libraries', 'serve-legacy-incremental');
   },
 };
 

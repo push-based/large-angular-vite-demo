@@ -2,12 +2,14 @@
   "name": "@angular-marketplace/source",
   "version": "0.0.0",
   "license": "MIT",
+  "type": "module",
   "scripts": {
     "map": "node tools/map/write-docs.mjs",
     "libraries": "node tools/libraries/sync.mjs",
     "generate": "node tools/generate/index.mjs",
     "duplicates": "node tools/duplicates/index.mjs",
     "measure": "node tools/measure/index.mjs",
+    "compare": "node tools/measure/compare.mjs",
     "new-market": "node tools/new-market/index.mjs"
   },
   "private": true,
@@ -32,6 +34,7 @@
     "@angular/cli": "~22.3.0",
     "@angular/compiler-cli": "~22.3.0",
     "@angular/language-service": "~22.3.0",
+    "@angular/platform-browser-dynamic": "~22.3.0",
     "@eslint/js": "^10.0.0",
     "@nx/angular": "24.1.1",
     "@nx/eslint": "24.1.1",
@@ -39,6 +42,7 @@
     "@nx/js": "24.1.1",
     "@nx/web": "24.1.1",
     "@nx/workspace": "24.1.1",
+    "@push-based/vite-plugin-ngp": "22.3",
     "@schematics/angular": "~22.3.0",
     "@swc/helpers": "~0.5.18",
     "@testing-library/dom": "^10.4.2",
@@ -58,7 +62,8 @@
     "tslib": "^2.3.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.58.0",
-    "vitest": "^4.0.8"
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
   },
   "packageManager": "npm@11.20.0"
 }

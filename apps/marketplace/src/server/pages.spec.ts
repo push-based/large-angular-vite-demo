@@ -10,10 +10,12 @@ describe('servePages', () => {
     const app = await setup();
 
     const chunk = await app.inject('/chunk-ABCD1234.js');
+    const asset = await app.inject('/assets/index-xc_ZG-Yc.js');
     const icon = await app.inject('/favicon.ico');
 
     expect(chunk.body).toBe('chunk');
     expect(chunk.headers['cache-control']).toContain('immutable');
+    expect(asset.headers['cache-control']).toContain('immutable');
     expect(icon.headers['cache-control']).toBe('public, max-age=3600');
   });
 
@@ -70,6 +72,8 @@ describe('servePages', () => {
 async function setup() {
   const files = await mkdtemp(join(tmpdir(), 'pages-'));
   await writeFile(join(files, 'chunk-ABCD1234.js'), 'chunk');
+  await mkdir(join(files, 'assets'));
+  await writeFile(join(files, 'assets/index-xc_ZG-Yc.js'), 'asset');
   await writeFile(join(files, 'favicon.ico'), 'icon');
   await mkdir(join(files, 'media'));
   const app = createServer({

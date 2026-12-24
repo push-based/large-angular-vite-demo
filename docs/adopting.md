@@ -9,7 +9,7 @@ Needs Node 24 or newer.
 ```sh
 npm install
 npx nx build marketplace
-node dist/apps/marketplace/server/server.mjs    # http://localhost:4000
+node dist/apps/marketplace/server/server.js    # http://localhost:4000
 ```
 
 Or as a container. The server is one bundle, so the image holds Node and the build, with no packages.
@@ -47,7 +47,7 @@ Behind a proxy that does TLS, set `TRUST_PROXY=1`. Without it the cookies aren't
 
 ```sh
 npm run new-market -- boats --name "Boats" --currency CHF
-MARKETS_DIR=markets MARKETS=boats node dist/apps/marketplace/server/server.mjs
+MARKETS_DIR=markets MARKETS=boats node dist/apps/marketplace/server/server.js
 ```
 
 This writes `markets/boats.json`. A market looks like its **preset** (`--preset`, such as `"clean shop"`) and does business like a market that exists (`--like`): the same modules, catalog, menu, colors and sources. To differ, add a `configuration` to the file. Each section in it replaces the whole section, see [white label](white-label.md) for what there is.
