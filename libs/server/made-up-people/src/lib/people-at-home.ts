@@ -115,6 +115,8 @@ export class PeopleAtHome {
     conversation: Conversation,
     person: Item,
     text: string,
+    /** What they do in the same moment. With `false` there is nothing to say any more. */
+    act: () => Promise<boolean> = async () => true,
   ): void {
     const listener = otherThan(person.id, conversation);
     this.stage.hub.send(
@@ -129,7 +131,9 @@ export class PeopleAtHome {
     this.stage.later(
       `answer in ${conversation.id} of ${market.configuration.market}`,
       Math.min(6, 1.5 + text.length / LETTERS_A_SECOND),
-      () => this.say(market, conversation.id, person, text),
+      async () => {
+        if (await act()) await this.say(market, conversation.id, person, text);
+      },
     );
   }
 
@@ -186,15 +190,20 @@ export class PeopleAtHome {
         : share >= TOO_LITTLE
           ? 'countered'
           : 'declined';
-    await this.stage.change(
-      market,
-      'offer',
-      item,
-      { status, ...(status === 'countered' && { counterAmount }) },
-      owner,
-    );
+    const decide = async (): Promise<boolean> => {
+      const [now] = await market.data.find('offer', [id]);
+      if (now?.['status'] !== 'open') return false;
+      await this.stage.change(
+        market,
+        'offer',
+        now,
+        { status, ...(status === 'countered' && { counterAmount }) },
+        owner,
+      );
+      return true;
+    };
     const talk = await this.conversationAbout(market, offer);
-    if (!talk) return;
+    if (!talk) return void (await decide());
     const { language } = understand(
       talk.messages.map(({ text }) => text).join(' '),
       market.configuration.language,
@@ -204,7 +213,7 @@ export class PeopleAtHome {
       language,
     );
     const text = fill(TO_OFFERS[status], language, { amount: value });
-    this.type(market, talk, owner, text);
+    this.type(market, talk, owner, text, decide);
   }
 
   private async answerCounter(

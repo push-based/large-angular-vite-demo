@@ -123,6 +123,22 @@ describe(MadeUpPeople, () => {
     ]);
   });
 
+  it('answers an offer and says so in the same moment', async () => {
+    const { offer, say, all, pass } = await setup({ saleMode: 'offers' });
+    const { id } = await offer(75);
+    await say('I offer €75', id);
+
+    for (let second = 0; second < 20; second++) {
+      await pass(1);
+      const [{ status }] = await all('offer');
+      expect((await talk(all)).messages).toHaveLength(
+        status === 'countered' ? 2 : 1,
+      );
+    }
+
+    expect(await all('offer')).toMatchObject([{ status: 'countered' }]);
+  });
+
   it('sends customers to a seller who is signed in', async () => {
     const { all, pass } = await setup(
       { saleMode: 'offers', status: 'live' },
