@@ -45,6 +45,7 @@ import { Picture } from '@marketplace/core/media/util';
       padding: 0;
       border: 2px solid transparent;
       border-radius: var(--radius);
+      transition: border-color var(--motion);
       background: var(--color-border);
       cursor: pointer;
     }

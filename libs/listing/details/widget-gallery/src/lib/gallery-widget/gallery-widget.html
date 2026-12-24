@@ -41,7 +41,11 @@
         }
       }
       @default {
-        @defer (on immediate; hydrate on viewport) {
+        @defer (
+          when !pictureMoves();
+          prefetch on immediate;
+          hydrate on viewport
+        ) {
           <listing-gallery-thumbnails-beside
             [options]="options"
             [listing]="listing.value()"
@@ -49,7 +53,11 @@
             (opened)="open($event)"
           />
         } @placeholder {
-          <ds-loading-state like="picture" [label]="'Loading' | text" />
+          <listing-gallery-first
+            [picture]="pictures()[0]"
+            [ratio]="options.ratio"
+            [listingId]="listing.value().id"
+          />
         }
       }
     }

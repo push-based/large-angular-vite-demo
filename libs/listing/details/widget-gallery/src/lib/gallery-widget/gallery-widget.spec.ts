@@ -31,6 +31,23 @@ describe(GalleryWidget, () => {
     );
   });
 
+  it('lets people turn what was seen from all around', async () => {
+    const turntable = { src: '/all-around.avif', columns: 6, rows: 4 };
+    const [first, ...rest] = listing.pictures;
+    const pictures = [{ ...first, turntable }, ...rest];
+    mountGallery({ seed: { listings: [{ ...listing, pictures }] } });
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Turn it around' }),
+    );
+    expect(
+      await screen.findByRole('slider', { name: 'Turn it around' }),
+    ).toBeInstanceOf(HTMLElement);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Stop turning' }));
+    await expect.poll(() => screen.queryByRole('slider')).toBeNull();
+  });
+
   it('disappears when there is nothing to show', async () => {
     mountGallery({ seed: { listings: [{ ...listing, pictures: [] }] } });
 
