@@ -1,11 +1,14 @@
 import {
   InjectionToken,
   Provider,
+  ResourceRef,
   Service,
   computed,
+  effect,
   inject,
   linkedSignal,
   resource,
+  untracked,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
@@ -13,7 +16,7 @@ import {
   NavigationBehaviorOptions,
   Router,
 } from '@angular/router';
-import { ApiClient } from '@marketplace/core/api/util';
+import { ApiClient, Remembered, startWith } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import {
   EMPTY_QUERY,
@@ -80,6 +83,14 @@ export function injectSearch<T>(): SearchStore<T> {
   return inject<SearchStore<T>>(SearchStore);
 }
 
+/** The last searches, for who goes back to one. */
+@Service()
+class LastSearches extends Remembered<Found<unknown>> {
+  constructor() {
+    super(20);
+  }
+}
+
 /**
  * A search that lives in the web address: it can be shared, and going back
  * works. Changing it means navigating, and the results follow.
@@ -120,6 +131,19 @@ export class SearchStore<T = unknown> {
       ),
     }),
   });
+
+  constructor() {
+    const last = inject(LastSearches);
+    const nameOf = (key: string) => `${this.path}?${key}`;
+    startWith(
+      this.found as ResourceRef<Found<T> | undefined>,
+      last.get(nameOf(this.key())) as Found<T> | undefined,
+    );
+    effect(() => {
+      if (!this.found.hasValue() || this.found.isLoading()) return;
+      last.add(nameOf(untracked(this.key)), this.found.value());
+    });
+  }
 
   /** Stays while the next one loads, so the page doesn't jump. */
   readonly result = linkedSignal<

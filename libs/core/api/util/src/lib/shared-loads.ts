@@ -9,11 +9,14 @@ import {
   resource,
   untracked,
 } from '@angular/core';
+import { startWith } from './remembered';
 
 interface SharedLoad<T> {
   /** Of the state the server sends along, so it says exactly what this is. */
   readonly id: string;
   readonly loader: () => Promise<T>;
+  /** Seen before, such as in a list. It shows until the newest is here. */
+  readonly known?: () => T | undefined;
 }
 
 interface Held {
@@ -54,18 +57,21 @@ export class SharedLoads {
 
   private hold<T>(user: object, load: SharedLoad<T> | undefined) {
     const id = load?.id ?? NOTHING;
-    const held = this.held.get(id) ?? {
-      users: new Set(),
-      resource: resource<unknown, true | undefined>({
-        id,
-        params: () => (load ? true : undefined),
-        loader: async () => load?.loader(),
-        injector: this.injector,
-      }),
-    };
+    const held = this.held.get(id) ?? this.start(id, load);
     this.held.set(id, held);
     held.users.add(user);
     return held.resource;
+  }
+
+  private start<T>(id: string, load: SharedLoad<T> | undefined): Held {
+    const started = resource<unknown, true | undefined>({
+      id,
+      params: () => (load ? true : undefined),
+      loader: async () => load?.loader(),
+      injector: this.injector,
+    });
+    startWith(started, load?.known?.());
+    return { users: new Set(), resource: started };
   }
 
   private letGo(user: object, except?: ResourceRef<unknown>): void {

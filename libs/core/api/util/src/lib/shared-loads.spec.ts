@@ -57,6 +57,15 @@ describe(SharedLoads, () => {
     expect(asked).toEqual(['demo:1', 'demo:1']);
   });
 
+  it('shows what a list knew already, until the newest is here', async () => {
+    const { mountWidget } = createPage();
+
+    const { shown } = mountWidget('demo:1', 'demo:1, from a list');
+
+    expect(shown()).toBe('demo:1, from a list');
+    await expect.poll(shown).toBe('demo:1, version 1');
+  });
+
   it('loads nothing without knowing what', () => {
     const { mountWidget, asked } = createPage();
 
@@ -69,7 +78,7 @@ describe(SharedLoads, () => {
 
   function createPage() {
     const asked: string[] = [];
-    const mountWidget = (start: string | undefined) => {
+    const mountWidget = (start: string | undefined, known?: string) => {
       const id = signal(start);
       const injector = createEnvironmentInjector(
         [],
@@ -82,6 +91,7 @@ describe(SharedLoads, () => {
             ? undefined
             : {
                 id: one,
+                known: () => known,
                 loader: async () => {
                   asked.push(one);
                   const version = asked.filter((other) => other === one).length;

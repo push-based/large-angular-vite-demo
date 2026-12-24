@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { ArrangementName } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -11,6 +11,7 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
+import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
 import { ListingCollection } from '@marketplace/entities/listing/ui';
 import { LoadingMore } from '@marketplace/interactions/loading-more';
@@ -65,4 +66,10 @@ export class ResultGridWidget {
   protected readonly options = readResultGridOptions(this.widget.options);
   protected readonly search = injectSearch<Listing>();
   protected readonly like = LIKE[this.design];
+
+  constructor() {
+    // Who opens one of these sees it at once.
+    const listings = inject(ListingLoader);
+    effect(() => listings.remember(this.search.shown().items));
+  }
 }
