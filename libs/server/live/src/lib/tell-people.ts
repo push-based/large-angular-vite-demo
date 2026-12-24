@@ -126,16 +126,18 @@ export async function tellPeople(
     if (!told || typeof personId !== 'string') return;
     if (personId === visitor.user?.id) return;
     const { action, ...said } = told;
+    const about = { about: item.id };
     const message = action
       ? {
           ...said,
+          ...about,
           action: {
             label: action.label,
             name: action.name,
             params: { [action.about]: item.id },
           },
         }
-      : said;
+      : { ...said, ...about };
     await tellPerson(hub, personId, message, market);
   };
 
