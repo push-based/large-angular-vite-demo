@@ -2,6 +2,7 @@
   @for (item of items(); track item.id) {
     <li>
       <entity-listing-row
+        brief
         [listing]="item.listing"
         [link]="'listing/details/' + item.listingId"
       >

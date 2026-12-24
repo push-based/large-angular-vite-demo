@@ -39,6 +39,8 @@ export class ListingRow {
   readonly listing = input.required<Listing>();
   /** The page about it, within the market: `listing/details/listing-details/demo:12`. */
   readonly link = input<string>();
+  /** Only what it is, from whom, and the price. */
+  readonly brief = input(false, { transform: booleanAttribute });
   /** Set it when `opened` is handled. Without it, a click always goes to the page. */
   readonly openHere = input(false, { transform: booleanAttribute });
   /** Somebody wants to see it here, the way the market chose. */
