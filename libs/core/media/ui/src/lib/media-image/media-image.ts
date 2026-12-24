@@ -1,9 +1,12 @@
 import {
   Component,
+  ElementRef,
+  afterNextRender,
   booleanAttribute,
   computed,
   input,
   linkedSignal,
+  viewChild,
 } from '@angular/core';
 import {
   Picture,
@@ -24,6 +27,7 @@ import {
     } @else {
       <!-- The sizes come before the address, or the browser loads it first. -->
       <img
+        #image
         decoding="async"
         [alt]="one.alt"
         [width]="one.width"
@@ -34,6 +38,8 @@ import {
         [attr.srcset]="srcset()"
         [src]="one.src"
         [style.object-position]="position()"
+        [style.background-image]="preview()"
+        (load)="isLoaded.set(true)"
         (error)="isBroken.set(true)"
       />
     }
@@ -58,6 +64,20 @@ export class MediaImage {
   /** A cut-out stands in front of its color, unless the page has a scene for it. */
   readonly bare = input(false, { transform: booleanAttribute });
 
+  /** Shows its smallest file until the right one is here, for who comes from a list of them. */
+  readonly quick = input(false, { transform: booleanAttribute });
+
+  private readonly image = viewChild<ElementRef<HTMLImageElement>>('image');
+  protected readonly isLoaded = linkedSignal<string, boolean>({
+    source: () => this.picture().src,
+    computation: () => false,
+  });
+  protected readonly preview = computed(() => {
+    const smallest = this.picture().smaller?.[0]?.src;
+    return this.quick() && smallest && !this.isLoaded()
+      ? `url("${encodeURI(smallest)}")`
+      : null;
+  });
   protected readonly backdrop = computed(() =>
     this.bare() ? 'none' : backdropOf(this.picture()),
   );
@@ -74,4 +94,11 @@ export class MediaImage {
     source: this.picture,
     computation: () => false,
   });
+
+  constructor() {
+    // What the server drew may be here before anybody listens.
+    afterNextRender(() => {
+      if (this.image()?.nativeElement.complete) this.isLoaded.set(true);
+    });
+  }
 }
