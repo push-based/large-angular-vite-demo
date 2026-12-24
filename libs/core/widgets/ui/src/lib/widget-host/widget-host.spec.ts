@@ -1,4 +1,4 @@
-import { Component, inputBinding, signal } from '@angular/core';
+import { ApplicationRef, Component, inputBinding, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { screen } from '@testing-library/dom';
 import { userEvent } from '@testing-library/user-event';
@@ -45,6 +45,20 @@ describe(WidgetHost, () => {
 
     await userEvent.click(await screen.findByRole('button'));
     await expect.poll(readPage).toContain('demo:1, opened 2 times');
+  });
+
+  it('keeps the widget while others load', async () => {
+    mountHost({ widget: 'listing/details/gallery' });
+    await userEvent.click(await screen.findByRole('button'));
+    await expect.poll(readPage).toContain('opened 1 times');
+    const button = screen.getByRole('button');
+
+    const registry = TestBed.inject(WidgetRegistryFake);
+    registry.setOptions('listing/details/late', { size: 'large' });
+    await TestBed.inject(ApplicationRef).whenStable();
+
+    expect(screen.getByRole('button')).toBe(button);
+    expect(readPage()).toContain('opened 1 times');
   });
 
   it('says which screen it is for, for the CSS to hide it on the other one', async () => {

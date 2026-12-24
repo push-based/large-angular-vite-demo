@@ -11,6 +11,7 @@ import {
   input,
   linkedSignal,
   resource,
+  untracked,
 } from '@angular/core';
 import {
   PersonalStore,
@@ -152,7 +153,9 @@ export class WidgetHost {
     const { widget: name, design } = placement;
     const label = placement.label ?? this.placement().label;
     const options = {
-      ...this.registry.optionsOf(name),
+      // It is loaded, so this stays. Asking openly would start it again
+      // each time another widget arrives.
+      ...untracked(() => this.registry.optionsOf(name)),
       ...(label && SPOKEN_FOR),
       ...placement.options,
       ...(JSON.parse(this.overrides()) as object),

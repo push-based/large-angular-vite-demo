@@ -14,7 +14,7 @@ export class WidgetRegistryFake extends WidgetRegistry {
   private readonly widgets = signal<Readonly<Record<string, Type<unknown>>>>(
     {},
   );
-  private readonly presets = new Map<string, Options>();
+  private readonly presets = signal<ReadonlyMap<string, Options>>(new Map());
   private readonly asked = new Set<string>();
 
   /** Found at once, without preloading. */
@@ -24,7 +24,7 @@ export class WidgetRegistryFake extends WidgetRegistry {
 
   /** What a widget starts with, as a preset of another one does. */
   setOptions(name: string, options: Options): void {
-    this.presets.set(name, options);
+    this.presets.update((presets) => new Map(presets).set(name, options));
   }
 
   getPreloaded(): readonly string[] {
@@ -40,7 +40,7 @@ export class WidgetRegistryFake extends WidgetRegistry {
   }
 
   override optionsOf(name: string): Options {
-    return this.presets.get(name) ?? {};
+    return this.presets().get(name) ?? {};
   }
 }
 
