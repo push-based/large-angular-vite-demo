@@ -56,11 +56,16 @@ export class ListingLoader {
   many(
     ids: () => readonly string[],
   ): ResourceRef<readonly Listing[] | undefined> {
-    return resource({
+    const found = resource({
       id: this.idFor(`ids:${untracked(ids).join()}`),
       params: ids,
       loader: ({ params }) => this.repository.find(params),
     });
+    const known = untracked(ids).map((id) => this.seen.get(this.idFor(id)));
+    // All of them or none: a row that fills up in two steps jumps.
+    if (known.length && known.every((one) => one !== undefined))
+      startWith(found, known);
+    return found;
   }
 
   /** One page of them, the way the request describes. Nothing is loaded while there is none. */

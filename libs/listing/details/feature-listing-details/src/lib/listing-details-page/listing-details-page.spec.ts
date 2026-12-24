@@ -12,6 +12,8 @@ import {
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
 import { useMarket } from '@marketplace/core/configuration/testing';
+import { provideConsentFake } from '@marketplace/core/consent/testing';
+import { BrowserStorageFake } from '@marketplace/core/storage/testing';
 import { Listing, listingTitle } from '@marketplace/entities/listing/model';
 import {
   ListingRepositoryFake,
@@ -28,6 +30,24 @@ describe(ListingDetailsPage, () => {
       (await screen.findAllByText(listingTitle(ONE))).length,
     ).toBeGreaterThan(0);
     await expect.poll(() => document.title).toContain(listingTitle(ONE));
+  });
+
+  it('remembers what somebody opened, for suggestions', async () => {
+    openPage();
+    await screen.findAllByText(listingTitle(ONE));
+
+    await expect
+      .poll(() => TestBed.inject(BrowserStorageFake).get('seen:wheels'))
+      .toEqual([ONE.id]);
+  });
+
+  it('doesn’t remember what is gone', async () => {
+    openPage({ id: 'demo:404' });
+    await screen.findByText('This isn’t here any more');
+
+    expect(
+      TestBed.inject(BrowserStorageFake).get('seen:wheels'),
+    ).toBeUndefined();
   });
 
   it('says so when it is gone', async () => {
@@ -138,6 +158,7 @@ describe(ListingDetailsPage, () => {
       providers: [
         provideDetailsFakes({ listings: [listing] }),
         provideActionsFake(),
+        provideConsentFake(['suggestions']),
         provideRouter([]),
         {
           provide: ActivatedRoute,

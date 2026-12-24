@@ -2,17 +2,17 @@
   <ng-template coreSlot="main">
     <core-page-heading
       heading="Picked for you"
-      intro="Chosen from what you looked at and saved. Hide what doesn’t fit, and it gets better."
+      intro="Chosen from what you looked at. The more you look around, the better it fits."
     />
 
-    @if (list.hasValue()) {
-      <h2>{{ 'The newest' | text }}</h2>
-      @if (list.value().items.length) {
+    @if (suggestions.listings(); as listings) {
+      <h2>{{ heading() | text }}</h2>
+      @if (listings.length) {
         <entity-listing-collection
           even
-          [label]="'The newest' | text"
+          [label]="heading() | text"
           link="listing/details"
-          [listings]="list.value().items"
+          [listings]="listings"
         />
       } @else {
         <ds-empty-state
@@ -23,10 +23,10 @@
           <p>{{ 'What is new shows up here first.' | text }}</p>
         </ds-empty-state>
       }
-    } @else if (list.error()) {
+    } @else if (suggestions.error()) {
       <core-error-message
         message="We couldn’t load this page"
-        (retry)="list.reload()"
+        (retry)="suggestions.reload()"
       />
     } @else {
       <ds-loading-state like="card" [count]="3" [label]="'Loading' | text" />
@@ -35,10 +35,15 @@
       <h2>{{ 'Why these' | text }}</h2>
       <p>
         {{
-          'We compare what you opened this month with what others liked. We never use your messages.'
+          'We compare the last things you opened with everything else here: the kind, the price and the details. This happens in your browser, and the list stays there.'
             | text
         }}
       </p>
+      @if (interests.isKnown()) {
+        <button dsButton="secondary" type="button" (click)="interests.forget()">
+          {{ 'Forget what I looked at' | text }}
+        </button>
+      }
     </section>
   </ng-template>
 </core-page-layout>

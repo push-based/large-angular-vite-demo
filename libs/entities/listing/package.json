@@ -6,6 +6,7 @@
     "@marketplace/core/api": "0.0.1",
     "@marketplace/core/catalog": "0.0.1",
     "@marketplace/core/configuration": "0.0.1",
+    "@marketplace/core/consent": "0.0.1",
     "@marketplace/core/layout": "0.0.1",
     "@marketplace/core/localization": "0.0.1",
     "@marketplace/core/media": "0.0.1",

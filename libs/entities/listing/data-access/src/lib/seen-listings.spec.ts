@@ -5,11 +5,7 @@ import {
   BrowserStorageFake,
   provideBrowserStorageFake,
 } from '@marketplace/core/storage/testing';
-import {
-  ListingRepositoryFake,
-  listingMother,
-  provideListingRepositoryFake,
-} from '@marketplace/entities/listing/testing';
+import { ListingRepository } from './listing-repository';
 import { SeenListings } from './seen-listings';
 
 describe(SeenListings, () => {
@@ -62,10 +58,15 @@ describe(SeenListings, () => {
         provideMarket({ market: 'wheels' }),
         provideBrowserStorageFake(),
         provideConsentFake(['suggestions']),
-        provideListingRepositoryFake(),
+        // Not the fake: that one is built on this library.
+        {
+          provide: ListingRepository,
+          useValue: {
+            find: async (ids: readonly string[]) => ids.map((id) => ({ id })),
+          },
+        },
       ],
     });
-    TestBed.inject(ListingRepositoryFake).setListings(listingMother.list(6));
     return TestBed.inject(SeenListings);
   }
 });

@@ -10,6 +10,7 @@ import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import {
   ListingLoader,
   ListingRepository,
+  SeenListings,
 } from '@marketplace/entities/listing/data-access';
 import { Listing, ListingDraft } from '@marketplace/entities/listing/model';
 import { SellerLoader } from '@marketplace/entities/seller/data-access';
@@ -23,6 +24,7 @@ export class DetailsStore {
   private readonly sellersLoader = inject(SellerLoader);
   private readonly repository = inject(ListingRepository);
   private readonly media = inject(MediaStore);
+  private readonly seen = inject(SeenListings);
   private readonly version = signal(0);
 
   /** Listings, a page at a time. Loads again when something changed here, and nothing while there is no request. */
@@ -35,6 +37,11 @@ export class DetailsStore {
 
   one(id: () => string | undefined): ResourceRef<Listing | undefined> {
     return this.listingsLoader.one(id);
+  }
+
+  /** Somebody opened its page. It stays in their browser. */
+  remember(id: string): void {
+    this.seen.remember(id);
   }
 
   /** How many there are, such as `count({ status: 'draft' })`. */

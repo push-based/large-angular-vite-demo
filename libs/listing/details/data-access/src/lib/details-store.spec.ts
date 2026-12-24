@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideMarket } from '@marketplace/core/configuration/testing';
+import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import {
   ListingRepositoryFake,
   listingMother,
@@ -35,7 +36,9 @@ describe(DetailsStore, () => {
   function createStore() {
     TestBed.configureTestingModule({
       providers: [
+        provideBrowserStorageFake(),
         provideMarket({ market: 'wheels' }),
+        provideBrowserStorageFake(),
         provideListingRepositoryFake(),
         provideSellerRepositoryFake(),
         provideMediaAssetRepositoryFake(),

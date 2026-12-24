@@ -37,7 +37,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 
 | Piece                                                       | Part of              |  Domains |    Pages |  Widgets | Libraries |     Parts | Components |
 | ----------------------------------------------------------- | -------------------- | -------: | -------: | -------: | --------: | --------: | ---------: |
-| [`discovery`](#discovery)                                   | Buying               |       10 |       16 |       21 |         1 |        68 |        110 |
+| [`discovery`](#discovery)                                   | Buying               |       10 |       16 |       23 |         1 |        70 |        114 |
 | [`search`](#search)                                         | Buying               |       11 |       13 |       28 |         1 |        74 |         96 |
 | [`listing`](#listing)                                       | Buying               |       12 |       14 |       30 |         1 |        79 |        116 |
 | [`purchase`](#purchase)                                     | Buying               |       12 |       20 |       22 |         1 |        80 |        117 |
@@ -121,14 +121,14 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                      |          |          |          |         1 |        14 |            |
 | Shell                                                       |                      |          |          |          |         1 |        10 |         11 |
 | Server                                                      |                      |          |          |          |         1 |        34 |            |
-| **Total**                                                   |                      | **1060** | **3072** | **1019** |   **707** | **7,609** | **16,855** |
+| **Total**                                                   |                      | **1060** | **3072** | **1021** |   **707** | **7,611** | **16,859** |
 
-The parts import each other 114,154 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 114,218 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |
 | `feature`      |  2830 | A page opened by a route, or a few that always change together                   |
-| `widget`       |  1019 | A self-contained piece that a layout can place on any page                       |
+| `widget`       |  1021 | A self-contained piece that a layout can place on any page                       |
 | `ui`           |   386 | Presentational components                                                        |
 | `data-access`  |   976 | State and API calls                                                              |
 | `testing`      |   952 | Fakes and sample data for the tests of other parts                               |
@@ -177,7 +177,7 @@ flowchart LR
   discovery_collections_pages --- discovery_collections_widgets["collection carousel<br/>collection grid"]:::widgets
   discovery --- discovery_recommendations["<b>recommendations</b>"]
   discovery_recommendations --- discovery_recommendations_pages["picked for you"]:::pages
-  discovery_recommendations_pages --- discovery_recommendations_widgets["similar listings<br/>recently viewed<br/>bought together<br/>picked for your group"]:::widgets
+  discovery_recommendations_pages --- discovery_recommendations_widgets["similar listings<br/>recently viewed<br/>because you looked<br/>picked for you<br/>bought together<br/>picked for your group"]:::widgets
   discovery --- discovery_guides["<b>guides</b>"]
   discovery_guides --- discovery_guides_pages["guide index<br/>guide<br/>guide topic"]:::pages
   discovery_guides_pages --- discovery_guides_widgets["guide teaser<br/>related guides"]:::widgets

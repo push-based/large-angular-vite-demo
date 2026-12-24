@@ -469,6 +469,8 @@ export function planLibraries() {
         at(name, 'contract'),
         core('api', 'util'),
         core('configuration', 'util'),
+        // What somebody looked at is kept only if they agreed.
+        ...(name === 'listing' ? [core('consent', 'util')] : []),
       ],
       ui: [
         at(name, 'model'),

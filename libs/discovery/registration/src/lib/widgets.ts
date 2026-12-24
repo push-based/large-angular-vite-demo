@@ -42,6 +42,14 @@ export const loads: WidgetLoads = {
     import(
       '@marketplace/discovery/recommendations/widget-recently-viewed'
     ).then((m) => m.RecentlyViewedWidget),
+  'recommendations/because-you-looked': () =>
+    import(
+      '@marketplace/discovery/recommendations/widget-because-you-looked'
+    ).then((m) => m.BecauseYouLookedWidget),
+  'recommendations/picked-for-you': () =>
+    import('@marketplace/discovery/recommendations/widget-picked-for-you').then(
+      (m) => m.PickedForYouWidget,
+    ),
   'recommendations/bought-together': () =>
     import(
       '@marketplace/discovery/recommendations/widget-bought-together'

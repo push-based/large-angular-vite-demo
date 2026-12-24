@@ -1,8 +1,8 @@
 import { ResourceRef, Service, inject } from '@angular/core';
 import { MarketStore } from '@marketplace/core/configuration/util';
 import { rememberedList } from '@marketplace/core/consent/util';
-import { ListingLoader } from '@marketplace/entities/listing/data-access';
-import { Listing } from '@marketplace/entities/listing/model';
+import type { Listing } from '@marketplace/entities/listing/model';
+import { ListingLoader } from './listing-loader';
 
 /** Enough to find something again, and few enough to load at once. */
 const MOST = 24;

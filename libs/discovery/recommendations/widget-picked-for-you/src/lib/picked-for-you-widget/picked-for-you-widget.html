@@ -1,0 +1,33 @@
+@if (suggestions.listings(); as listings) {
+  @if (listings.length) {
+    <header>
+      @if (!label) {
+        <h2>{{ title() | text }}</h2>
+      }
+      @if (suggestions.isPersonal()) {
+        <a dsLink coreMarketLink="discovery/recommendations/picked-for-you">{{
+          'See all' | text
+        }}</a>
+      }
+    </header>
+    <entity-listing-collection
+      even
+      link="listing/details"
+      [like]="like"
+      [card]="options.card === 'simple' ? 'minimal' : undefined"
+      [label]="title() | text"
+      [listings]="listings"
+    />
+  }
+} @else if (suggestions.error()) {
+  <core-error-message
+    message="We couldn’t load the listings"
+    (retry)="suggestions.reload()"
+  />
+} @else {
+  <ds-loading-state
+    like="tile"
+    [count]="options.count"
+    [label]="'Loading' | text"
+  />
+}

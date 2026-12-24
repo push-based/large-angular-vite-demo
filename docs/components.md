@@ -7,14 +7,14 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Where                   | Components | How it is counted                                                                                 |
 | ----------------------- | ---------: | ------------------------------------------------------------------------------------------------- |
 | Pages                   |     12,798 | 3072 pages, 4.2 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs          |      1,140 | 102 of the 1019 widgets have several designs to choose from, the others have one                  |
+| Widget designs          |      1,144 | 104 of the 1021 widgets have several designs to choose from, the others have one                  |
 | Shared parts of domains |        135 | What several pages and widgets of a domain show, where there is any                               |
 | Fields                  |        238 | 34 types, shown in 7 places                                                                       |
 | Layouts                 |        119 | 62 frames, page templates and arrangements, each with a loading state                             |
 | Entities                |       2002 | 2 views each, and more where a page shows them                                                    |
 | Design system           |        282 | 94 components with 2 inner parts each                                                             |
 | Core                    |        122 | 32 chart parts, 16 printed documents and others                                                   |
-| **Total**               | **16,855** |                                                                                                   |
+| **Total**               | **16,859** |                                                                                                   |
 
 <!-- /map -->
 
@@ -81,6 +81,8 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 | collection carousel    | `discovery/collections`     | cards, covers                                 |
 | collection grid        | `discovery/collections`     | covers, rows                                  |
 | similar listings       | `discovery/recommendations` | carousel, grid                                |
+| because you looked     | `discovery/recommendations` | carousel, grid                                |
+| picked for you         | `discovery/recommendations` | grid, carousel                                |
 | bought together        | `discovery/recommendations` | equation, list                                |
 | deal of the day        | `discovery/deals`           | hero, tile                                    |
 | result list            | `search/results`            | rows, detailed rows, table                    |

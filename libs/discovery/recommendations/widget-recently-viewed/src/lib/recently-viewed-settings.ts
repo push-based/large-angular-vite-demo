@@ -15,6 +15,18 @@ export const recentlyviewedSettings = widgetSettings(
       max: 24,
     },
     {
+      name: 'howMany',
+      label: 'People choose how many',
+      type: 'choice',
+      options: toOptions(['ask', 'fixed']),
+    },
+    {
+      name: 'card',
+      label: 'How much each one says',
+      type: 'choice',
+      options: toOptions(['full', 'simple']),
+    },
+    {
       name: 'whenEmpty',
       label: 'When there is nothing to show',
       type: 'choice',

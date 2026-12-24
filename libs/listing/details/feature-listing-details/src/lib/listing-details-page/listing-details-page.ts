@@ -1,4 +1,11 @@
-import { Component, computed, inject, viewChild } from '@angular/core';
+import {
+  Component,
+  afterRenderEffect,
+  computed,
+  inject,
+  untracked,
+  viewChild,
+} from '@angular/core';
 import { ActionsMenu, MenuAction } from '@marketplace/core/actions/ui';
 import { ActionParams } from '@marketplace/core/actions/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
@@ -152,6 +159,11 @@ export class ListingDetailsPage {
   });
 
   constructor() {
+    // In the browser, and only what there really is.
+    afterRenderEffect(() => {
+      const id = this.id();
+      if (this.listing.hasValue()) untracked(() => this.store.remember(id));
+    });
     describePage(() => {
       const listing = this.listing.hasValue()
         ? this.listing.value()

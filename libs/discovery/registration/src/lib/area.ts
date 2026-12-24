@@ -26,6 +26,8 @@ export const discoveryArea: AreaRegistration = {
       recommendations: [
         'similar-listings',
         'recently-viewed',
+        'because-you-looked',
+        'picked-for-you',
         'bought-together',
         'picked-for-your-group',
       ],

@@ -53,14 +53,19 @@
           "widgets": [
             "similar listings",
             "recently viewed",
+            "because you looked",
+            "picked for you",
             "bought together",
             "picked for your group"
           ],
           "uses": [],
           "entities": ["listing"],
+          "needs": ["storage"],
           "signedInPages": ["picked for you"],
           "designs": {
             "similar listings": ["carousel", "grid"],
+            "because you looked": ["carousel", "grid"],
+            "picked for you": ["grid", "carousel"],
             "bought together": ["equation", "list"]
           }
         },
@@ -268,6 +273,7 @@
           ],
           "uses": ["media"],
           "entities": ["listing", "seller"],
+          "needs": ["storage"],
           "alwaysOn": true,
           "designs": {
             "gallery": ["thumbnails beside", "grid", "full bleed", "scroller"],
