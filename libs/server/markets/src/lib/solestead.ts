@@ -19,6 +19,7 @@ import {
 } from './page-parts';
 import { POINTS_PAGES } from './personal-pages';
 import { cleanShop } from './presets';
+import { SOLESTEAD_WORDS } from './solestead-words';
 
 /** Sneakers, new and worn once. */
 export const solestead: MarketDefinition = {
@@ -62,6 +63,7 @@ export const solestead: MarketDefinition = {
         'Find your size, buy at the price or make an offer. Every pair comes to us first, and to you once we know it is real.',
       'What are you looking for?': 'Model, brand or size',
     },
+    translations: SOLESTEAD_WORDS,
     modules: [
       ...BROWSING,
       ...COMPANY,
@@ -106,7 +108,7 @@ export const solestead: MarketDefinition = {
       ...POINTS_PAGES,
       [LANDING]: {
         template: 'story',
-        options: { start: 'under', rhythm: 'close', extra: 'tinted' },
+        options: { start: 'under', rhythm: 'close', extra: 'plain' },
         slots: {
           hero: [
             section('stack', [
