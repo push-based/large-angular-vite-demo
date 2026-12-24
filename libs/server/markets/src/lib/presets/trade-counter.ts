@@ -4,6 +4,7 @@ import {
   DETAILS,
   LANDING,
   RESULTS,
+  SEEN_BEFORE,
   labelled,
   section,
 } from '../page-parts';
@@ -29,6 +30,7 @@ export const tradeCounter: Preset = {
               'discovery/deals/deal-of-the-day',
               'discovery/trends/price-index',
             ]),
+            section('stack', [SEEN_BEFORE]),
             section('stack', ['blocks/listings/listing-grid']),
           ],
         },

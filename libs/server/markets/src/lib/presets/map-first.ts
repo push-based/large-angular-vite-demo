@@ -1,5 +1,12 @@
 import { Preset } from '../market-definition';
-import { DETAILS, LANDING, RESULTS, section } from '../page-parts';
+import {
+  BECAUSE_YOU_LOOKED,
+  DETAILS,
+  LANDING,
+  RESULTS,
+  SEEN_BEFORE,
+  section,
+} from '../page-parts';
 import { personalPages } from '../personal-pages';
 import { WORK_PAGES } from '../work-pages';
 
@@ -17,7 +24,9 @@ export const mapFirst: Preset = {
           hero: [section('stack', ['blocks/heroes/search-hero'])],
           main: [
             section('stack', ['search/map-search/nearby-listings']),
+            section('stack', [SEEN_BEFORE]),
             section('stack', ['blocks/listings/listing-carousel']),
+            section('stack', [BECAUSE_YOU_LOOKED]),
             section('stack', ['discovery/categories/category-grid']),
           ],
           extra: [section('stack', ['discovery/landing/trust-strip'])],

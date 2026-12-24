@@ -57,6 +57,24 @@ export const labelled = (
 ): WidgetPlacement => widget(name, options, { label });
 
 /**
+ * Rows about whoever looks, from what they opened before. They are worked out in
+ * the browser, and somebody new doesn't see them.
+ */
+export const PICKED_FOR_YOU: WidgetPlacement = {
+  widget: 'discovery/recommendations/picked-for-you',
+  design: 'carousel',
+  options: { count: 12, whenNew: 'hide' },
+};
+export const BECAUSE_YOU_LOOKED: WidgetPlacement = {
+  widget: 'discovery/recommendations/because-you-looked',
+};
+export const SEEN_BEFORE: WidgetPlacement = {
+  widget: 'discovery/recommendations/recently-viewed',
+  design: 'carousel',
+  options: { howMany: 'fixed', card: 'simple', count: 12 },
+};
+
+/**
  * A start page that opens with a market's own words above the search, in the
  * market's language. The rest of the page stays as the preset has it.
  */

@@ -1,5 +1,6 @@
 import { Preset } from '../market-definition';
 import {
+  BECAUSE_YOU_LOOKED,
   CHECKOUT,
   DETAILS,
   LANDING,
@@ -25,6 +26,7 @@ export const auctionHouse: Preset = {
           main: [
             section('stack', ['blocks/listings/listing-carousel']),
             section('stack', ['discovery/events/upcoming-events']),
+            section('stack', [BECAUSE_YOU_LOOKED]),
             section('stack', ['discovery/categories/category-grid']),
           ],
           extra: [section('stack', ['discovery/landing/newsletter-signup'])],

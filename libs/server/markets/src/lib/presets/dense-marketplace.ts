@@ -1,8 +1,10 @@
 import { Preset } from '../market-definition';
 import {
+  BECAUSE_YOU_LOOKED,
   CHECKOUT,
   DETAILS,
   LANDING,
+  PICKED_FOR_YOU,
   RESULTS,
   labelled,
   section,
@@ -24,11 +26,13 @@ export const denseMarketplace: Preset = {
           hero: [section('stack', ['blocks/heroes/search-hero'])],
           main: [
             section('stack', ['discovery/categories/category-grid']),
+            section('stack', [PICKED_FOR_YOU]),
             section('stack', ['blocks/listings/listing-grid']),
             section('columns', [
               'discovery/trends/trending-now',
               'discovery/landing/market-highlights',
             ]),
+            section('stack', [BECAUSE_YOU_LOOKED]),
           ],
           extra: [
             section('stack', ['blocks/showcases/seller-grid']),

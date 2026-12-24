@@ -1,8 +1,10 @@
 import { Preset } from '../market-definition';
 import {
+  BECAUSE_YOU_LOOKED,
   CHECKOUT,
   DETAILS,
   LANDING,
+  PICKED_FOR_YOU,
   RESULTS,
   labelled,
   section,
@@ -24,7 +26,9 @@ export const cleanShop: Preset = {
           hero: [section('stack', ['blocks/heroes/search-hero'])],
           main: [
             section('stack', ['discovery/categories/category-grid']),
+            section('stack', [PICKED_FOR_YOU]),
             section('stack', ['blocks/listings/listing-carousel']),
+            section('stack', [BECAUSE_YOU_LOOKED]),
             section('stack', ['discovery/collections/collection-grid']),
           ],
           extra: [

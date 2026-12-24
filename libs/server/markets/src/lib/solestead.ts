@@ -10,9 +10,11 @@ import {
   SHOPPING,
 } from './module-groups';
 import {
+  BECAUSE_YOU_LOOKED,
   DETAILS,
   HOW_IT_WORKS,
   LANDING,
+  PICKED_FOR_YOU,
   RESULTS,
   section,
   sections,
@@ -140,6 +142,7 @@ export const solestead: MarketDefinition = {
               when: { signedIn: true },
             },
             section('stack', ['discovery/categories/category-grid']),
+            section('stack', [PICKED_FOR_YOU]),
             section('stack', [
               {
                 widget: 'blocks/heroes/product-hero',
@@ -169,6 +172,7 @@ export const solestead: MarketDefinition = {
               },
             ]),
             section('stack', ['blocks/listings/listing-carousel']),
+            section('stack', [BECAUSE_YOU_LOOKED]),
             section('stack', ['discovery/collections/collection-grid']),
           ],
           extra: [

@@ -1,5 +1,12 @@
 import { Preset } from '../market-definition';
-import { CHECKOUT, DETAILS, LANDING, RESULTS, section } from '../page-parts';
+import {
+  CHECKOUT,
+  DETAILS,
+  LANDING,
+  RESULTS,
+  SEEN_BEFORE,
+  section,
+} from '../page-parts';
 import { personalPages } from '../personal-pages';
 import { WORK_PAGES } from '../work-pages';
 
@@ -20,6 +27,7 @@ export const luxury: Preset = {
           main: [
             section('stack', ['discovery/collections/collection-carousel']),
             section('stack', ['blocks/showcases/lookbook']),
+            section('stack', [SEEN_BEFORE]),
             section('stack', ['blocks/text/quote'], { width: 'reading' }),
           ],
           extra: [section('stack', ['blocks/calls-to-action/contact-card'])],
