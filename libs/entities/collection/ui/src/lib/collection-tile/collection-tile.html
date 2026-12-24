@@ -1,8 +1,12 @@
-<ds-image
-  ratio="1"
-  [src]="collection().cover?.src"
-  [alt]="collection().cover?.alt ?? ''"
-/>
+@if (collection().cover; as picture) {
+  <core-media-image
+    ratio="1"
+    [picture]="picture"
+    [sizes]="{ phone: '45vw', desktop: '20rem' }"
+  />
+} @else {
+  <ds-image ratio="1" alt="" [src]="undefined" />
+}
 <div class="caption">
   @if (link(); as path) {
     <a dsCardLink [coreMarketLink]="path">{{
