@@ -8,7 +8,8 @@ Even with `DATA_FILE`, the server forgets what areas keep themselves, such as pr
 
 ## Between areas
 
-- There are no messages. Every "Write a message" button is hidden, so whoever wants a home can only ask for a viewing where the seller offers one.
+- Only Farwharf and Lot & Linden have messages. Elsewhere every "Write a message" button is hidden, so whoever wants a home can only ask for a viewing where the seller offers one.
+- Checking out the bag sends the form and ends there: no order comes of it. Only an accepted offer becomes one.
 - Shipping profiles can be saved, but the listing editor doesn't offer them and buyers don't see where a seller ships to.
 - Buying a ticket online doesn't confirm the places somebody held. Only the box office does.
 - Halls have no time zone. "Today" and "on sale" follow UTC.
@@ -28,9 +29,8 @@ Even with `DATA_FILE`, the server forgets what areas keep themselves, such as pr
 ## Looks
 
 - With one widget in a layout of two columns, the other half stays empty.
-- Only Solestead has photographic pictures. What the other markets sell is drawn.
 - Pointing at a card lifts it or shows its second picture, only on the small cards. A video, buttons and swiping do nothing yet, although the studio offers them.
-- 1,115 of 9,211 components are copies of another one, so `npm run duplicates` fails. It lists them.
+- 1,112 of 9,222 components are copies of another one, so `npm run duplicates` fails. It lists them.
 
 ## Not tried
 
