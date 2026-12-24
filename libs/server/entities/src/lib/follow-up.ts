@@ -92,9 +92,13 @@ async function payOffers(
       );
     }),
   );
-  return Promise.all(
+  const paid = await Promise.all(
     found.flat().map((offer) => move(change, 'offer', offer, 'paid')),
   );
+  const isAgreed = found.length > 0 && found.every(({ length }) => length > 0);
+  return isAgreed
+    ? [...paid, await move(change, 'order', change.item, 'paid')]
+    : paid;
 }
 
 async function afterOrder(

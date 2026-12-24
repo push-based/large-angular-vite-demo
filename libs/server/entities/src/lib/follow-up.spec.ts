@@ -111,17 +111,20 @@ describe(followUp, () => {
     const paid = await follow(
       'order',
       order(90),
-      { listing: [], offer: [offer] },
+      { listing: [], offer: [offer], order: [ORDER] },
       null,
     );
     const other = await follow(
       'order',
       order(70),
-      { listing: [], offer: [offer] },
+      { listing: [], offer: [offer], order: [ORDER] },
       null,
     );
 
-    expect(paid.map(({ item }) => item)).toMatchObject([{ status: 'paid' }]);
+    expect(paid).toMatchObject([
+      { kind: 'offer', item: { id: 'demo:o1', status: 'paid' } },
+      { kind: 'order', item: { status: 'paid' } },
+    ]);
     expect(other).toEqual([]);
   });
 
