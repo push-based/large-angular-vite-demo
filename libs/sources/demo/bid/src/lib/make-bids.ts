@@ -19,7 +19,7 @@ export function makeBids(
   );
   // Five on each, every one higher and later than the one before.
   return listings.flatMap(({ id: listingId, price }, index) => {
-    const endsAt = demo.at(0.5 + chance.mostlyLow(0, 11));
+    const endsAt = demo.auctionEnd(listingId);
     return count(5, (step) => {
       const position = 6 - step;
       const amount = Math.max(

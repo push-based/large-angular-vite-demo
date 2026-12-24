@@ -71,6 +71,13 @@ export class DemoStart {
     return new Date(this.now().getTime() + days * DAY).toISOString();
   }
 
+  /** When an auction is over: the same for the lot and for every bid on it. */
+  auctionEnd(listingId: string): string {
+    const { market } = this.configuration;
+    const chance = new Chance(`${market}/auction of ${listingId}`);
+    return this.at(0.1 + chance.mostlyLow(0, 12));
+  }
+
   nameOf(kind: WorldKind, id: string): string {
     // Things from other sources can be meant as well, and we don't know those.
     return this.world.nameOf(kind, id) ?? id;

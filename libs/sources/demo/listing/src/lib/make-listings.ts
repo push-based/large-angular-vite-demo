@@ -80,7 +80,7 @@ export function makeListings(
       views: Math.round(chance.mostlyLow(8, 6_000)),
       favorites: Math.round(chance.mostlyLow(0, 260)),
       bids: isAuction ? chance.between(0, 24) : 0,
-      endsAt: isAuction ? demo.at(0.1 + chance.mostlyLow(0, 12)) : undefined,
+      endsAt: isAuction ? demo.auctionEnd(id) : undefined,
       sponsored: index % 11 === 4,
       videoAddress:
         index % 4 === 1 && !NOT_FILMED.has(goods.motif)
