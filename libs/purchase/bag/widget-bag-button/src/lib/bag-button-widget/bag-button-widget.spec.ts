@@ -26,6 +26,14 @@ describe(BagButtonWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
+  it('says what it is where there is only room for the picture', async () => {
+    mountBagButton({ design: 'compact' });
+
+    expect(
+      await screen.findByRole('link', { name: 'Bag 3 waiting' }),
+    ).toBeInstanceOf(HTMLElement);
+  });
+
   function mountBagButton({
     seed = {},
     ...placed
