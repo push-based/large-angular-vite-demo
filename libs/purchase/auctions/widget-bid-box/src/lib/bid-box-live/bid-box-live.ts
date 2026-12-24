@@ -1,88 +1,45 @@
-import { Component, computed, input, output } from '@angular/core';
+import {
+  Component,
+  afterNextRender,
+  computed,
+  inject,
+  input,
+  output,
+  signal,
+} from '@angular/core';
 import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
+import { Texts } from '@marketplace/core/localization/util';
+import { Avatar } from '@marketplace/design-system/avatar';
 import { Button } from '@marketplace/design-system/button';
 import { Bid, lowestNextBid } from '@marketplace/entities/bid/model';
+import { relativeTime } from '@marketplace/toolkit/dates';
 import { Money } from '@marketplace/toolkit/money';
+import { BidBoxPrice } from '../bid-box-price/bid-box-price';
 
 /** The latest bids, and buttons to be quick, for when many bid at once. */
 @Component({
   selector: 'purchase-bid-box-live',
-  imports: [Button, MoneyPipe, TextPipe],
-  template: `<p class="now">
-      <span>{{ (count() ? 'Highest bid' : 'Starts at') | text }}</span>
-      <strong>{{ current() | money }}</strong>
-      <small>{{ '{count} bids' | text: { count: count() } }}</small>
-    </p>
-    <ol aria-live="polite" [attr.aria-label]="'Latest bids' | text">
-      @for (bid of bids(); track bid.id) {
-        <li>
-          <span>{{ bid.bidderName }}</span> <b>{{ bid.amount | money }}</b>
-        </li>
-      }
-    </ol>
-    <div class="quick">
-      @for (amount of quick(); track amount.amount) {
-        <button
-          type="button"
-          dsButton
-          [variant]="$first ? 'primary' : 'secondary'"
-          [disabled]="busy()"
-          (click)="placed.emit(amount.amount)"
-        >
-          {{ amount | money }}
-        </button>
-      }
-    </div>`,
-  styles: `
-    :host {
-      display: grid;
-      gap: calc(var(--space) * 4);
-      padding: calc(var(--space) * 5);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius);
-      background: var(--color-surface);
-    }
-    p {
-      margin: 0;
-    }
-    .now span,
-    .now small {
-      color: var(--color-text-muted);
-    }
-    .now strong {
-      display: block;
-      font: 700 1.75rem / 1.2 var(--font-heading);
-      font-variant-numeric: tabular-nums;
-    }
-    ol {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    li {
-      display: flex;
-      justify-content: space-between;
-      gap: calc(var(--space) * 3);
-      padding-block: calc(var(--space) * 2);
-      border-block-end: 1px solid var(--color-border);
-    }
-    li:first-child {
-      color: var(--color-success);
-    }
-    .quick {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
-      gap: calc(var(--space) * 2);
-    }
-  `,
+  imports: [Avatar, BidBoxPrice, Button, MoneyPipe, TextPipe],
+  templateUrl: './bid-box-live.html',
+  styleUrl: './bid-box-live.scss',
 })
 export class BidBoxLive {
   readonly current = input.required<Money>();
   readonly least = input.required<Money>();
   readonly count = input.required<number>();
   readonly bids = input.required<readonly Bid[]>();
+  /** Whoever looks at it, to find themselves in the list. */
+  readonly ownId = input<string>();
   readonly busy = input.required<boolean>();
   readonly placed = output<number>();
+
+  private readonly texts = inject(Texts);
+  /** What is there from the start doesn't come in. */
+  protected readonly isShown = signal(false);
+
+  constructor() {
+    afterNextRender(() => this.isShown.set(true));
+  }
 
   /** The lowest one that counts, and two steps more. */
   protected readonly quick = computed(() => {
@@ -90,4 +47,12 @@ export class BidBoxLive {
     const second = lowestNextBid(first);
     return [first, second, lowestNextBid(second)];
   });
+
+  /** The bids load again with every new one, so it doesn't need a clock. */
+  protected ago(placedAt: string): string {
+    const { value, unit } = relativeTime(new Date(placedAt), new Date());
+    return new Intl.RelativeTimeFormat(this.texts.language(), {
+      numeric: 'auto',
+    }).format(unit === 'second' ? 0 : value, unit);
+  }
 }

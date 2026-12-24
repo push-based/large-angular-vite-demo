@@ -6,9 +6,16 @@ import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
+import {
+  RealtimeFake,
+  provideRealtimeFake,
+} from '@marketplace/core/realtime/testing';
 import { Session } from '@marketplace/core/session/util';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
-import { BidRepositoryFake } from '@marketplace/entities/bid/testing';
+import {
+  BidRepositoryFake,
+  bidMother,
+} from '@marketplace/entities/bid/testing';
 import {
   ListingRepositoryFake,
   listingMother,
@@ -98,6 +105,37 @@ describe(BidBoxWidget, () => {
     ).toBeInstanceOf(HTMLElement);
   });
 
+  it.each(['simple', 'live'])(
+    'follows what others bid, and says who leads, as “%s”',
+    async (design) => {
+      const own = bid('demo:21', 'demo:9', 210);
+      mountBidBox({ design, seed: { listings: [listing], bids: [own] } });
+      await screen.findByText('You lead with €210');
+
+      const higher = bid('demo:22', 'demo:3', 240);
+      TestBed.inject(BidRepositoryFake).setBids([higher, own]);
+      TestBed.inject(RealtimeFake).emit('changed', {
+        kind: 'bid',
+        id: higher.id,
+        listingId: 'demo:1',
+      });
+
+      expect(
+        await screen.findByText('Somebody bid more than your €210'),
+      ).toBeInstanceOf(HTMLElement);
+      expect(screen.getAllByText('€240')[0]).toBeInstanceOf(HTMLElement);
+    },
+  );
+
+  const bid = (id: string, bidderId: string, amount: number) =>
+    bidMother.build({
+      id,
+      bidderId,
+      listingId: 'demo:1',
+      status: 'leading',
+      amount: { amount, currency: 'EUR' },
+    });
+
   it('needs a page that is about one', async () => {
     mountBidBox({ context: {} });
 
@@ -134,6 +172,7 @@ describe(BidBoxWidget, () => {
         provideAuctionsFakes(seed),
         provideRouter([{ path: '**', children: [] }]),
         provideActionsFake(),
+        provideRealtimeFake(),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

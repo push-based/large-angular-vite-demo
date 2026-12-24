@@ -7,6 +7,12 @@ export const bidhistorySettings = widgetSettings(readBidHistoryOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'count', label: 'How many at most', type: 'number', min: 1, max: 24 },
   {
+    name: 'show',
+    label: 'Which ones first',
+    type: 'choice',
+    options: toOptions(['highest', 'latest']),
+  },
+  {
     name: 'whenEmpty',
     label: 'When there is nothing to show',
     type: 'choice',

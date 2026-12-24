@@ -1,18 +1,14 @@
 import { Component, input, output } from '@angular/core';
-import { MoneyPipe, TextPipe } from '@marketplace/core/localization/ui';
 import { Bid } from '@marketplace/entities/bid/model';
 import { Money } from '@marketplace/toolkit/money';
 import { BidBoxForm } from '../bid-box-form/bid-box-form';
+import { BidBoxPrice } from '../bid-box-price/bid-box-price';
 
 /** What it stands at, and one field. */
 @Component({
   selector: 'purchase-bid-box-simple',
-  imports: [BidBoxForm, MoneyPipe, TextPipe],
-  template: `<p class="now">
-      <span>{{ (count() ? 'Highest bid' : 'Starts at') | text }}</span>
-      <strong>{{ current() | money }}</strong>
-      <small>{{ '{count} bids' | text: { count: count() } }}</small>
-    </p>
+  imports: [BidBoxForm, BidBoxPrice],
+  template: `<purchase-bid-box-price [current]="current()" [count]="count()" />
     <purchase-bid-box-form
       [least]="least()"
       [busy]="busy()"
@@ -27,18 +23,6 @@ import { BidBoxForm } from '../bid-box-form/bid-box-form';
       border: 1px solid var(--color-border);
       border-radius: var(--radius);
       background: var(--color-surface);
-    }
-    p {
-      margin: 0;
-    }
-    .now span,
-    .now small {
-      color: var(--color-text-muted);
-    }
-    .now strong {
-      display: block;
-      font: 700 1.75rem / 1.2 var(--font-heading);
-      font-variant-numeric: tabular-nums;
     }
   `,
 })

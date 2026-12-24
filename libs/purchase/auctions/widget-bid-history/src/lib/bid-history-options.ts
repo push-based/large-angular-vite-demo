@@ -2,12 +2,15 @@
 export interface BidHistoryOptions {
   readonly title: string;
   readonly count: number;
+  /** The highest first, or what just came in. */
+  readonly show: 'highest' | 'latest';
   readonly whenEmpty: 'hide' | 'say';
 }
 
 export const BID_HISTORY_DEFAULTS: BidHistoryOptions = {
   title: 'Bids so far',
   count: 8,
+  show: 'highest',
   whenEmpty: 'say',
 };
 

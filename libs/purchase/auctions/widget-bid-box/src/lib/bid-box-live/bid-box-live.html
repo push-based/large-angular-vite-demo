@@ -1,0 +1,33 @@
+<purchase-bid-box-price [current]="current()" [count]="count()" />
+<ol aria-live="polite" [attr.aria-label]="'Latest bids' | text">
+  @for (bid of bids(); track bid.id) {
+    <li
+      [class.own]="bid.bidderId === ownId()"
+      [animate.enter]="isShown() ? 'comes' : ''"
+    >
+      <ds-avatar size="small" [name]="bid.bidderName" />
+      <span>
+        {{ bid.bidderId === ownId() ? ('You' | text) : bid.bidderName }}
+        <small
+          ><time [attr.datetime]="bid.placedAt">{{
+            ago(bid.placedAt)
+          }}</time></small
+        >
+      </span>
+      <b>{{ bid.amount | money }}</b>
+    </li>
+  }
+</ol>
+<div class="quick">
+  @for (amount of quick(); track $index) {
+    <button
+      type="button"
+      dsButton
+      [variant]="$first ? 'primary' : 'secondary'"
+      [disabled]="busy()"
+      (click)="placed.emit(amount.amount)"
+    >
+      {{ amount | money }}
+    </button>
+  }
+</div>

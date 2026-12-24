@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject, signal } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { Arrangement, Each } from '@marketplace/core/layout/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -12,7 +12,7 @@ import {
   readBidHistoryOptions,
 } from '../bid-history-options';
 
-/** Who bid what, the highest first. */
+/** Who bid what, the highest first. Or what comes in just now, in all auctions. */
 @Component({
   selector: 'purchase-bid-history-widget',
   imports: [
@@ -36,6 +36,16 @@ import {
       font: 600 1.375rem / 1.3 var(--font-heading);
       text-wrap: balance;
     }
+    .comes {
+      animation: comes calc(var(--motion) * 3) var(--ease-out);
+    }
+    @keyframes comes {
+      from {
+        background: color-mix(in srgb, var(--color-success) 22%, transparent);
+        opacity: 0;
+        translate: 0 -1.5rem;
+      }
+    }
   `,
   host: {
     '[hidden]': `options.whenEmpty === 'hide' && ((bids.hasValue() && !bids.value().items.length))`,
@@ -49,8 +59,18 @@ export class BidHistoryWidget {
   protected readonly design = this.widget.design ?? 'rows';
   protected readonly options = readBidHistoryOptions(this.widget.options);
   protected readonly bids = this.store.list(() => ({
-    sort: '-amount',
+    sort: this.options.show === 'latest' ? '-placedAt' : '-amount',
     filters: { ...(this.listingId && { listingId: this.listingId }) },
     pageSize: this.options.count,
   }));
+  /** What is there from the start doesn't come in. */
+  protected readonly isShown = signal(false);
+
+  constructor() {
+    effect((onCleanup) => {
+      if (!this.bids.hasValue()) return;
+      const shown = setTimeout(() => this.isShown.set(true));
+      onCleanup(() => clearTimeout(shown));
+    });
+  }
 }
