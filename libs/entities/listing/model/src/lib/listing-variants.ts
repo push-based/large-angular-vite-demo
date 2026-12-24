@@ -81,20 +81,37 @@ export function chosenVariant(
   );
 }
 
-/** The listing as that version: its price, how many are left and its picture first. */
+/** The listing as that version: its price, how many are left and its pictures first. */
 export function asVariant(
   listing: Listing,
   variant: ListingVariant | undefined,
 ): Listing {
   if (!variant) return listing;
   const { price = listing.price, left, image = 0 } = variant;
-  const picture = listing.pictures[image];
+  const own = picturesOf(listing, image);
+  // With pictures of its own from all sides, those of the others only confuse.
+  const others =
+    own.length > 1 ? [] : listing.pictures.filter((one) => !own.includes(one));
   return {
     ...listing,
     price,
     quantity: left,
-    pictures: picture
-      ? [picture, ...listing.pictures.filter((one) => one !== picture)]
-      : listing.pictures,
+    pictures: own.length ? [...own, ...others] : listing.pictures,
   };
+}
+
+/** From its picture up to the one another version starts with. */
+function picturesOf(listing: Listing, image: number) {
+  const starts = listingVariants(listing).map((one) => one.image ?? 0);
+  const next = Math.min(...starts.filter((start) => start > image));
+  // The last one can't know which of the rest are about it.
+  const isLast = !Number.isFinite(next);
+  const span = isLast ? sharedSpan(starts) : next - image;
+  return listing.pictures.slice(image, image + span);
+}
+
+/** As many as each version before it has. */
+function sharedSpan(starts: readonly number[]): number {
+  const [first, second] = [...new Set(starts)].sort((a, b) => a - b);
+  return second === undefined ? 1 : second - first;
 }
