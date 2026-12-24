@@ -10,7 +10,7 @@ const QUARTER_HOUR = 15 * 60_000;
 
 /**
  * Takes in files for the stand-in. No browser reaches an address there, so every file
- * counts as arrived, and a drawing is shown in its place.
+ * counts as arrived, and a picture of the demo is shown in its place.
  */
 export class UploadDesk {
   private readonly files = new Map<

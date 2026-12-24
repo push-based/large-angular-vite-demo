@@ -82,7 +82,7 @@ describe(createMediaHostMediaSource, () => {
     ]);
   });
 
-  it('shows a drawing as long as there is no real host', async () => {
+  it('shows a picture of the demo as long as there is no real host', async () => {
     const source = createMediaHostMediaSource(
       harbour,
       createMediaHostConnection(),
@@ -91,8 +91,8 @@ describe(createMediaHostMediaSource, () => {
     const { id } = await source.prepareUpload(pier);
 
     expect(await source.finishUpload(id)).toMatchObject({
-      src: expect.stringMatching(/^data:image/),
-      width: 960,
+      src: expect.stringMatching(/^\/demo\/.+\.avif$/),
+      width: 1200,
     });
   });
 
