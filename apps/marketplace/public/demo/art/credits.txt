@@ -1,0 +1,175 @@
+Paintings, prints and drawings from the Cleveland Museum of Art, Open Access.
+
+License:  CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+Changes:  smaller and in another file format
+Titles:   the demo gives them made-up names and prices.
+          What they really are, by file name:
+
+107979  View of the Custom House and Douana of London, 1763
+        https://clevelandart.org/art/1925.600
+107980  View of London Bridge and Tower, 18th Century
+        https://clevelandart.org/art/1925.601
+107982  View of the Royal Palace of Hampton Court, 18th Century
+        https://clevelandart.org/art/1925.603
+107983  View of the City and London Bridge, 1700s
+        https://clevelandart.org/art/1925.604
+107984  General View of London, 1700s
+        https://clevelandart.org/art/1925.605
+112310  Market Square, Providence, Rhode Island, During the Great September Gale, 1815
+        https://clevelandart.org/art/1930.733
+116274  Landscape, Joliet, Illinois, 1868
+        https://clevelandart.org/art/1937.119
+119703  Banks of the Seine, not dated
+        https://clevelandart.org/art/1940.540
+120460  Orchid on Rocks, 1700s
+        https://clevelandart.org/art/1941.283
+120462  Flowering Branch with Bees, 18th Century
+        https://clevelandart.org/art/1941.285
+120465  Flowering Lotus and Bud, 18th Century
+        https://clevelandart.org/art/1941.288
+120466  Flowering Lily, 18th Century
+        https://clevelandart.org/art/1941.289
+120493  The Acropolis from the Pnyx, Athens, Greece, 1844
+        https://clevelandart.org/art/1941.317
+123762  Cornus sanguinea and Aristolochia cava, c. 1700s
+        https://clevelandart.org/art/1944.278
+132220  Italian Landscape, 1700s
+        https://clevelandart.org/art/1954.708
+135559  The Turnpike Gate, 1700s
+        https://clevelandart.org/art/1958.8
+138787  The Mosque, Córdoba, 1800s
+        https://clevelandart.org/art/1963.173
+142005  The Old Grist Mill, 19th century
+        https://clevelandart.org/art/1965.535
+143651  A saddled horse, c. 1750
+        https://clevelandart.org/art/1968.106
+144082  Falcon, c. 1770
+        https://clevelandart.org/art/1968.42
+144854  Dog with pups, c. 1780
+        https://clevelandart.org/art/1969.77
+145523  Rocky Cliff on a Coast, c. 1850–1860
+        https://clevelandart.org/art/1971.105
+146878  Green Parrot, c. 1820
+        https://clevelandart.org/art/1972.285
+148368  English Warship Firing a Salute, 1690
+        https://clevelandart.org/art/1975.80
+149864  Cloud Study, 1800s
+        https://clevelandart.org/art/1980.109
+149869  Cloud Study, 1800s
+        https://clevelandart.org/art/1980.111
+149870  Cloud Study, 1800s
+        https://clevelandart.org/art/1980.112
+149871  Cloud Study, 1800s
+        https://clevelandart.org/art/1980.113
+149873  Cloud Study, 1800s
+        https://clevelandart.org/art/1980.115
+151226  The Mausoleum of Akbar at Secundrabad, early 1800s
+        https://clevelandart.org/art/1983.115
+152317  Lotuses, Insects, and Birds, 1800s
+        https://clevelandart.org/art/1985.18
+153194  Venice - Island of San Giorgio, San Lazzaro degli Armeni, the Lido, late 1800s
+        https://clevelandart.org/art/1986.170
+153195  Untitled (Venetian Gondola), late 1800s
+        https://clevelandart.org/art/1986.171
+153684  Oak Trees in a Graveyard, c. 1852–57
+        https://clevelandart.org/art/1987.20
+155043  Seven Jeweled Mountain, late 1800s
+        https://clevelandart.org/art/1989.6
+155374  Untitled (Landscape), early 1860s
+        https://clevelandart.org/art/1990.122
+155623  Hoopoe on a Citrus Tree Branch, c. 1800
+        https://clevelandart.org/art/1990.67
+155954  Durham Cathedral, 1858
+        https://clevelandart.org/art/1991.241
+156638  The Great Whirlpool, Niagara, c. 1880s
+        https://clevelandart.org/art/1992.336
+156787  Landscape with a Pavilion, c. 1700–1868
+        https://clevelandart.org/art/1992.381
+157548  Niagara, Rapids, c. 1880s
+        https://clevelandart.org/art/1994.80
+159482  Gibbons in a Landscape, early 1900s
+        https://clevelandart.org/art/1996.256
+159598  Townhouse Facade, c. 1900
+        https://clevelandart.org/art/1996.335
+159605  Study of Orchids, c. 1870s
+        https://clevelandart.org/art/1996.341
+159836  Tiger Family, late 1800s
+        https://clevelandart.org/art/1997.148
+160104  Bridgenorth, Shropshire, c. 1790
+        https://clevelandart.org/art/1997.69
+160333  Baveno, Lake Maggiore, Italy, c. 1870–80s
+        https://clevelandart.org/art/1998.190
+160335  Untitled (Bridge with Town in Distance), 1900s
+        https://clevelandart.org/art/1998.192
+160880  Bamboo, 1900s
+        https://clevelandart.org/art/1999.169
+162873  Yashamon Gate, Taiyuin Mausoleum, Nikko, Japan, c. 1870s
+        https://clevelandart.org/art/2003.358
+165290  Untitled (Pennsylvania Railroad Engine), c. 1868
+        https://clevelandart.org/art/2007.205
+170895  Vase with flower arrangement and scrollwork, c. 1750–1800
+        https://clevelandart.org/art/2013.354
+172536  Doorway Through an Inner Enclosure, Angkor Wat, Cambodia, c. 1880
+        https://clevelandart.org/art/2015.35
+172782  Landscape with Streams and Mountains, late 1700s or early 1800s
+        https://clevelandart.org/art/1915.216
+314466  Still Life: Bouquet of Flowers Emerging from the Grass, c. 1750
+        https://clevelandart.org/art/2018.161
+396870  View of Changmen Gate in Suzhou, 1700s
+        https://clevelandart.org/art/2025.100
+398727  Grasshopper on Pomegranate, 1700–1750
+        https://clevelandart.org/art/2025.116
+399966  Peonies, early 1900s
+        https://clevelandart.org/art/2022.59
+399967  Peonies and Rocks, early 1900s
+        https://clevelandart.org/art/2022.60
+439428  Homestead with picket fence and flowers, c. 1857–65
+        https://clevelandart.org/art/2021.72
+439429  High Rock Tower and Stone Cottage, Lynn, Massachusetts, c. 1862
+        https://clevelandart.org/art/2021.46
+439456  Buggy, c. 1853
+        https://clevelandart.org/art/2021.54
+522640  The Exchange, London, c. 1880
+        https://clevelandart.org/art/2022.359
+678436  Westlake Panorama, mid-1700s
+        https://clevelandart.org/art/2025.82.1
+679088  Picture of a Cat, a Bird, and a Crabapple, 1662–1735
+        https://clevelandart.org/art/2025.60
+679113  Print of Xu Gate and the City Moat, 1736–95
+        https://clevelandart.org/art/2025.85
+679345  Winter Basket: Narcissus, Camellia, and Wax Plum, 1700–1750
+        https://clevelandart.org/art/2025.106
+679346  Spring Basket: Peony, White Magnolia, and Peach Blossom, 1700–1750
+        https://clevelandart.org/art/2025.107
+679347  Bird on Pomegranate, 1700–1750
+        https://clevelandart.org/art/2025.108
+679348  Waxbills, 1700–1750
+        https://clevelandart.org/art/2025.109
+679352  Birds on Plum Branches, 1700–1750
+        https://clevelandart.org/art/2025.110
+679353  Sleeping Birds, 1700–1750
+        https://clevelandart.org/art/2025.111
+679354  Butterflies on Roses, 1700–1750
+        https://clevelandart.org/art/2025.112
+679355  Lotus Seeds and Water Caltrops, 1700–1750
+        https://clevelandart.org/art/2025.113
+679365  Apples and Pomegranates, first half of the 1700s
+        https://clevelandart.org/art/2025.114
+679366  Watermelon and Grapes, 1700–1750
+        https://clevelandart.org/art/2025.115
+679368  Bird on Lotus, 1700–1750
+        https://clevelandart.org/art/2025.118
+679369  Three Friends of Winter, 1700s
+        https://clevelandart.org/art/2025.119
+679371  Chrysanthemum, Begonia, and Blue Asters, 1700–1750
+        https://clevelandart.org/art/2025.121
+679374  Autumn Basket: Hibiscus, Yellow Hibiscus, and Chrysanthemum, 1700–1750
+        https://clevelandart.org/art/2025.124
+679376  Vase with Peony, 1700–1750
+        https://clevelandart.org/art/2025.126
+679377  Plum and Camellia in a Bronze Vase, 1700–1750
+        https://clevelandart.org/art/2025.127
+74642  Study of Camels, 1848
+        https://clevelandart.org/art/2019.248
+95261  Greek Pirates Attacking a Turkish Vessel, not dated
+        https://clevelandart.org/art/1916.1034
