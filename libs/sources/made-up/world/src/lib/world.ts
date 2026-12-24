@@ -30,6 +30,8 @@ import {
   isMarketingKind,
   makeMarketing,
 } from './marketing';
+import { agreeingFacts } from './shoe-facts';
+import { shoePictures } from './shoe-pictures';
 import { exampleValue, fits, shownValue } from './shown-attributes';
 import {
   BRANDS,
@@ -517,6 +519,12 @@ export function makeListings(
       const value = shownValue(attribute, about, apart);
       if (value !== undefined) attributes[attribute.name] ??= value;
     }
+    // Only where people can see the condition do the rest have to agree with it.
+    const saysCondition = definition.attributes.some(
+      ({ name }) => name === 'condition',
+    );
+    if (goods.motif === 'shoe' && saysCondition)
+      Object.assign(attributes, agreeingFacts(attributes, price, now, apart));
     const choice = definition.attributes.find(isMainChoice);
     const own = categories.filter((category) => category.type === type);
     const category =
@@ -551,13 +559,9 @@ export function makeListings(
       categoryId: category.id,
       categoryName: category.name,
       attributes,
-      pictures: count(chance.between(2, 4), (view) =>
-        draw({
-          motif: goods.motif,
-          hue,
-          view: view - 1,
-          alt: view === 1 ? title : `${title}, ${PICTURE[language]} ${view}`,
-        }),
+      pictures: picturesOf(
+        { goods, attributes, language, title, hue },
+        chance.between(2, 4),
       ),
       city: seller.city,
       publishedAt: new Date(
@@ -565,6 +569,54 @@ export function makeListings(
       ).toISOString(),
     };
   });
+}
+
+/** A sneaker in both of its colours, from all sides. Anything else as often as somebody drew it. */
+function picturesOf(
+  {
+    goods,
+    attributes,
+    language,
+    title,
+    hue,
+  }: {
+    readonly goods: Goods;
+    readonly attributes: Readonly<Record<string, unknown>>;
+    readonly language: Language;
+    readonly title: string;
+    readonly hue: number;
+  },
+  length: number,
+): readonly Picture[] {
+  const nameOf = (view: number) =>
+    view === 1 ? title : `${title}, ${PICTURE[language]} ${view}`;
+  const colors = goods.motif === 'shoe' ? colorsIn(attributes) : [];
+  if (colors.length) {
+    const { kind } = attributes;
+    return colors
+      .flatMap((color) =>
+        shoePictures({
+          kind: typeof kind === 'string' ? kind : undefined,
+          color,
+          language,
+          alt: title,
+        }),
+      )
+      .map((picture, index) => ({ ...picture, alt: nameOf(index + 1) }));
+  }
+  return count(length, (view) =>
+    draw({ motif: goods.motif, hue, view: view - 1, alt: nameOf(view) }),
+  );
+}
+
+/** The colours it comes in, its own first. */
+function colorsIn({
+  variants,
+}: Readonly<Record<string, unknown>>): readonly string[] {
+  const names = Array.isArray(variants)
+    ? variants.map((one) => /=([^=;|]+?) #/.exec(String(one))?.[1])
+    : [];
+  return [...new Set(names)].filter((name) => name !== undefined);
 }
 
 const statusOf = (chance: Chance): WorldStatus =>

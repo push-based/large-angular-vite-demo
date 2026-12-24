@@ -1,3 +1,4 @@
+import type { AttributeDefinition } from '@marketplace/core/catalog/util';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
 import { fixedClock } from '@marketplace/toolkit/testing';
 import { goodsOf } from './goods';
@@ -71,6 +72,58 @@ describe(makeWorld, () => {
     expect(
       new Set(softest.map(({ attributes }) => attributes['tread'])),
     ).toEqual(new Set([{ value: 4.4, unit: 'mm' }, undefined]));
+  });
+
+  it('wears a pair down as far as its condition says', () => {
+    const attributes: readonly AttributeDefinition[] = [
+      {
+        name: 'condition',
+        label: 'Condition',
+        type: 'single-choice',
+        options: ['New with box', 'Worn'],
+      },
+      { name: 'tread', label: 'Tread left', type: 'measurement', unit: 'mm' },
+    ];
+    const shoes = mergeConfiguration({
+      market: 'shoes',
+      catalog: { shoe: { label: 'Shoes', attributes } },
+    });
+
+    const { listings } = makeWorld(shoes, fixedClock().now());
+
+    const treadOf = (condition: string) =>
+      listings
+        .filter(({ attributes }) => attributes['condition'] === condition)
+        .flatMap(({ attributes: { tread } }) =>
+          tread ? [tread as { value: number }] : [],
+        );
+    expect(treadOf('New with box').map(({ value }) => value)).toEqual(
+      treadOf('New with box').map(() => 5),
+    );
+    expect(treadOf('Worn').length).toBeGreaterThan(0);
+    expect(treadOf('Worn').filter(({ value }) => value > 4)).toEqual([]);
+  });
+
+  it('shows a pair from all sides, in both of its colours', () => {
+    const shoes = mergeConfiguration({
+      market: 'shoes',
+      catalog: {
+        shoe: {
+          label: 'Shoes',
+          attributes: [],
+        },
+      },
+    });
+
+    const { listings } = makeWorld(shoes, fixedClock().now());
+
+    const [{ pictures }] = listings;
+    expect(pictures).toHaveLength(8);
+    expect(new Set(pictures.map(({ color }) => color)).size).toBe(2);
+    expect(pictures[0]).toMatchObject({
+      isCutOut: true,
+      turntable: { columns: 6, rows: 4 },
+    });
   });
 
   it.each(['demo:1', 'demo:3'])(

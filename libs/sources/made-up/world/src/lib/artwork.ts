@@ -1,5 +1,6 @@
 import type { Picture } from '@marketplace/core/media/util';
 import type { Motif } from './goods';
+import { someShoe } from './shoe-pictures';
 
 /** Drawn for this demo, on a sheet of 96 by 72. `b` is the body, `d` the darker details. */
 const SHAPES: Readonly<
@@ -134,8 +135,9 @@ const VIEWS = [
   'translate(-70 -40) scale(2.2)',
 ];
 
-/** A picture that needs no server and belongs to nobody else. */
+/** A picture that belongs to nobody else: a photograph of what we have some of, or a drawing. */
 export function draw({ motif, hue, view = 0, alt }: Drawing): Picture {
+  if (motif === 'shoe') return someShoe(hue, view, alt);
   const [body, details] = SHAPES[motif];
   const look = VIEWS[view % VIEWS.length];
   return picture(
