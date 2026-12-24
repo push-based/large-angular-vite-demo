@@ -95,6 +95,29 @@ describe(ProductHeroWidget, () => {
     expect(screen.queryAllByRole('button', { pressed: false })).toEqual([]);
   });
 
+  it('says every point about what turns', async () => {
+    mountProductHero({
+      design: 'turning',
+      options: {
+        title: 'Turned over twice',
+        points: [
+          { title: 'The sole', text: 'We measure the tread.' },
+          { title: 'The seams', text: 'We look at each.' },
+        ],
+      },
+    });
+
+    expect(
+      await screen.findByRole('heading', { name: 'Turned over twice' }),
+    ).toBeInstanceOf(HTMLElement);
+    expect(
+      screen.getAllByRole('listitem').map(({ textContent }) => textContent),
+    ).toEqual([
+      expect.stringContaining('We measure the tread.'),
+      expect.stringContaining('We look at each.'),
+    ]);
+  });
+
   const painted = (listing: Listing, color: string): Listing => ({
     ...listing,
     pictures: [{ ...listing.pictures[0], color, isCutOut: true }],

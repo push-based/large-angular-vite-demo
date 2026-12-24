@@ -12,6 +12,15 @@ export const productheroSettings = widgetSettings(readProductHeroOptions, [
   },
   { name: 'title', label: 'Title', type: 'text' },
   { name: 'text', label: 'Text', type: 'text' },
+  {
+    name: 'points',
+    label: 'What there is to say about it',
+    type: 'rows',
+    columns: [
+      { name: 'title', label: 'Title', type: 'text', required: true },
+      { name: 'text', label: 'Text', type: 'text', required: true },
+    ],
+  },
   { name: 'label', label: 'Text of the button', type: 'text' },
   {
     name: 'whenEmpty',

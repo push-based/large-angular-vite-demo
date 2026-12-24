@@ -31,6 +31,9 @@
         @if (listing.pictures[0]; as picture) {
           <core-media-image
             bare
+            [interactionSharedPicture]="
+              $index === at() ? listing.id : undefined
+            "
             [picture]="picture"
             [priority]="$first"
             [sizes]="{ phone: '110vw', desktop: '62vw' }"

@@ -391,7 +391,7 @@
           "uses": [],
           "entities": ["listing", "price"],
           "designs": {
-            "buy box": ["stacked", "sticky bar"],
+            "buy box": ["stacked", "sticky bar", "plain"],
             "bag summary": ["drawer", "panel"]
           }
         },
@@ -1486,7 +1486,7 @@
           ],
           "designs": {
             "search hero": ["centred", "split", "with map"],
-            "product hero": ["single", "trio"],
+            "product hero": ["single", "trio", "stage", "turning"],
             "editorial hero": ["magazine", "portrait"]
           }
         },

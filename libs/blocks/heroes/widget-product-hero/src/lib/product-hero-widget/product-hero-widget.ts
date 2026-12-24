@@ -14,6 +14,7 @@ import {
   ProductHeroStage,
   inDifferentColors,
 } from '../product-hero-stage/product-hero-stage';
+import { ProductHeroTurning } from '../product-hero-turning/product-hero-turning';
 import { ProductHeroTrio } from '../product-hero-trio/product-hero-trio';
 
 /** One thing the page is about, larger than anything else on it. */
@@ -26,6 +27,7 @@ import { ProductHeroTrio } from '../product-hero-trio/product-hero-trio';
     ProductHeroSingle,
     ProductHeroStage,
     ProductHeroTrio,
+    ProductHeroTurning,
     TextPipe,
   ],
   template: `@if (listings.hasValue()) {
@@ -46,6 +48,12 @@ import { ProductHeroTrio } from '../product-hero-trio/product-hero-trio';
             <blocks-product-hero-stage
               [options]="options"
               [listings]="onStage()"
+            />
+          }
+          @case ('turning') {
+            <blocks-product-hero-turning
+              [options]="options"
+              [listings]="listings.value().items"
             />
           }
           @default {
