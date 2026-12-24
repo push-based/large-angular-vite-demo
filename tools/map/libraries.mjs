@@ -235,7 +235,7 @@ const REACTS = [
   ['searching', /^search bar|search hero/],
   ['sharing', /share menu/],
   ['swiping-a-card', /card stack/],
-  ['changing-page', /^gallery$/],
+  ['changing-page', /^gallery$|^product hero$/],
   ['viewing-images', /^gallery|gallery block|photos|close-up viewer/],
   ['waiting', /search chat|result list/],
 ];
@@ -486,6 +486,8 @@ export function planLibraries() {
               core('catalog', 'util'),
               core('configuration', 'util'),
               core('layout', 'ui'),
+              core('media', 'util'),
+              'interactions/changing-page',
               'interactions/opening-a-listing',
               'interactions/pointing-at-a-card',
             ]

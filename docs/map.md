@@ -40,7 +40,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`discovery`](#discovery)                                   | Buying               |       10 |       16 |       21 |         1 |        68 |        110 |
 | [`search`](#search)                                         | Buying               |       11 |       13 |       28 |         1 |        74 |         96 |
 | [`listing`](#listing)                                       | Buying               |       12 |       14 |       30 |         1 |        79 |        116 |
-| [`purchase`](#purchase)                                     | Buying               |       12 |       20 |       22 |         1 |        80 |        116 |
+| [`purchase`](#purchase)                                     | Buying               |       12 |       20 |       22 |         1 |        80 |        117 |
 | [`orders`](#orders)                                         | Buying               |       11 |       20 |       12 |         1 |        78 |        104 |
 | [`selling`](#selling)                                       | Selling              |       14 |       29 |       17 |        16 |       107 |        157 |
 | [`insights`](#insights)                                     | Selling              |       13 |       22 |       17 |         1 |        67 |         60 |
@@ -50,7 +50,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`account`](#account)                                       | For everyone         |       10 |       24 |       10 |         1 |        69 |        116 |
 | [`communication`](#communication)                           | For everyone         |        8 |       15 |       12 |         1 |        50 |         78 |
 | [`community`](#community)                                   | For everyone         |        5 |       12 |        5 |         1 |        32 |         53 |
-| [`blocks`](#blocks)                                         | For everyone         |       15 |        0 |       55 |         1 |        86 |         86 |
+| [`blocks`](#blocks)                                         | For everyone         |       15 |        0 |       55 |         1 |        86 |         88 |
 | [`product`](#product)                                       | For everyone         |       25 |       31 |       92 |        27 |       190 |        267 |
 | [`warehouse`](#warehouse)                                   | Running the company  |       10 |       22 |        9 |         1 |        59 |        105 |
 | [`fleet`](#fleet)                                           | Running the company  |       10 |       22 |        8 |         1 |        58 |        104 |
@@ -121,9 +121,9 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                      |          |          |          |         1 |        14 |            |
 | Shell                                                       |                      |          |          |          |         1 |        10 |         11 |
 | Server                                                      |                      |          |          |          |         1 |        34 |            |
-| **Total**                                                   |                      | **1060** | **3072** | **1019** |   **707** | **7,609** | **16,852** |
+| **Total**                                                   |                      | **1060** | **3072** | **1019** |   **707** | **7,609** | **16,855** |
 
-The parts import each other 114,148 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 114,153 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |

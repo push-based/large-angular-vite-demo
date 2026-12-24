@@ -264,7 +264,7 @@ export const blocks: AreaBlocks = {
       name: 'purchase/bag/buy-box',
       label: 'Buy box',
       module: 'purchase/bag',
-      designs: ['stacked', 'sticky-bar'],
+      designs: ['stacked', 'sticky-bar', 'plain'],
       isForStaff: false,
       onPage: { shares: ['CHOSEN_QUANTITY'], reads: ['CHOSEN_VARIANT'] },
     },

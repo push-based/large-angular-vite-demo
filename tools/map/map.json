@@ -11211,6 +11211,7 @@
     {
       "name": "category",
       "uses": ["market"],
+      "core": ["media"],
       "views": ["row", "tile"]
     },
     {
@@ -11234,6 +11235,7 @@
     {
       "name": "collection",
       "uses": ["listing"],
+      "core": ["media"],
       "views": ["row", "tile"]
     },
     {

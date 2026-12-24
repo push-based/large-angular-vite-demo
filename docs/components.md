@@ -7,14 +7,14 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Where                   | Components | How it is counted                                                                                 |
 | ----------------------- | ---------: | ------------------------------------------------------------------------------------------------- |
 | Pages                   |     12,798 | 3072 pages, 4.2 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs          |      1,137 | 102 of the 1019 widgets have several designs to choose from, the others have one                  |
+| Widget designs          |      1,140 | 102 of the 1019 widgets have several designs to choose from, the others have one                  |
 | Shared parts of domains |        135 | What several pages and widgets of a domain show, where there is any                               |
 | Fields                  |        238 | 34 types, shown in 7 places                                                                       |
 | Layouts                 |        119 | 62 frames, page templates and arrangements, each with a loading state                             |
 | Entities                |       2002 | 2 views each, and more where a page shows them                                                    |
 | Design system           |        282 | 94 components with 2 inner parts each                                                             |
 | Core                    |        122 | 32 chart parts, 16 printed documents and others                                                   |
-| **Total**               | **16,852** |                                                                                                   |
+| **Total**               | **16,855** |                                                                                                   |
 
 <!-- /map -->
 
@@ -98,7 +98,7 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 | review list            | `listing/reviews`           | cards, with photos                            |
 | seller card            | `listing/sellers`           | detailed, banner                              |
 | variant picker         | `listing/variants`          | buttons, swatches, images, matrix             |
-| buy box                | `purchase/bag`              | stacked, sticky bar                           |
+| buy box                | `purchase/bag`              | stacked, sticky bar, plain                    |
 | bag summary            | `purchase/bag`              | drawer, panel                                 |
 | bid box                | `purchase/auctions`         | simple, live, sealed                          |
 | sponsored listings     | `advertising/boosts`        | in a grid, carousel                           |
@@ -168,13 +168,13 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 
 ## Blocks
 
-Sections that fit on any page: 15 groups, 55 blocks and 40 designs.
+Sections that fit on any page: 15 groups, 55 blocks and 42 designs.
 
 | Widget                      | From                  | Designs                       |
 | --------------------------- | --------------------- | ----------------------------- |
 | image banner                | `blocks/banners`      | full width, split, overlay    |
 | search hero                 | `blocks/heroes`       | centred, split, with map      |
-| product hero                | `blocks/heroes`       | single, trio                  |
+| product hero                | `blocks/heroes`       | single, trio, stage, turning  |
 | editorial hero              | `blocks/heroes`       | magazine, portrait            |
 | listing carousel            | `blocks/listings`     | peek, coverflow, full bleed   |
 | listing grid                | `blocks/listings`     | even, masonry, featured first |
