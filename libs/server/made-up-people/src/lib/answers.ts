@@ -67,7 +67,7 @@ export function buyerAnswer(facts: AnswerFacts): string | undefined {
 }
 
 function aboutTopic(topic: Topic, listing: Listing | undefined) {
-  const { saleMode, quantity = 1, per } = listing ?? {};
+  const { saleMode, quantity = 1, per, attributes } = listing ?? {};
   switch (topic) {
     case 'yes':
     case 'no':
@@ -80,7 +80,8 @@ function aboutTopic(topic: Topic, listing: Listing | undefined) {
         saleMode === 'auction' ? SELLER_SAYS.origin : SELLER_SAYS.shipping,
       ];
     case 'available':
-      return per === 'once' && quantity > 1
+      // Of a size or a colour there may be another number left.
+      return per === 'once' && quantity > 1 && !attributes?.['variants']
         ? [SELLER_SAYS.available, MORE_LEFT]
         : [SELLER_SAYS.available];
     default:

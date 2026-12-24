@@ -34,6 +34,17 @@ describe('what made-up people answer', () => {
     },
   );
 
+  it('doesn’t count what comes in sizes', () => {
+    const first = [message(ADA, 'Is it still available?')];
+    const attributes = { variants: ['Size=38 | 3', 'Size=39 | 1'] };
+
+    expect(
+      sellerAnswer(
+        talk(first, first, { quantity: 4, per: 'once', attributes }),
+      ),
+    ).toBe('Hi Ada! Yes, it is still here.');
+  });
+
   it('answers in the language it was asked in', () => {
     const asked = [message(ADA, 'Hallo, ist es noch verfügbar?')];
 
