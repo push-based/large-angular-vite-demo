@@ -60,12 +60,13 @@ export class CategoryGridWidget {
   protected readonly categories = this.store.list(() => ({
     sort: 'position',
     filters: { status: 'visible' },
-    pageSize: 60,
+    pageSize: 100,
   }));
   protected readonly shown = computed(() => {
-    const all = this.categories.hasValue()
-      ? (this.categories.value()?.items ?? [])
-      : [];
+    const { level } = this.options;
+    const all = (
+      this.categories.hasValue() ? (this.categories.value()?.items ?? []) : []
+    ).filter(({ parentId }) => level === 'all' || !parentId);
     const fitting = all.filter(({ listings }) => listings > 0);
     return (fitting.length ? fitting : all).slice(0, this.options.count);
   });

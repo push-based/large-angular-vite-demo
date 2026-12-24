@@ -186,4 +186,5 @@ export const discovery: Words = {
     'Elegido según lo que has visto. Cuanto más mires, mejor encajará.',
   'We compare the last things you opened with everything else here: the kind, the price and the details. This happens in your browser, and the list stays there.':
     'Comparamos lo último que has abierto con todo lo demás: el tipo, el precio y los detalles. Ocurre en tu navegador, y la lista se queda ahí.',
+  'Which categories': 'Qué categorías',
 };

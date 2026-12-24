@@ -2,12 +2,15 @@
 export interface CategoryGridOptions {
   readonly title: string;
   readonly count: number;
+  /** `top` leaves out what is inside another category. */
+  readonly level: 'all' | 'top';
   readonly whenEmpty: 'hide' | 'say';
 }
 
 export const CATEGORY_GRID_DEFAULTS: CategoryGridOptions = {
   title: 'Look around',
   count: 8,
+  level: 'all',
   whenEmpty: 'hide',
 };
 

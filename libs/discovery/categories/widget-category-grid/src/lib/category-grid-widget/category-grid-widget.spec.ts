@@ -49,6 +49,32 @@ describe(CategoryGridWidget, () => {
     expect(shown()).toBeLessThanOrEqual(2);
   });
 
+  it('keeps to the departments where a market has many', async () => {
+    const shown = { status: 'visible', listings: 3 } as const;
+    mountCategoryGrid({
+      options: { level: 'top' },
+      seed: {
+        categories: [
+          categoryMother.build({
+            ...shown,
+            id: 'demo:1',
+            name: 'Tools',
+            parentId: undefined,
+          }),
+          categoryMother.build({
+            ...shown,
+            id: 'demo:2',
+            name: 'Hand tools',
+            parentId: 'demo:1',
+          }),
+        ],
+      },
+    });
+
+    await screen.findByText('Tools');
+    expect(screen.queryByText('Hand tools')).toBeNull();
+  });
+
   it('leaves the heading to a tab around it', async () => {
     mountCategoryGrid({ label: 'In a tab' });
 

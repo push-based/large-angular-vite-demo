@@ -189,4 +189,5 @@ export const discovery: Words = {
     'Ausgewählt nach dem, was Sie angesehen haben. Je mehr Sie sich umsehen, desto besser passt es.',
   'We compare the last things you opened with everything else here: the kind, the price and the details. This happens in your browser, and the list stays there.':
     'Wir vergleichen, was Sie zuletzt geöffnet haben, mit allem anderen hier: Art, Preis und Einzelheiten. Das passiert in Ihrem Browser, und die Liste bleibt dort.',
+  'Which categories': 'Welche Kategorien',
 };
