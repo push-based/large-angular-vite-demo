@@ -1,10 +1,11 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output, viewChild } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { NumberInput } from '@marketplace/design-system/number-input';
 import { Listing, listingPrice } from '@marketplace/entities/listing/model';
 import { PriceLabel } from '@marketplace/entities/price/ui';
+import { Adding } from '@marketplace/interactions/adding-to-the-bag';
 import { BuyBoxOptions } from '../buy-box-options';
 import { BuyBoxWay } from '../buy-box-way';
 
@@ -14,7 +15,7 @@ import { BuyBoxWay } from '../buy-box-way';
  */
 @Component({
   selector: 'purchase-buy-box-stacked',
-  imports: [Button, Icon, NumberInput, PriceLabel, TextPipe],
+  imports: [Adding, Button, Icon, NumberInput, PriceLabel, TextPipe],
   templateUrl: './buy-box-stacked.html',
   styles: `
     :host {
@@ -57,7 +58,16 @@ export class BuyBoxStacked {
   readonly quantity = input.required<number>();
   readonly plain = input(false);
   readonly changed = output<number>();
+  /** What moves to the bag, where the market wants that. */
+  readonly picture = input<HTMLElement>();
   readonly pressed = output<void>();
 
+  private readonly adding = viewChild(Adding);
+
   protected readonly price = computed(() => listingPrice(this.listing()));
+
+  /** Once it really is in the bag. */
+  celebrate(): void {
+    void this.adding()?.celebrate();
+  }
 }

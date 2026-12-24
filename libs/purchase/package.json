@@ -34,6 +34,7 @@
     "@marketplace/entities/payment": "0.0.1",
     "@marketplace/entities/price": "0.0.1",
     "@marketplace/entities/promotion": "0.0.1",
+    "@marketplace/interactions": "0.0.1",
     "@marketplace/toolkit": "0.0.1"
   },
   "sideEffects": false,

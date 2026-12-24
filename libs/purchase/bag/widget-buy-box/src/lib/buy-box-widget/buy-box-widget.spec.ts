@@ -1,3 +1,4 @@
+import { Component, Type } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { screen } from '@testing-library/dom';
@@ -6,7 +7,11 @@ import {
   ActionsFake,
   provideActionsFake,
 } from '@marketplace/core/actions/testing';
-import { PersonalStore } from '@marketplace/core/configuration/util';
+import {
+  MarketStore,
+  PersonalStore,
+  mergeConfiguration,
+} from '@marketplace/core/configuration/util';
 import { PageState } from '@marketplace/core/page-state/util';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
@@ -15,6 +20,9 @@ import {
   ListingRepositoryFake,
   listingMother,
 } from '@marketplace/entities/listing/testing';
+import { BagTarget } from '@marketplace/interactions/adding-to-the-bag';
+import { SharedPicture } from '@marketplace/interactions/changing-page';
+import { BagStore } from '@marketplace/purchase/bag/data-access';
 import { BagSeed, provideBagFakes } from '@marketplace/purchase/bag/testing';
 import { BuyBoxWidget } from '../buy-box-widget/buy-box-widget';
 
@@ -169,11 +177,48 @@ describe(BuyBoxWidget, () => {
     },
   );
 
+  it('sends the picture to the bag, where the market wants that', async () => {
+    const flown = stubFlying();
+    mountBuyBox({ design: 'plain', page: Page });
+    TestBed.inject(MarketStore).use(
+      mergeConfiguration({
+        interactions: { 'adding-to-the-bag': 'fly-to-the-bag' },
+      }),
+    );
+    vi.spyOn(TestBed.inject(ActionsFake), 'run').mockImplementation(async () =>
+      TestBed.inject(BagStore).add('demo:1'),
+    );
+
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Put it in the bag' }),
+    );
+
+    await expect.poll(flown).toEqual(['Side of the bike']);
+  });
+
+  /** jsdom has no layout and no animations. */
+  function stubFlying() {
+    const flown: (string | null)[] = [];
+    const { getBoundingClientRect, animate } = HTMLElement.prototype;
+    HTMLElement.prototype.getBoundingClientRect = () =>
+      ({ x: 10, y: 10, width: 50, height: 50 }) as DOMRect;
+    HTMLElement.prototype.animate = function (this: HTMLElement) {
+      flown.push(this.getAttribute('alt'));
+      return { finished: Promise.resolve() } as unknown as Animation;
+    };
+    onTestFinished(() => {
+      Object.assign(HTMLElement.prototype, { getBoundingClientRect, animate });
+    });
+    return () => flown;
+  }
+
   function mountBuyBox({
     seed = { listings: [listing] },
     refusal,
+    page = BuyBoxWidget,
     ...placed
   }: Partial<PlacedWidget> & {
+    readonly page?: Type<unknown>;
     readonly seed?: BagSeed;
     readonly refusal?: number;
   } = {}) {
@@ -188,7 +233,17 @@ describe(BuyBoxWidget, () => {
     });
     const repository = TestBed.inject(ListingRepositoryFake);
     repository.refuse(refusal);
-    TestBed.createComponent(BuyBoxWidget);
+    TestBed.createComponent(page);
     return repository;
   }
 });
+
+/** With what the page and its header have around it. */
+@Component({
+  selector: 'purchase-page',
+  imports: [BagTarget, BuyBoxWidget, SharedPicture],
+  template: `<img interactionSharedPicture="demo:1" alt="Side of the bike" />
+    <span interactionBagTarget>Bag</span>
+    <purchase-buy-box-widget />`,
+})
+class Page {}

@@ -235,7 +235,7 @@ const REACTS = [
   ['searching', /^search bar|search hero/],
   ['sharing', /share menu/],
   ['swiping-a-card', /card stack/],
-  ['changing-page', /^gallery$|^product hero$/],
+  ['changing-page', /^gallery$|^product hero$|^buy box$/],
   ['viewing-images', /^gallery|gallery block|photos|close-up viewer/],
   ['waiting', /search chat|result list/],
 ];

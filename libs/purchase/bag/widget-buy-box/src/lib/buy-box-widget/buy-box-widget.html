@@ -16,15 +16,19 @@
     @switch (design) {
       @case ('sticky-bar') {
         <purchase-buy-box-sticky-bar
+          #bar
+          [picture]="picture()"
           [options]="options"
           [listing]="priced() ?? listing.value()"
           [way]="way()"
           [isAvailable]="isAvailable()"
-          (pressed)="press()"
+          (pressed)="press(bar)"
         />
       }
       @default {
         <purchase-buy-box-stacked
+          #box
+          [picture]="picture()"
           [plain]="design === 'plain'"
           [options]="options"
           [listing]="priced() ?? listing.value()"
@@ -32,7 +36,7 @@
           [isAvailable]="isAvailable()"
           [quantity]="quantity()"
           (changed)="howMany.set($event)"
-          (pressed)="press()"
+          (pressed)="press(box)"
         />
       }
     }

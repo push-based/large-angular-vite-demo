@@ -18,7 +18,15 @@
       }
     </div>
   }
-  <button type="button" dsButton size="large" wide (click)="pressed.emit()">
+  <button
+    type="button"
+    dsButton
+    interactionAdding
+    size="large"
+    wide
+    [picture]="picture()"
+    (click)="pressed.emit()"
+  >
     <ds-icon [name]="way() === 'buy' ? 'bag' : 'message'" />
     {{ (way() === 'buy' ? options().button : 'Write to the seller') | text }}
   </button>

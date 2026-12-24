@@ -1,10 +1,11 @@
-import { Component, computed, input, output } from '@angular/core';
+import { Component, computed, input, output, viewChild } from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { Listing, listingPrice } from '@marketplace/entities/listing/model';
 import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { PriceLabel } from '@marketplace/entities/price/ui';
+import { Adding } from '@marketplace/interactions/adding-to-the-bag';
 import { BuyBoxOptions } from '../buy-box-options';
 import { BuyBoxWay } from '../buy-box-way';
 
@@ -14,13 +15,19 @@ import { BuyBoxWay } from '../buy-box-way';
  */
 @Component({
   selector: 'purchase-buy-box-sticky-bar',
-  imports: [Button, Icon, ListingTitlePipe, PriceLabel, TextPipe],
+  imports: [Adding, Button, Icon, ListingTitlePipe, PriceLabel, TextPipe],
   template: `<div class="words">
       <strong>{{ listing() | listingTitle }}</strong>
       <entity-price-label [price]="price()" />
     </div>
     @if (isAvailable()) {
-      <button type="button" dsButton (click)="pressed.emit()">
+      <button
+        type="button"
+        dsButton
+        interactionAdding
+        [picture]="picture()"
+        (click)="pressed.emit()"
+      >
         <ds-icon [name]="way() === 'buy' ? 'bag' : 'message'" />
         {{
           (way() === 'buy' ? options().button : 'Write to the seller') | text
@@ -56,7 +63,16 @@ export class BuyBoxStickyBar {
   readonly listing = input.required<Listing>();
   readonly way = input.required<BuyBoxWay | undefined>();
   readonly isAvailable = input.required<boolean>();
+  /** What moves to the bag, where the market wants that. */
+  readonly picture = input<HTMLElement>();
   readonly pressed = output<void>();
 
+  private readonly adding = viewChild(Adding);
+
   protected readonly price = computed(() => listingPrice(this.listing()));
+
+  /** Once it really is in the bag. */
+  celebrate(): void {
+    void this.adding()?.celebrate();
+  }
 }
