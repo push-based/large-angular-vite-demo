@@ -15,6 +15,7 @@ import {
   toQueryParams,
 } from '@marketplace/core/api/util';
 import { MarketStore } from '@marketplace/core/configuration/util';
+import { LiveChanges } from '@marketplace/core/realtime/util';
 import type { Listing } from '@marketplace/entities/listing/model';
 import { ListingRepository } from './listing-repository';
 
@@ -32,12 +33,14 @@ export class ListingLoader {
   private readonly repository = inject(ListingRepository);
   private readonly market = inject(MarketStore);
   private readonly shared = inject(SharedLoads);
+  private readonly changes = inject(LiveChanges);
   private readonly seen = new Remembered<Listing>(LISTINGS);
   private readonly pages = new Remembered<Page<Listing>>(PAGES);
 
   /**
    * One, loaded once for everybody who shows it. Nothing while there is no id. Who
-   * comes from a list sees at once what the list knew about it.
+   * comes from a list sees at once what the list knew about it, and everybody
+   * what others change in the meantime, such as how many are left.
    */
   one(id: () => string | undefined): ResourceRef<Listing | undefined> {
     return this.shared.follow(() => {
@@ -48,6 +51,11 @@ export class ListingLoader {
             id: this.idFor(one),
             loader: () => this.repository.get(one),
             known: () => this.seen.get(this.idFor(one)),
+            whenChanged: (reload) =>
+              this.changes.listen(
+                ({ kind, id }) => kind === 'listing' && id === one,
+                reload,
+              ),
           };
     });
   }

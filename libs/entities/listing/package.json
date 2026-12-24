@@ -12,6 +12,7 @@
     "@marketplace/core/media": "0.0.1",
     "@marketplace/core/navigation": "0.0.1",
     "@marketplace/core/page-state": "0.0.1",
+    "@marketplace/core/realtime": "0.0.1",
     "@marketplace/core/search": "0.0.1",
     "@marketplace/design-system": "0.0.1",
     "@marketplace/entities/price": "0.0.1",
