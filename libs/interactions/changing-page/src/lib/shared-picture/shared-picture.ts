@@ -1,6 +1,7 @@
 import {
   DestroyRef,
   Directive,
+  ElementRef,
   Service,
   computed,
   inject,
@@ -20,7 +21,11 @@ import { changingPage } from '../changing-page';
 @Service()
 export class SharedPictures {
   private readonly waiting = signal<
-    readonly { readonly owner: object; readonly id: () => string | undefined }[]
+    readonly {
+      readonly owner: object;
+      readonly id: () => string | undefined;
+      readonly element: HTMLElement;
+    }[]
   >([]);
   /** In the address people leave, or in the one they go to. */
   private readonly involved = signal<ReadonlySet<string>>(new Set());
@@ -58,8 +63,17 @@ export class SharedPictures {
     return this.waiting().find((other) => other.id() === id)?.owner === owner;
   }
 
-  add(owner: object, id: () => string | undefined): () => void {
-    this.waiting.update((waiting) => [...waiting, { owner, id }]);
+  /** The picture of a listing on this page, for whatever starts from it. */
+  find(id: string): HTMLElement | undefined {
+    return this.waiting().find((other) => other.id() === id)?.element;
+  }
+
+  add(
+    owner: object,
+    id: () => string | undefined,
+    element: HTMLElement,
+  ): () => void {
+    this.waiting.update((waiting) => [...waiting, { owner, id, element }]);
     return () =>
       this.waiting.update((waiting) =>
         waiting.filter((other) => other.owner !== owner),
@@ -104,8 +118,9 @@ export class SharedPicture {
   });
 
   constructor() {
+    const { nativeElement } = inject<ElementRef<HTMLElement>>(ElementRef);
     inject(DestroyRef).onDestroy(
-      this.pictures.add(this, this.interactionSharedPicture),
+      this.pictures.add(this, this.interactionSharedPicture, nativeElement),
     );
   }
 }

@@ -7,7 +7,7 @@ import {
 } from '@marketplace/core/configuration/util';
 import { screen } from '@testing-library/dom';
 import { ChangingPageChoice } from '../changing-page';
-import { SharedPicture } from './shared-picture';
+import { SharedPicture, SharedPictures } from './shared-picture';
 
 describe(SharedPicture, () => {
   it('names the one people open, once, however often it is on the page', async () => {
@@ -37,6 +37,15 @@ describe(SharedPicture, () => {
     await TestBed.inject(Router).navigateByUrl('/shoes/details/shop:1');
 
     await expect.poll(readNames).toEqual(['', '', '']);
+  });
+
+  it('finds the picture of a listing', async () => {
+    mountPictures('fade');
+    await expect.poll(readNames).toEqual(['', '', '']);
+    const pictures = TestBed.inject(SharedPictures);
+
+    expect(pictures.find('shop:2')).toBe(screen.getByAltText('shop:2'));
+    expect(pictures.find('shop:9')).toBeUndefined();
   });
 
   const readNames = () =>
