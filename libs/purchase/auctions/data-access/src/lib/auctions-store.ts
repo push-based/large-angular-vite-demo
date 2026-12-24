@@ -1,14 +1,17 @@
 import {
+  DestroyRef,
   ResourceRef,
   Service,
   Signal,
   computed,
   inject,
   signal,
+  untracked,
 } from '@angular/core';
 import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import { Notifications } from '@marketplace/core/notifications/util';
 import { NextStep } from '@marketplace/core/processes/util';
+import { LiveChanges } from '@marketplace/core/realtime/util';
 import {
   BidLoader,
   BidRepository,
@@ -34,13 +37,23 @@ export class AuctionsStore {
   private readonly listingsLoader = inject(ListingLoader);
   private readonly repository = inject(BidRepository);
   private readonly notifications = inject(Notifications);
+  private readonly changes = inject(LiveChanges);
   private readonly version = signal(0);
 
-  /** Bids, a page at a time. Loads again when something changed here, and nothing while there is no request. */
+  /** Bids, a page at a time. Loads again when something changed here or somebody bids, and nothing while there is no request. */
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Bid> | undefined> {
     const found = this.bidsLoader.list(request);
+    const stop = this.changes.listen(
+      ({ kind, listingId }) =>
+        kind === 'bid' &&
+        [undefined, listingId].includes(
+          untracked(request)?.filters?.['listingId'],
+        ),
+      () => found.reload(),
+    );
+    inject(DestroyRef).onDestroy(stop);
     return reloadOn(found, this.version);
   }
 

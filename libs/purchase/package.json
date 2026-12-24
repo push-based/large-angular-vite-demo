@@ -18,6 +18,7 @@
     "@marketplace/core/notifications": "0.0.1",
     "@marketplace/core/page-state": "0.0.1",
     "@marketplace/core/processes": "0.0.1",
+    "@marketplace/core/realtime": "0.0.1",
     "@marketplace/core/seo": "0.0.1",
     "@marketplace/core/session": "0.0.1",
     "@marketplace/core/storage": "0.0.1",
