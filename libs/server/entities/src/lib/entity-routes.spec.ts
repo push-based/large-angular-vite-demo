@@ -650,6 +650,26 @@ describe('entityRoutes', () => {
     });
   });
 
+  it('takes a question about a listing to the person who sells it', async () => {
+    const server = await setup({
+      listing: [listingMother.build({ id: 'demo:1', sellerId: 'demo:kicks' })],
+      seller: [sellerMother.build({ id: 'demo:kicks', userId: 'demo:ben' })],
+      conversation: [],
+    });
+    const ada = await server.signedIn('ada');
+
+    const answer = await ada.post(`${MARKET}/conversations`, {
+      listingId: 'demo:1',
+      messages: [{ id: '1', text: 'Is it still there?' }],
+    });
+
+    expect(answer.json()).toMatchObject({
+      startedById: 'demo:ada',
+      withId: 'demo:ben',
+      unread: 1,
+    });
+  });
+
   it("doesn't know kinds that aren't there", async () => {
     const client = (await setup({ listing })).visitor();
 

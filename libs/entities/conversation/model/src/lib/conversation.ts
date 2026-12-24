@@ -9,6 +9,8 @@ export interface ConversationMessage {
   readonly authorName: string;
   readonly text: string;
   readonly sentAt: string;
+  /** What this message offers, for both to answer right where they talk. */
+  readonly offerId?: string;
 }
 
 /** One conversation, whichever source it comes from. */
@@ -25,6 +27,7 @@ export interface Conversation {
   readonly listingName?: string;
   readonly kind: ConversationKind;
   readonly messages: readonly ConversationMessage[];
+  /** For whoever didn't write the last message, see `unreadFor`. */
   readonly unread: number;
   readonly lastMessageAt: string;
 }

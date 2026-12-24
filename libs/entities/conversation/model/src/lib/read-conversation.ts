@@ -13,7 +13,7 @@ const readConversationMessage = object<ConversationMessage>(
     text: text,
     sentAt: moment,
   },
-  {},
+  { offerId: text },
 );
 
 const read = object<Conversation>(
