@@ -1,8 +1,6 @@
 @let made = offer();
 <p class="head">
-  <span>{{
-    (made.status === 'countered' ? 'Counter-offer' : 'Offer') | text
-  }}</span>
+  <span>{{ 'Offer' | text }}</span>
   <entity-offer-label [offer]="made" />
 </p>
 <p class="amount">
