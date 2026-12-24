@@ -357,10 +357,7 @@ export const moment: Reader<string> = (value) =>
   { latitude: number, longitude: number },
   {},
 );`,
-  picture: `export const picture: Reader<Picture> = object<Picture>(
-  { src: text, alt: text, width: number, height: number },
-  {},
-);`,
+  picture: `export const picture: Reader<Picture> = readPicture;`,
   listOf: `/** Leaves out the ones that don't make sense. */
 export function listOf<T>(read: Reader<T>): Reader<readonly T[]> {
   return (value) =>
