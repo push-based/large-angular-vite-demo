@@ -209,6 +209,7 @@ export const shared: Words = {
   'Client since': 'Kunde seit',
   Close: 'Schließen',
   'Close all': 'Alle schließen',
+  'Close the search': 'Suche schließen',
   Closed: 'Geschlossen',
   Closer: 'Näher heran',
   Closes: 'Schließt',
