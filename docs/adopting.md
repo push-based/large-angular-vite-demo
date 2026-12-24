@@ -125,6 +125,6 @@ For real data, write sources that fulfil the contracts in `libs/entities/<entity
 
 **Running it.** One process. `GET /api/markets` answers when it is up. It stops cleanly on `SIGTERM`. There are no metrics or traces, and errors only reach the log.
 
-**License.** `package.json` says MIT and there is no `LICENSE` file. Ask the owner before you use the code. The sneakers are renders of a model under CC BY 4.0: whoever keeps the pictures keeps `apps/marketplace/public/demo/shoes/credits.txt` too.
+**License.** `package.json` says MIT and there is no `LICENSE` file. Ask the owner before you use the code. The pictures of the demo are in `apps/marketplace/public/demo`, with a `credits.txt` in each folder. The sneakers and the cars are renders of models under CC BY 4.0: whoever keeps those pictures keeps the credits too. All other pictures are free of any condition (CC0). Some of the tractors are photographs with the real maker's name on them.
 
 See also [known gaps](known-gaps.md) and [later](later.md).
