@@ -10,7 +10,7 @@
         {{ bid.bidderId === ownId() ? ('You' | text) : bid.bidderName }}
         <small
           ><time [attr.datetime]="bid.placedAt">{{
-            ago(bid.placedAt)
+            bid.placedAt | ago
           }}</time></small
         >
       </span>
