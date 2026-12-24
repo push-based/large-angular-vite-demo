@@ -2,20 +2,21 @@ import type { DemoStart } from '@marketplace/sources/demo/connection';
 import {
   type Chance,
   AUCTION_SALES,
-  draw,
+  SALE_SUBJECTS,
+  photographedOf,
 } from '@marketplace/sources/made-up/world';
 import type { Lot } from '@marketplace/entities/lot/model';
 
 /** Without what is worked out each time: names that follow from the rest. */
 export type LotRecord = Omit<Lot, 'saleName' | 'listingName'>;
 
-const THINGS = [
-  ['Station clock', 'It runs. One glass has a small chip.'],
-  ['Six oak chairs', 'Sturdy, with new seats.'],
-  ['Map of the coast', 'Framed, a little yellow at the edges.'],
-  ['Box of tin toys', 'Most of them still wind up.'],
-  ['Writing desk', 'All drawers open. One key is missing.'],
-] as const;
+const STATES = [
+  'It works. One corner has a small chip.',
+  'Sturdy, with the marks of a long life.',
+  'A little yellow at the edges, otherwise as it was made.',
+  'Cleaned last winter. Nothing is missing.',
+  'From one household, with a note about where it stood.',
+];
 
 /** Lots on the first day, the same ones every time the server starts. */
 export function makeLots(
@@ -24,8 +25,12 @@ export function makeLots(
 ): readonly LotRecord[] {
   return count(120, (number) => {
     const sale = (number - 1) % AUCTION_SALES.length;
-    const [title, description] = chance.pick(THINGS);
-    const estimate = chance.between(60, 3_000);
+    const { type, kind } = SALE_SUBJECTS[sale];
+    const things = photographedOf(type, kind ? [kind] : undefined);
+    const lotNumber = Math.floor((number - 1) / AUCTION_SALES.length) + 1;
+    const thing = things[lotNumber % things.length];
+    const title = thing.name[demo.world.language];
+    const estimate = chance.between(thing.from, thing.to);
     const status = (
       [
         'open',
@@ -44,10 +49,10 @@ export function makeLots(
     return {
       id: `demo:${number}`,
       status,
-      number: Math.floor((number - 1) / AUCTION_SALES.length) + 1,
+      number: lotNumber,
       title,
-      description,
-      picture: draw({ motif: 'box', hue: (number * 37) % 360, alt: title }),
+      description: chance.pick(STATES),
+      picture: thing.pictures(title)[0],
       saleId: `demo:${sale + 1}`,
       listingId: undefined,
       estimate: demo.money(estimate),

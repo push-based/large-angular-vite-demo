@@ -2,6 +2,7 @@ import type { DemoStart } from '@marketplace/sources/demo/connection';
 import {
   type Chance,
   AUCTION_SALES,
+  SALE_SUBJECTS,
   draw,
 } from '@marketplace/sources/made-up/world';
 import type { AuctionSale } from '@marketplace/entities/auction-sale/model';
@@ -37,7 +38,12 @@ export function makeAuctionSales(
       name,
       about:
         'Pieces from several houses, all looked at by us before they were taken in.',
-      cover: draw({ motif: 'box', hue: (index * 53) % 360, alt: name }),
+      cover: draw({
+        motif: 'box',
+        subject: SALE_SUBJECTS[index],
+        hue: index * 5 + 1,
+        alt: name,
+      }),
       kind: chance.pick(['online', 'room', 'both'] as const),
       city: chance.pick(['Eastmere', 'Northfield', 'Port Alder', 'Lindenau']),
       startsAt: demo.at(starts),
