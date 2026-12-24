@@ -19,9 +19,21 @@
         [increaseLabel]="'One more' | text"
       />
       @if (!plain()) {
-        <span>{{ '{count} left' | text: { count: listing().quantity } }}</span>
+        <span class="left" [class.few]="listing().quantity <= 3">
+          @for (left of [listing().quantity]; track left) {
+            <span animate.enter="comes" animate.leave="goes">{{
+              '{count} left' | text: { count: left }
+            }}</span>
+          }
+        </span>
       }
     </div>
+  }
+  @if (isJustSold()) {
+    <p class="sold" role="status" animate.enter="comes" animate.leave="goes">
+      <ds-icon name="activity" [size]="16" />
+      {{ 'Somebody just bought one' | text }}
+    </p>
   }
   <button
     type="button"

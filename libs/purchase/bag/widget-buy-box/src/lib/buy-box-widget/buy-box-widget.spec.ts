@@ -13,6 +13,10 @@ import {
   mergeConfiguration,
 } from '@marketplace/core/configuration/util';
 import { PageState } from '@marketplace/core/page-state/util';
+import {
+  RealtimeFake,
+  provideRealtimeFake,
+} from '@marketplace/core/realtime/testing';
 import { provideBrowserStorageFake } from '@marketplace/core/storage/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { CHOSEN_VARIANT } from '@marketplace/entities/listing/model';
@@ -49,6 +53,24 @@ describe(BuyBoxWidget, () => {
     expect(TestBed.inject(ActionsFake).ran()).toEqual([
       { name: 'bag.add', params: { listingId: 'demo:1', quantity: '2' } },
     ]);
+  });
+
+  it('says so when somebody else was quicker', async () => {
+    mountBuyBox({ design: 'stacked' });
+    await screen.findByText('3 left');
+
+    TestBed.inject(ListingRepositoryFake).setListings([
+      { ...listing, quantity: 2 },
+    ]);
+    TestBed.inject(RealtimeFake).emit('changed', {
+      kind: 'listing',
+      id: 'demo:1',
+    });
+
+    expect(await screen.findByText('Somebody just bought one')).toBeInstanceOf(
+      HTMLElement,
+    );
+    expect(screen.getByText('2 left')).toBeInstanceOf(HTMLElement);
   });
 
   it('shows the price of the person’s group', async () => {
@@ -229,6 +251,7 @@ describe(BuyBoxWidget, () => {
         provideRouter([{ path: '**', children: [] }]),
         provideBrowserStorageFake(),
         provideActionsFake(),
+        provideRealtimeFake(),
       ],
     });
     const repository = TestBed.inject(ListingRepositoryFake);

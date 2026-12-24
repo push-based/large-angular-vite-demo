@@ -1,4 +1,12 @@
-import { Component, computed, input, output, viewChild } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  input,
+  output,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
@@ -9,6 +17,8 @@ import { PriceLabel } from '@marketplace/entities/price/ui';
 import { Adding } from '@marketplace/interactions/adding-to-the-bag';
 import { BuyBoxOptions } from '../buy-box-options';
 import { BuyBoxWay } from '../buy-box-way';
+
+const NEWS_LASTS = 7000;
 
 /**
  * A box with the price, how many, and a wide button. Or plain: only the last
@@ -71,6 +81,42 @@ import { BuyBoxWay } from '../buy-box-way';
     .note {
       display: var(--bar-rest, block);
     }
+    .left {
+      display: inline-grid;
+      overflow: clip;
+      font-variant-numeric: tabular-nums;
+    }
+    .left > span {
+      grid-area: 1 / 1;
+    }
+    .few {
+      color: var(--color-warning);
+      font-weight: 600;
+    }
+    .sold {
+      display: var(--bar-rest, flex);
+      align-items: center;
+      gap: calc(var(--space) * 1.5);
+      color: var(--color-warning);
+    }
+    .comes {
+      animation: comes calc(var(--motion) * 2) var(--ease-out);
+    }
+    .goes {
+      animation: goes calc(var(--motion) * 1.5) var(--ease-out) forwards;
+    }
+    @keyframes comes {
+      from {
+        opacity: 0;
+        translate: 0 90%;
+      }
+    }
+    @keyframes goes {
+      to {
+        opacity: 0;
+        translate: 0 -90%;
+      }
+    }
     p {
       margin: 0;
       color: var(--color-text-muted);
@@ -83,6 +129,8 @@ import { BuyBoxWay } from '../buy-box-way';
 export class BuyBoxStacked {
   readonly options = input.required<BuyBoxOptions>();
   readonly listing = input.required<Listing>();
+  /** Of all versions together: choosing another one doesn't sell anything. */
+  readonly inStock = input(0);
   readonly way = input.required<BuyBoxWay | undefined>();
   readonly isAvailable = input.required<boolean>();
   readonly quantity = input.required<number>();
@@ -95,6 +143,22 @@ export class BuyBoxStacked {
   private readonly adding = viewChild(Adding);
 
   protected readonly price = computed(() => listingPrice(this.listing()));
+
+  /** For a moment, after somebody else was quicker. */
+  protected readonly isJustSold = signal(false);
+
+  constructor() {
+    let before: number | undefined;
+    effect((onCleanup) => {
+      const left = this.inStock();
+      const isFewer = before !== undefined && left < before;
+      before = left;
+      if (!isFewer) return;
+      this.isJustSold.set(true);
+      const ends = setTimeout(() => this.isJustSold.set(false), NEWS_LASTS);
+      onCleanup(() => clearTimeout(ends));
+    });
+  }
 
   /** Once it really is in the bag. */
   celebrate(): void {
