@@ -183,6 +183,7 @@
           "alwaysOn": true,
           "core": ["search"],
           "designs": {
+            "quick filters": ["chips", "list", "tiles"],
             "filter panel": ["sidebar", "top bar"]
           }
         },

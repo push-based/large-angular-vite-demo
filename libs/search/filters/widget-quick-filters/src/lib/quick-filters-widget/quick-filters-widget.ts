@@ -10,6 +10,7 @@ import {
 } from '@marketplace/core/search/data-access';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
+import { QuickFiltersChips } from '../quick-filters-chips/quick-filters-chips';
 import { QuickFiltersList } from '../quick-filters-list/quick-filters-list';
 import {
   QuickFiltersOptions,
@@ -32,7 +33,13 @@ export interface QuickFilter {
 /** What most of the results are, and how many: one press narrows them down. */
 @Component({
   selector: 'search-quick-filters-widget',
-  imports: [EmptyState, QuickFiltersList, QuickFiltersTiles, TextPipe],
+  imports: [
+    EmptyState,
+    QuickFiltersChips,
+    QuickFiltersList,
+    QuickFiltersTiles,
+    TextPipe,
+  ],
   providers: [provideSharedSearch()],
   template: `@if (search.result()) {
     @if (!choices().length) {
@@ -48,8 +55,14 @@ export interface QuickFilter {
             (toggled)="toggle($event)"
           />
         }
-        @default {
+        @case ('list') {
           <search-quick-filters-list
+            [choices]="choices()"
+            (toggled)="toggle($event)"
+          />
+        }
+        @default {
+          <search-quick-filters-chips
             [choices]="choices()"
             (toggled)="toggle($event)"
           />
@@ -70,7 +83,7 @@ export interface QuickFilter {
 export class QuickFiltersWidget {
   private readonly widget = injectWidget<QuickFiltersOptions>();
   private readonly market = inject(MarketStore);
-  protected readonly design = this.widget.design ?? 'list';
+  protected readonly design = this.widget.design ?? 'chips';
   protected readonly options = readQuickFiltersOptions(this.widget.options);
   protected readonly search = injectSearch<unknown>();
   protected readonly choices = computed((): readonly QuickFilter[] => {
