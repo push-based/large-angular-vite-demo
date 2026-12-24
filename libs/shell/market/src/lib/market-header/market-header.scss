@@ -104,6 +104,18 @@
   }
 }
 
+/* On the narrowest phones the name and the buttons still share a row. */
+@container market-header (max-width: 250px) {
+  .brand {
+    margin-inline-end: calc(var(--space) * -3);
+    font-size: 0.9375rem;
+  }
+
+  .tools {
+    gap: 0;
+  }
+}
+
 /* Once people scroll, where the market wants that. */
 :host([data-header='small']) .brand {
   font-size: 1rem;
