@@ -47,6 +47,13 @@ describe(BagSummaryWidget, () => {
     ]);
   });
 
+  it('has no way to pay where people are paying already', async () => {
+    mountBagSummary({ design: 'panel', options: { button: '' } });
+
+    await screen.findByText('€1,060');
+    expect(screen.queryByRole('link', { name: 'Go to checkout' })).toBeNull();
+  });
+
   it('slides in when somebody opens it', async () => {
     mountBagSummary({ design: 'drawer' });
 

@@ -20,9 +20,11 @@ import { BagSummaryOptions } from '../bag-summary-options';
       <span>{{ 'Together' | text }}</span>
       <strong>{{ total() | money }}</strong>
     </p>
-    <a dsButton size="large" wide coreMarketLink="purchase/checkout">{{
-      options().button | text
-    }}</a>
+    @if (options().button; as button) {
+      <a dsButton size="large" wide coreMarketLink="purchase/checkout">{{
+        button | text
+      }}</a>
+    }
     <a dsLink coreMarketLink="purchase/bag">{{
       'See the whole bag' | text
     }}</a>`,
