@@ -196,33 +196,23 @@ export const solestead: MarketDefinition = {
           summary: [
             section(
               'stack',
-              [
-                'listing/details/key-facts',
-                'listing/variants/variant-picker',
-                {
-                  widget: 'purchase/bag/buy-box',
-                  design: 'plain',
-                  only: 'desktop',
-                },
-                {
-                  widget: 'purchase/offers/offer-button',
-                  options: { look: 'quiet' },
-                },
-              ],
+              ['listing/details/key-facts', 'listing/variants/variant-picker'],
               { gap: 'large' },
             ),
           ],
           // On a phone the price and the button stay within reach.
           actions: [
             section('stack', [
-              {
-                widget: 'purchase/bag/buy-box',
-                design: 'sticky-bar',
-                only: 'phone',
-              },
+              { widget: 'purchase/bag/buy-box', design: 'plain' },
             ]),
           ],
           main: [
+            section('stack', [
+              {
+                widget: 'purchase/offers/offer-button',
+                options: { look: 'quiet' },
+              },
+            ]),
             sections('accordion', [
               {
                 ...section('stack', [
