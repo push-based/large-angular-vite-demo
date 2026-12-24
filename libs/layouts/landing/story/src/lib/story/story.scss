@@ -23,6 +23,11 @@
   padding: var(--gap) var(--edge);
 }
 
+/* A picture at the top goes up to the edge, under a header one can see through. */
+.hero {
+  margin-block-start: calc(var(--frame-over, 0px) * -1);
+}
+
 .hero:not(:empty) + .main {
   padding-block-start: calc(var(--gap) * 0.75);
 }
@@ -72,6 +77,8 @@ footer {
     --edge: max(calc(var(--space) * 10), (100% - 1200px) / 2);
   }
   .hero {
-    --hero-height: calc(var(--frame-height, 100dvh) * 0.72);
+    --hero-height: calc(
+      var(--frame-height, 100dvh) * 0.94 + var(--frame-over, 0px)
+    );
   }
 }
