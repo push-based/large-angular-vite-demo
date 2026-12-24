@@ -31,6 +31,7 @@
     "@marketplace/entities/booking": "0.0.1",
     "@marketplace/entities/case": "0.0.1",
     "@marketplace/entities/claim": "0.0.1",
+    "@marketplace/entities/conversation": "0.0.1",
     "@marketplace/entities/guide": "0.0.1",
     "@marketplace/entities/listing": "0.0.1",
     "@marketplace/entities/offer": "0.0.1",
