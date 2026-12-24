@@ -120,14 +120,15 @@ describe(exampleValue, () => {
 });
 
 describe(aroundToday, () => {
-  it('draws the pictures an example only names', () => {
-    const [picture] = aroundToday(
-      ['drawn:boat:200:0 | At the quay'],
+  it('finds or draws the pictures an example only names', () => {
+    const [boat, shirt] = aroundToday(
+      ['drawn:boat:200:0 | At the quay', 'drawn:shirt:200:0 | On a hanger'],
       today,
     ) as string[];
 
-    expect(picture).toMatch(/^data:image\/svg\+xml,.+ \| At the quay$/);
-    expect(picture.split('|')).toHaveLength(2);
+    expect(boat).toMatch(/^\/demo\/goods\/.+\.avif \| At the quay$/);
+    expect(shirt).toMatch(/^data:image\/svg\+xml,.+ \| On a hanger$/);
+    expect(shirt.split('|')).toHaveLength(2);
   });
 
   it('moves days along, and leaves everything else alone', () => {

@@ -1,5 +1,6 @@
 import type { Picture } from '@marketplace/core/media/util';
 import type { Motif } from './goods';
+import { Subject, anyPhotograph } from './photographs/any-photograph';
 import { someShoe } from './shoe-pictures';
 
 /** Drawn for this demo, on a sheet of 96 by 72. `b` is the body, `d` the darker details. */
@@ -121,6 +122,8 @@ const SHAPES: Readonly<
 
 export interface Drawing {
   readonly motif: Motif;
+  /** What a photograph has to show, for whoever knows more than the motif. */
+  readonly subject?: Subject;
   /** From 0 to 359: the same thing in another color. */
   readonly hue: number;
   /** Another look at the same thing: 0 is all of it, the others come closer. */
@@ -136,8 +139,10 @@ const VIEWS = [
 ];
 
 /** A picture that belongs to nobody else: a photograph of what we have some of, or a drawing. */
-export function draw({ motif, hue, view = 0, alt }: Drawing): Picture {
+export function draw({ motif, subject, hue, view = 0, alt }: Drawing): Picture {
   if (motif === 'shoe') return someShoe(hue, view, alt);
+  const photograph = anyPhotograph(motif, subject, hue, view, alt);
+  if (photograph) return photograph;
   const [body, details] = SHAPES[motif];
   const look = VIEWS[view % VIEWS.length];
   return picture(
