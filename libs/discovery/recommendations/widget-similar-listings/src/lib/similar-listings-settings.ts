@@ -15,6 +15,12 @@ export const similarlistingsSettings = widgetSettings(
       max: 24,
     },
     {
+      name: 'card',
+      label: 'How much each one says',
+      type: 'choice',
+      options: toOptions(['full', 'simple']),
+    },
+    {
       name: 'whenEmpty',
       label: 'When there is nothing to show',
       type: 'choice',

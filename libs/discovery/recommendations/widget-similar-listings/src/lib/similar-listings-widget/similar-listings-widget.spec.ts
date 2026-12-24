@@ -27,6 +27,14 @@ describe(SimilarListingsWidget, () => {
     expect(shown()).toBeLessThanOrEqual(2);
   });
 
+  it('says no more than the name and the price where that is enough', async () => {
+    mountSimilarListings({ options: { card: 'simple' } });
+
+    const [name] = await screen.findAllByText(listingMother.list(1)[0].title);
+
+    expect(name.closest('entity-listing-minimal-card')).not.toBeNull();
+  });
+
   it('leaves the heading to a tab around it', async () => {
     mountSimilarListings({ label: 'In a tab' });
 
