@@ -8,7 +8,10 @@ import { PriceLabel } from '@marketplace/entities/price/ui';
 import { BuyBoxOptions } from '../buy-box-options';
 import { BuyBoxWay } from '../buy-box-way';
 
-/** A box with the price, how many, and a wide button. */
+/**
+ * A box with the price, how many, and a wide button. Or plain: only the last
+ * two, for a page that says the rest right above.
+ */
 @Component({
   selector: 'purchase-buy-box-stacked',
   imports: [Button, Icon, NumberInput, PriceLabel, TextPipe],
@@ -21,6 +24,11 @@ import { BuyBoxWay } from '../buy-box-way';
       border: 1px solid var(--color-border);
       border-radius: var(--radius);
       background: var(--color-surface);
+    }
+    :host(.plain) {
+      padding: 0;
+      border: 0;
+      background: none;
     }
     .price {
       font-size: 1.5rem;
@@ -39,6 +47,7 @@ import { BuyBoxWay } from '../buy-box-way';
       text-wrap: pretty;
     }
   `,
+  host: { '[class.plain]': 'plain()' },
 })
 export class BuyBoxStacked {
   readonly options = input.required<BuyBoxOptions>();
@@ -46,6 +55,7 @@ export class BuyBoxStacked {
   readonly way = input.required<BuyBoxWay | undefined>();
   readonly isAvailable = input.required<boolean>();
   readonly quantity = input.required<number>();
+  readonly plain = input(false);
   readonly changed = output<number>();
   readonly pressed = output<void>();
 

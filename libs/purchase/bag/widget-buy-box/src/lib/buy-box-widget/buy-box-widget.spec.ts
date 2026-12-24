@@ -157,7 +157,7 @@ describe(BuyBoxWidget, () => {
       .toBeNull();
   });
 
-  it.each(['stacked', 'sticky-bar'])(
+  it.each(['stacked', 'sticky-bar', 'plain'])(
     'says what matters as “%s”',
     async (design) => {
       mountBuyBox({ design });

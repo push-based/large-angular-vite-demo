@@ -25,6 +25,7 @@
       }
       @default {
         <purchase-buy-box-stacked
+          [plain]="design === 'plain'"
           [options]="options"
           [listing]="priced() ?? listing.value()"
           [way]="way()"

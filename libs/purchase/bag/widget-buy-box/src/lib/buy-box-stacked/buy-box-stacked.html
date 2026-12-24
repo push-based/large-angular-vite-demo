@@ -1,4 +1,6 @@
-<div class="price"><entity-price-label [price]="price()" /></div>
+@if (!plain()) {
+  <div class="price"><entity-price-label [price]="price()" /></div>
+}
 @if (isAvailable()) {
   @if (way() === 'buy' && listing().quantity > 1) {
     <div class="many">
@@ -11,7 +13,9 @@
         [decreaseLabel]="'One less' | text"
         [increaseLabel]="'One more' | text"
       />
-      <span>{{ '{count} left' | text: { count: listing().quantity } }}</span>
+      @if (!plain()) {
+        <span>{{ '{count} left' | text: { count: listing().quantity } }}</span>
+      }
     </div>
   }
   <button type="button" dsButton size="large" wide (click)="pressed.emit()">
