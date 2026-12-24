@@ -1,0 +1,14 @@
+Everything here is a render of a 3D model.
+
+Most of them: models by Poly Haven, https://polyhaven.com/models
+License:  CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/
+Changes:  some in other colors, rendered as still pictures and turntables
+
+car-*: "Car Concept" by Eric Chadwick, (c) Darmstadt Graphics Group GmbH
+          https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept
+License:  Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes:  other colors, without logos and plate, rendered as still pictures and turntables
+
+watch-*, tiles-*, solar-*: made for this demo, with materials by Poly Haven, CC0
+
+Light:    studio lighting by Poly Haven, CC0
