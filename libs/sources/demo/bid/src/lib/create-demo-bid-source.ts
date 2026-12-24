@@ -45,7 +45,8 @@ export function createDemoBidSource(
       automatic: false,
       position: 1,
       placedAt: demo.at(0),
-      endsAt: on(draft.listingId)[0]?.endsAt ?? demo.at(7),
+      endsAt:
+        on(draft.listingId)[0]?.endsAt ?? demo.auctionEnd(draft.listingId),
       ...draft,
       id,
     }),

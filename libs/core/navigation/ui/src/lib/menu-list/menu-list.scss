@@ -11,6 +11,10 @@ ul {
   list-style: none;
 }
 
+ds-icon {
+  display: var(--menu-icon, inline-block);
+}
+
 a {
   display: flex;
   align-items: center;

@@ -134,4 +134,43 @@ export const communication: Words = {
   'What people think of the market.': 'Was die Leute vom Marktplatz halten.',
   'What the market has to say.': 'Was der Marktplatz zu sagen hat.',
   'When somebody needs a person.': 'Wenn jemand einen Menschen braucht.',
+  'I can offer {amount}': 'Ich kann {amount} bieten',
+  'Less than asked for': 'Weniger als verlangt',
+  'Send offer': 'Angebot senden',
+  Yesterday: 'Gestern',
+  '{name} is typing': '{name} schreibt gerade',
+  'Asked for {amount}': 'Verlangt {amount}',
+  'Pay {amount} now': 'Jetzt {amount} bezahlen',
+  'Can you tell me more about its condition?':
+    'Können Sie mir mehr über den Zustand sagen?',
+  'Where does it come from?': 'Woher stammt es?',
+  'Can I see it before the sale ends?':
+    'Kann ich es vor dem Ende der Auktion ansehen?',
+  'Is it still available?': 'Ist es noch zu haben?',
+  'When can I come and see it?': 'Wann kann ich es mir ansehen?',
+  'Is the price negotiable?': 'Ist der Preis verhandelbar?',
+  'How long does delivery take?': 'Wie lange dauert die Lieferung?',
+  'Can I send it back if it doesn’t fit?':
+    'Kann ich es zurückschicken, wenn es nicht passt?',
+  'I can send it tomorrow': 'Ich kann es morgen verschicken',
+  Reply: 'Antworten',
+  '{name}: {text}': '{name}: {text}',
+  'You received an offer': 'Sie haben ein Angebot bekommen',
+  'You sold something': 'Sie haben etwas verkauft',
+  'Somebody has a question': 'Jemand hat eine Frage',
+  'Somebody wants to come by': 'Jemand möchte vorbeikommen',
+  'Your offer was accepted. Pay within two days to keep it.':
+    'Ihr Angebot wurde angenommen. Bezahlen Sie innerhalb von zwei Tagen, damit es gilt.',
+  'You got a counter-offer': 'Sie haben ein Gegenangebot bekommen',
+  'Your offer was declined': 'Ihr Angebot wurde abgelehnt',
+  'Your order is ready for pickup': 'Ihre Bestellung liegt zur Abholung bereit',
+  'Your money is on its way back': 'Ihr Geld ist auf dem Weg zurück',
+  'Part of your money is on its way back':
+    'Ein Teil Ihres Geldes ist auf dem Weg zurück',
+  'There is an answer to your claim':
+    'Es gibt eine Antwort auf Ihre Reklamation',
+  'The seller has a question for you': 'Der Verkäufer hat eine Frage an Sie',
+  'Your question was answered': 'Ihre Frage wurde beantwortet',
+  'Your appointment is confirmed': 'Ihr Termin ist bestätigt',
+  'Your appointment was declined': 'Ihr Termin wurde abgelehnt',
 };

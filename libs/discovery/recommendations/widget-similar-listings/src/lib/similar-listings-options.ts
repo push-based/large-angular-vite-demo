@@ -2,12 +2,15 @@
 export interface SimilarListingsOptions {
   readonly title: string;
   readonly count: number;
+  /** `simple` is the picture, the name and the price. */
+  readonly card: 'full' | 'simple';
   readonly whenEmpty: 'hide' | 'say';
 }
 
 export const SIMILAR_LISTINGS_DEFAULTS: SimilarListingsOptions = {
   title: 'Similar listings',
   count: 6,
+  card: 'full',
   whenEmpty: 'hide',
 };
 

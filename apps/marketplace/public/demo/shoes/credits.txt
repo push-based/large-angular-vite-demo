@@ -1,0 +1,8 @@
+The sneakers in these pictures are renders of a 3D model.
+
+Model:    "Materials Variants Shoe", (c) 2021 Shopify
+          https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe
+License:  Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes:  other colors, other proportions, rendered as still pictures and turntables
+
+Light:    studio lighting by Poly Haven, CC0, https://polyhaven.com

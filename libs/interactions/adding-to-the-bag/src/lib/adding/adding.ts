@@ -105,9 +105,15 @@ export class Adding {
       await copy.animate(
         [
           { transform: 'none', opacity: 1 },
-          { transform: `translate(${x}px, ${y}px) scale(0.1)`, opacity: 0.4 },
+          // Up a little and small first, so it doesn't cover the whole page.
+          {
+            transform: `translate(${x * 0.35}px, ${y * 0.35 - 24}px) scale(0.45)`,
+            opacity: 1,
+            offset: 0.45,
+          },
+          { transform: `translate(${x}px, ${y}px) scale(0.05)`, opacity: 0.6 },
         ],
-        { duration, easing: 'cubic-bezier(0.5, 0, 0.75, 0)' },
+        { duration, easing: 'cubic-bezier(0.5, 0, 0.3, 1)' },
       ).finished;
     } catch {
       // Cancelled halfway, such as by leaving the page. It was still added.
@@ -121,6 +127,7 @@ export class Adding {
     const copy = picture.cloneNode(true) as HTMLElement;
     copy.removeAttribute('id');
     copy.setAttribute('aria-hidden', 'true');
+    copy.inert = true;
     Object.assign(copy.style, {
       position: 'fixed',
       left: `${place.x}px`,
@@ -129,6 +136,7 @@ export class Adding {
       height: `${place.height}px`,
       margin: '0',
       pointerEvents: 'none',
+      viewTransitionName: 'none',
       zIndex: '1000',
     });
     this.document.body.append(copy);

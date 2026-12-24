@@ -1,4 +1,11 @@
-<div class="price"><entity-price-label [price]="price()" /></div>
+@if (plain()) {
+  <div class="words">
+    <strong>{{ listing() | listingTitle }}</strong>
+    <entity-price-label [price]="price()" />
+  </div>
+} @else {
+  <div class="price"><entity-price-label [price]="price()" /></div>
+}
 @if (isAvailable()) {
   @if (way() === 'buy' && listing().quantity > 1) {
     <div class="many">
@@ -11,15 +18,38 @@
         [decreaseLabel]="'One less' | text"
         [increaseLabel]="'One more' | text"
       />
-      <span>{{ '{count} left' | text: { count: listing().quantity } }}</span>
+      @if (!plain()) {
+        <span class="left" [class.few]="listing().quantity <= 3">
+          @for (left of [listing().quantity]; track left) {
+            <span animate.enter="comes" animate.leave="goes">{{
+              '{count} left' | text: { count: left }
+            }}</span>
+          }
+        </span>
+      }
     </div>
   }
-  <button type="button" dsButton size="large" wide (click)="pressed.emit()">
+  @if (isJustSold()) {
+    <p class="sold" role="status" animate.enter="comes" animate.leave="goes">
+      <ds-icon name="activity" [size]="16" />
+      {{ 'Somebody just bought one' | text }}
+    </p>
+  }
+  <button
+    type="button"
+    dsButton
+    class="go"
+    interactionAdding
+    size="large"
+    wide
+    [picture]="picture()"
+    (click)="pressed.emit()"
+  >
     <ds-icon [name]="way() === 'buy' ? 'bag' : 'message'" />
     {{ (way() === 'buy' ? options().button : 'Write to the seller') | text }}
   </button>
   @if (way() === 'buy') {
-    <p>{{ options().note | text }}</p>
+    <p class="note">{{ options().note | text }}</p>
   }
 } @else {
   <p role="status">{{ 'Somebody was quicker, this one is gone' | text }}</p>

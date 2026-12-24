@@ -1,4 +1,5 @@
 import type { InEveryLanguage } from './languages';
+import type { Subject } from './photographs/any-photograph';
 
 /** What the picture shows. */
 export type Motif =
@@ -41,6 +42,8 @@ export type Per = 'once' | 'hour' | 'night' | 'week' | 'month' | 'kilogram';
 /** What we can guess about a kind of listing from what a market calls it. */
 export interface Goods {
   readonly motif: Motif;
+  /** What a photograph of it shows. */
+  readonly subject?: Subject;
   /** One of them. A service comes with the word before who offers it. Without, the market's own word has to do. */
   readonly noun?: InEveryLanguage<string>;
   /** What most of them cost, in whole euros or whatever the market uses. */
@@ -473,10 +476,11 @@ const ANYTHING: Goods = {
   nature: 'thing',
 };
 
-/** @param words what a market calls it: the name of the listing type and its label */
-export function goodsOf(...words: readonly string[]): Goods {
-  const text = words.join(' ').toLowerCase().replaceAll('-', ' ');
-  return KNOWN.find((one) => one.words.test(text))?.goods ?? ANYTHING;
+/** By what a market calls it: the name of the listing type and its label. */
+export function goodsOf(type: string, label = ''): Goods {
+  const text = `${type} ${label}`.toLowerCase().replaceAll('-', ' ');
+  const goods = KNOWN.find((one) => one.words.test(text))?.goods ?? ANYTHING;
+  return { ...goods, subject: { type } };
 }
 
 /** A price somebody would really write down: 1,250 and not 1,247.31. */

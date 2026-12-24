@@ -65,6 +65,25 @@ describe(tellPeople, () => {
     },
   );
 
+  it('tells the other one about a new message, and not that it was read', async () => {
+    const said = { id: '1', authorName: 'Ada', text: 'Is it still there?' };
+    const conversation = { id: 'demo:1', startedById: ADA, withId: BEN };
+
+    const about = { kind: 'conversation', by: ADA } as const;
+    const item = { ...conversation, messages: [said] };
+
+    expect(
+      await tellAbout({
+        ...about,
+        before: { ...conversation, messages: [] },
+        item,
+      }),
+    ).toEqual([[BEN, 'message.received']]);
+    expect(
+      await tellAbout({ ...about, before: item, item: { ...item, unread: 0 } }),
+    ).toEqual([]);
+  });
+
   it('tells the seller behind an order what comes back', async () => {
     const told = await tellAbout({
       kind: 'claim',
@@ -108,7 +127,7 @@ describe(tellPeople, () => {
     const told: [string, string][] = [];
     const hub = {
       countFor: () => 1,
-      notify: (person: string, { topic }: { topic: string }) =>
+      notify: (person: string, _: string, { topic }: { topic: string }) =>
         told.push([person, topic]),
     } as unknown as LiveHub;
     const kinds: Readonly<Record<string, unknown[]>> = {
@@ -129,7 +148,7 @@ describe(tellPeople, () => {
     } as unknown as MarketData;
 
     await tellPeople(hub, {
-      market: { data },
+      market: { data, configuration: { market: 'sneakers' } },
       kind: change.kind,
       item: change.item,
       before: change.before,

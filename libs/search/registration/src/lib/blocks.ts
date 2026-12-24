@@ -301,7 +301,7 @@ export const blocks: AreaBlocks = {
       name: 'search/filters/quick-filters',
       label: 'Quick filters',
       module: 'search/filters',
-      designs: ['list', 'tiles'],
+      designs: ['chips', 'list', 'tiles'],
       isForStaff: false,
     },
     {

@@ -1,6 +1,7 @@
 import type { Chance } from './chance';
 import type { Goods } from './goods';
 import type { Language } from './languages';
+import { Photographed, nameIn } from './photographs/photographed';
 import { City, onStreet, personName } from './made-up-names';
 import { LEARNING, ONE_OF, WHO_DOES } from './words';
 
@@ -39,4 +40,21 @@ export function titleOf(
   return language === 'en'
     ? `${name} ${what.toLowerCase()}`
     : `${what} ${name}`;
+}
+
+/** What somebody would write above a picture of it: what it is, and often who made it. */
+export function titleOfPhotographed(
+  thing: Photographed,
+  {
+    goods: { motif },
+    brand,
+    model,
+    language,
+  }: Pick<Named, 'goods' | 'brand' | 'model' | 'language'>,
+  chance: Chance,
+): string {
+  const name = nameIn(thing, language);
+  // Watches and cars go by brand and model: "Velmora Comet 4 with a blue dial".
+  if (motif === 'watch' || motif === 'car') return `${brand} ${model} ${name}`;
+  return chance.happens(0.5) ? name : `${name}, ${brand}`;
 }

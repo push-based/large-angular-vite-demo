@@ -58,6 +58,10 @@ describe('the rules of an offer', () => {
     expect(
       amountOnTheTable(create({ ...prices, status: 'countered' })),
     ).toEqual(euros(90));
+    // Agreeing on it doesn't bring the first one back.
+    expect(amountOnTheTable(create({ ...prices, status: 'accepted' }))).toEqual(
+      euros(90),
+    );
   });
 
   it('says how far below the asking price it is', () => {

@@ -39,13 +39,16 @@ export function isOfferOpen({ status }: Pick<Offer, 'status'>): boolean {
   return OPEN.includes(status);
 }
 
-/** What accepting it now would cost: the counter-offer, if there is one. */
+/** What the seller asked for instead counts from then on. */
+const COUNTERED: readonly OfferStatus[] = ['countered', 'accepted', 'paid'];
+
+/** What it costs whoever takes it, or took it: the counter-offer, if there is one. */
 export function amountOnTheTable({
   status,
   amount,
   counterAmount,
 }: Offer): Money {
-  return status === 'countered' && counterAmount ? counterAmount : amount;
+  return COUNTERED.includes(status) && counterAmount ? counterAmount : amount;
 }
 
 /** In percent. Zero when it is as much as asked, or more. */

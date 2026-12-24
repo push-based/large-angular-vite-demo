@@ -28,6 +28,8 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [recommendations/feature-picked-for-you](recommendations/feature-picked-for-you/README.md): Find something worth looking at (recommendations). The "picked for you" page.
 - [recommendations/widget-similar-listings](recommendations/widget-similar-listings/README.md): Find something worth looking at (recommendations). The "similar listings" widget.
 - [recommendations/widget-recently-viewed](recommendations/widget-recently-viewed/README.md): Find something worth looking at (recommendations). The "recently viewed" widget.
+- [recommendations/widget-because-you-looked](recommendations/widget-because-you-looked/README.md): Find something worth looking at (recommendations). The "because you looked" widget.
+- [recommendations/widget-picked-for-you](recommendations/widget-picked-for-you/README.md): Find something worth looking at (recommendations). The "picked for you" widget.
 - [recommendations/widget-bought-together](recommendations/widget-bought-together/README.md): Find something worth looking at (recommendations). The "bought together" widget.
 - [recommendations/widget-picked-for-your-group](recommendations/widget-picked-for-your-group/README.md): Find something worth looking at (recommendations). The "picked for your group" widget.
 - [recommendations/data-access](recommendations/data-access/README.md): Find something worth looking at (recommendations). Loads, keeps and changes it.

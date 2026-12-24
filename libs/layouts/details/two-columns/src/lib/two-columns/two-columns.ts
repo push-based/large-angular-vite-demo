@@ -1,6 +1,6 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, input } from '@angular/core';
-import { LayoutSlots } from '@marketplace/core/layout/util';
+import { LayoutSlots, Only } from '@marketplace/core/layout/util';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import { TWO_COLUMNS_OPTIONS } from '../two-columns-options';
 
@@ -11,7 +11,7 @@ import { TWO_COLUMNS_OPTIONS } from '../two-columns-options';
  */
 @Component({
   selector: 'layout-details-two-columns',
-  imports: [NgTemplateOutlet, TextPipe],
+  imports: [NgTemplateOutlet, Only, TextPipe],
   templateUrl: './two-columns.html',
   styleUrl: './two-columns.scss',
   host: {

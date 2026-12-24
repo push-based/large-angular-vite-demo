@@ -21,6 +21,8 @@ import { BagItem } from '@marketplace/purchase/bag/data-access';
     }
     /* Below the name where there is no room for both. */
     entity-listing-row {
+      --listing-row-picture: clamp(4.5rem, 14vw, 7rem);
+
       flex-wrap: wrap;
     }
     .actions {

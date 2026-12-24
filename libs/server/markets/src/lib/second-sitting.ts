@@ -68,7 +68,13 @@ export const secondSitting: MarketDefinition = {
         label: 'Lamps and decor',
         attributes: [
           attribute('kind', 'Kind', 'single-choice', {
-            options: ['Floor lamps', 'Table lamps', 'Rugs', 'Mirrors'],
+            options: [
+              'Lamps',
+              'Mirrors and frames',
+              'Vases',
+              'Textiles',
+              'Clocks',
+            ],
             filter: 'list',
             required: true,
           }),

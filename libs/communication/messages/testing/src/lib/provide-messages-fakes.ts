@@ -15,10 +15,30 @@ import {
   conversationMother,
   provideConversationRepositoryFake,
 } from '@marketplace/entities/conversation/testing';
+import { Listing } from '@marketplace/entities/listing/model';
+import {
+  ListingRepositoryFake,
+  listingMother,
+  provideListingRepositoryFake,
+} from '@marketplace/entities/listing/testing';
+import { Offer } from '@marketplace/entities/offer/model';
+import {
+  OfferRepositoryFake,
+  provideOfferRepositoryFake,
+} from '@marketplace/entities/offer/testing';
+import { Seller } from '@marketplace/entities/seller/model';
+import {
+  SellerRepositoryFake,
+  provideSellerRepositoryFake,
+  sellerMother,
+} from '@marketplace/entities/seller/testing';
 
 /** What there is. A few believable ones of each, unless a test says otherwise. */
 export interface MessagesSeed {
   readonly conversations?: readonly Conversation[];
+  readonly listings?: readonly Listing[];
+  readonly offers?: readonly Offer[];
+  readonly sellers?: readonly Seller[];
 }
 
 /**
@@ -43,9 +63,19 @@ export function provideMessagesFakes(
       } satisfies LayoutRegistry,
     },
     provideConversationRepositoryFake(),
+    provideListingRepositoryFake(),
+    provideOfferRepositoryFake(),
+    provideSellerRepositoryFake(),
     provideEnvironmentInitializer(() => {
       inject(ConversationRepositoryFake).setConversations(
         seed.conversations ?? conversationMother.list(5),
+      );
+      inject(ListingRepositoryFake).setListings(
+        seed.listings ?? listingMother.list(5),
+      );
+      inject(OfferRepositoryFake).setOffers(seed.offers ?? []);
+      inject(SellerRepositoryFake).setSellers(
+        seed.sellers ?? sellerMother.list(5, { userId: 'demo:2' }),
       );
     }),
   ]);

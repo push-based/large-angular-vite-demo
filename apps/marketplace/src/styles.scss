@@ -1,4 +1,12 @@
+@use './styles/fonts';
 @use './styles/interactions';
+
+/* The color of a room, known as a color so that it can change slowly. */
+@property --scene {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
 
 /* The values a market starts from. Its theme replaces them. */
 :root {
@@ -18,7 +26,22 @@
   --space: 4px;
   --font-body: system-ui, sans-serif;
   --font-heading: var(--font-body);
+  /* The headings of the parts of a page. */
+  --text-section: clamp(1.375rem, 1.1rem + 1.2vw, 2.125rem);
   --motion: 200ms;
+  /* Fast at first, then it settles. The second one goes a little too far and comes back. */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: linear(
+    0,
+    0.32 8%,
+    0.78 17%,
+    1.06 27%,
+    1.11 34%,
+    1.06 45%,
+    0.99 60%,
+    1.002 78%,
+    1
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

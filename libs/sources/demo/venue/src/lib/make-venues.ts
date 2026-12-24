@@ -30,7 +30,7 @@ export function makeVenues(
       city: city.name,
       access: ACCESS.filter((_, at) => (at + index) % 3 !== 0),
       picture: draw({
-        motif: 'house',
+        motif: 'ticket',
         hue: (index * 53 + 20) % 360,
         view: index,
         alt: name,

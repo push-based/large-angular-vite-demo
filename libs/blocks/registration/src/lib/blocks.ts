@@ -51,7 +51,7 @@ export const blocks: AreaBlocks = {
       name: 'blocks/heroes/product-hero',
       label: 'Product hero',
       module: 'blocks/heroes',
-      designs: ['single', 'trio'],
+      designs: ['single', 'trio', 'stage', 'turning'],
       isForStaff: false,
     },
     {

@@ -13,24 +13,26 @@
   }
   <span class="subtitle">{{ listing().sellerName }}</span>
 </div>
-<dl>
-  <div>
-    <dt>{{ 'Category' | text }}</dt>
-    <dd>{{ listing().categoryName }}</dd>
-  </div>
-  <div>
-    <dt>{{ 'Available' | text }}</dt>
-    <dd>{{ listing().quantity | number }}</dd>
-  </div>
-  <div>
-    <dt>{{ 'Published' | text }}</dt>
-    <dd>
-      <time [attr.datetime]="listing().publishedAt">{{
-        listing().publishedAt | date
-      }}</time>
-    </dd>
-  </div>
-</dl>
+@if (!brief()) {
+  <dl>
+    <div>
+      <dt>{{ 'Category' | text }}</dt>
+      <dd>{{ listing().categoryName }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Available' | text }}</dt>
+      <dd>{{ listing().quantity | number }}</dd>
+    </div>
+    <div>
+      <dt>{{ 'Published' | text }}</dt>
+      <dd>
+        <time [attr.datetime]="listing().publishedAt">{{
+          listing().publishedAt | date
+        }}</time>
+      </dd>
+    </div>
+  </dl>
+}
 <div class="end">
   <strong>{{ listing().price | money }}</strong>
   @if (listing().status !== 'live') {

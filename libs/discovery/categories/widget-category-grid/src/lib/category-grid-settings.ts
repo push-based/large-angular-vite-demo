@@ -7,6 +7,12 @@ export const categorygridSettings = widgetSettings(readCategoryGridOptions, [
   { name: 'title', label: 'Heading', type: 'text' },
   { name: 'count', label: 'How many at most', type: 'number', min: 1, max: 24 },
   {
+    name: 'level',
+    label: 'Which categories',
+    type: 'choice',
+    options: toOptions(['all', 'top']),
+  },
+  {
     name: 'whenEmpty',
     label: 'When there is nothing to show',
     type: 'choice',

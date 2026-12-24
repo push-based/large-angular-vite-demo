@@ -66,6 +66,27 @@ describe(chosenVariant, () => {
 });
 
 describe(asVariant, () => {
+  it('shows its own pictures from all sides, and none of another colour', () => {
+    const pictures = ['moss', 'moss-back', 'sand', 'sand-back'].map((name) => ({
+      src: `/${name}.jpg`,
+      alt: name,
+    }));
+    const listing = {
+      ...LISTING,
+      pictures,
+      attributes: {
+        variants: [
+          'Colour=Moss; Size=M | 4 | 1',
+          'Colour=Sand; Size=M | 2 | 3',
+        ],
+      },
+    } as unknown as Listing;
+
+    const sand = asVariant(listing, chosenVariant(listing, { Colour: 'Sand' }));
+
+    expect(sand.pictures.map(({ alt }) => alt)).toEqual(['sand', 'sand-back']);
+  });
+
   it('has the price, the number and the picture of that version', () => {
     const sand = asVariant(LISTING, chosenVariant(LISTING, { Colour: 'Sand' }));
 

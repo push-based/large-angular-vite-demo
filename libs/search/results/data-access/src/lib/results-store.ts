@@ -36,6 +36,11 @@ export class ResultsStore {
     return this.listingsLoader.one(id);
   }
 
+  /** Who opens one of these, from any list, sees it at once. */
+  remember(listings: readonly Listing[]): void {
+    this.listingsLoader.remember(listings);
+  }
+
   /** How many there are, such as `count({ status: 'draft' })`. */
   count(
     filters: Readonly<Record<string, string>> = {},

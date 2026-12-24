@@ -12,7 +12,12 @@ import { BagItem, bagTotal } from '@marketplace/purchase/bag/data-access';
   template: `<ds-card>
     <h2>{{ 'Your order' | text }}</h2>
     <dl>
-      <dt>{{ '{count} things' | text: { count: count() } }}</dt>
+      <dt>
+        {{
+          (count() === 1 ? 'One thing' : '{count} things')
+            | text: { count: count() }
+        }}
+      </dt>
       <dd>{{ total() | money }}</dd>
     </dl>
     <p>{{ 'Delivery is worked out in the next step.' | text }}</p>

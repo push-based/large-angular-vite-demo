@@ -53,3 +53,13 @@ export function otherPersonIn(
     ? { id: startedById, name: startedByName }
     : { id: withId, name: withName };
 }
+
+/** How many of them somebody hasn't seen yet. Never their own. */
+export function unreadFor(
+  personId: string | undefined,
+  conversation: Pick<Conversation, 'messages' | 'unread'>,
+): number {
+  return lastMessageOf(conversation)?.authorId === personId
+    ? 0
+    : conversation.unread;
+}

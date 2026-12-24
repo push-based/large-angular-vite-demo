@@ -21,7 +21,7 @@ export function makeGuides(demo: DemoStart, chance: Chance): readonly Guide[] {
     const isEvent = guide.kind === 'event';
     const status = chance.weighted({ published: 8, draft: 1, archived: 1 });
     const cover = draw({
-      motif: goods.motif,
+      ...goods,
       hue: (number * 41) % 360,
       view: number % 2,
       alt: guide.title,

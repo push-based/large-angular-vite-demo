@@ -24,7 +24,32 @@
       }
     </ng-template>
     <ng-template coreSlot="main">
-      <communication-conversation-page-story [conversation]="shown" />
+      <div class="talk">
+        <communication-message-thread
+          [attr.aria-label]="'Messages' | text"
+          [conversation]="shown"
+          [ownId]="chat.ownId()"
+          [offers]="chat.offers()"
+          [typing]="chat.typing()"
+          [sending]="chat.sending()"
+          [busy]="work.isBusy()"
+          (answered)="answer($event.offer, $event.answer)"
+          (paid)="pay($event)"
+        />
+        @if (work.problem(); as problem) {
+          <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+        }
+        @if (shown.status === 'open') {
+          <communication-message-composer
+            [(text)]="written"
+            [suggestions]="chat.isSeller() ? answers : []"
+            [askingPrice]="chat.openToOffers()"
+            [busy]="work.isBusy()"
+            (said)="say($event)"
+            (offered)="offer($event)"
+          />
+        }
+      </div>
 
       <entity-conversation-inspector
         [conversation]="shown"
@@ -36,7 +61,10 @@
       }
     </ng-template>
     <ng-template coreSlot="side" use="default">
-      <communication-conversation-page-facts [conversation]="shown" />
+      <communication-conversation-page-facts
+        [conversation]="shown"
+        [other]="chat.otherName() ?? shown.withName"
+      />
     </ng-template>
     <ng-template coreSlot="related" use="default">
       @if (others().length) {

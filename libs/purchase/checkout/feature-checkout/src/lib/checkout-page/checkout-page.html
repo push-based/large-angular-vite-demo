@@ -7,6 +7,31 @@
       heading="Checkout"
       intro="A few short steps, and it is yours."
     />
+    @if (offer.hasValue()) {
+      @let agreed = offer.value();
+      <section class="agreed" [attr.aria-label]="'What you agreed on' | text">
+        <ds-image
+          ratio="1"
+          alt=""
+          [src]="listing.hasValue() ? listing.value().pictures[0]?.src : ''"
+        />
+        <p>
+          <strong>{{ agreed.listingName }}</strong>
+          <span>{{
+            'You and {seller} agreed on this price'
+              | text: { seller: agreed.sellerName }
+          }}</span>
+        </p>
+        <p class="price">
+          <strong>{{ amount(agreed) | money }}</strong>
+          @if (amount(agreed).amount < agreed.askingPrice.amount) {
+            <s>{{ agreed.askingPrice | money }}</s>
+          }
+        </p>
+      </section>
+    } @else if (offer.error()) {
+      <core-load-failure [error]="offer.error()" (retry)="offer.reload()" />
+    }
   </ng-template>
   <ng-template coreSlot="main" use="last">
     @if (flow.isDone()) {
@@ -14,6 +39,11 @@
         heading="Thank you. Your order is in, and the seller knows."
         (again)="flow.startAgain()"
       >
+        @if (orderedId(); as id) {
+          <a dsButton [coreMarketLink]="'orders/history/order/' + id">{{
+            'See your order' | text
+          }}</a>
+        }
       </core-form-success>
     } @else {
       <core-form-flow [flow]="flow" submitLabel="Pay now" (sent)="send()" />

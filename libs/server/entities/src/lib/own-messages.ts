@@ -19,14 +19,24 @@ export function withOwnMessages(
   const known = new Set(kept.map(({ id }) => id));
   const added = sent
     .filter(({ id, text }) => !known.has(id) && typeof text === 'string')
-    .map(({ text }) => ({
+    .map(({ text, offerId }) => ({
       id: randomUUID(),
       authorId: user?.id,
       authorName: user?.name,
       text: String(text).slice(0, LONGEST),
       sentAt: new Date().toISOString(),
+      // Whoever may not see the offer sees that there is one, and no more.
+      ...(typeof offerId === 'string' && { offerId }),
     }));
-  return { ...draft, messages: [...kept, ...added] };
+  if (!added.length) return { ...draft, messages: kept };
+  // The other one hasn't seen any of what was said since they wrote.
+  const isSecond = kept.at(-1)?.['authorId'] === user?.id;
+  const waiting = isSecond ? Number(before?.['unread'] ?? 0) : 0;
+  return {
+    ...draft,
+    messages: [...kept, ...added],
+    unread: waiting + added.length,
+  };
 }
 
 function listOf(value: unknown): readonly Body[] {

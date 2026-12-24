@@ -16,6 +16,7 @@
       }
       <entity-listing-collection
         [like]="like"
+        [card]="options.card === 'simple' ? 'minimal' : undefined"
         even
         [label]="options.title | text"
         link="listing/details"

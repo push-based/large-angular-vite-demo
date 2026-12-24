@@ -18,6 +18,7 @@
     "@marketplace/core/notifications": "0.0.1",
     "@marketplace/core/page-state": "0.0.1",
     "@marketplace/core/processes": "0.0.1",
+    "@marketplace/core/realtime": "0.0.1",
     "@marketplace/core/seo": "0.0.1",
     "@marketplace/core/session": "0.0.1",
     "@marketplace/core/storage": "0.0.1",
@@ -34,6 +35,7 @@
     "@marketplace/entities/payment": "0.0.1",
     "@marketplace/entities/price": "0.0.1",
     "@marketplace/entities/promotion": "0.0.1",
+    "@marketplace/interactions": "0.0.1",
     "@marketplace/toolkit": "0.0.1"
   },
   "sideEffects": false,

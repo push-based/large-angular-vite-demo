@@ -1,5 +1,5 @@
 import type { Money } from '@marketplace/toolkit/money';
-import type { Picture } from '@marketplace/core/media/util';
+import { readPicture, type Picture } from '@marketplace/core/media/util';
 
 /** Gives back what it understands, or `undefined`. */
 export type Reader<T> = (value: unknown) => T | undefined;
@@ -54,10 +54,7 @@ export const money: Reader<Money> = object<Money>(
   {},
 );
 
-export const picture: Reader<Picture> = object<Picture>(
-  { src: text, alt: text, width: number, height: number },
-  {},
-);
+export const picture: Reader<Picture> = readPicture;
 
 export function oneOf<Value extends string>(
   options: readonly { readonly value: Value }[],

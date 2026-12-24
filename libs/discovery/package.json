@@ -10,7 +10,6 @@
     "@marketplace/core/catalog": "0.0.1",
     "@marketplace/core/charts": "0.0.1",
     "@marketplace/core/configuration": "0.0.1",
-    "@marketplace/core/consent": "0.0.1",
     "@marketplace/core/errors": "0.0.1",
     "@marketplace/core/forms": "0.0.1",
     "@marketplace/core/layout": "0.0.1",

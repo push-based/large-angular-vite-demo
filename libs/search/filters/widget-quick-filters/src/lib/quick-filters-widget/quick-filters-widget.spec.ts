@@ -53,27 +53,33 @@ describe(QuickFiltersWidget, () => {
     expect(rows[1].textContent).toMatch(/Heat pump\s*1/);
   });
 
-  it('narrows down, and opens up again', async () => {
-    mountQuickFilters({ design: 'tiles' });
+  it.each(['chips', 'tiles'])(
+    'narrows down, and opens up again as “%s”',
+    async (design) => {
+      mountQuickFilters({ design });
 
-    await userEvent.click(
-      await screen.findByRole('button', { name: /Heat pump/ }),
-    );
-    await expect
-      .poll(() => TestBed.inject(Router).url)
-      .toBe('/?f.heating=Heat%20pump');
+      await userEvent.click(
+        await screen.findByRole('button', { name: /Heat pump/ }),
+      );
+      await expect
+        .poll(() => TestBed.inject(Router).url)
+        .toBe('/?f.heating=Heat%20pump');
 
-    await userEvent.click(
-      await screen.findByRole('button', { name: /Heat pump/, pressed: true }),
-    );
-    await expect.poll(() => TestBed.inject(Router).url).toBe('/');
-  });
+      await userEvent.click(
+        await screen.findByRole('button', { name: /Heat pump/, pressed: true }),
+      );
+      await expect.poll(() => TestBed.inject(Router).url).toBe('/');
+    },
+  );
 
-  it.each(['list', 'tiles'])('says what matters as “%s”', async (design) => {
-    mountQuickFilters({ design });
+  it.each(['chips', 'list', 'tiles'])(
+    'says what matters as “%s”',
+    async (design) => {
+      mountQuickFilters({ design });
 
-    expect((await screen.findAllByText('Gas')).length).toBeGreaterThan(0);
-  });
+      expect((await screen.findAllByText('Gas')).length).toBeGreaterThan(0);
+    },
+  );
 
   function mountQuickFilters({
     seed = {},

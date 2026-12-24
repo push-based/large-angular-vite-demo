@@ -53,14 +53,19 @@
           "widgets": [
             "similar listings",
             "recently viewed",
+            "because you looked",
+            "picked for you",
             "bought together",
             "picked for your group"
           ],
           "uses": [],
           "entities": ["listing"],
+          "needs": ["storage"],
           "signedInPages": ["picked for you"],
           "designs": {
             "similar listings": ["carousel", "grid"],
+            "because you looked": ["carousel", "grid"],
+            "picked for you": ["grid", "carousel"],
             "bought together": ["equation", "list"]
           }
         },
@@ -178,6 +183,7 @@
           "alwaysOn": true,
           "core": ["search"],
           "designs": {
+            "quick filters": ["chips", "list", "tiles"],
             "filter panel": ["sidebar", "top bar"]
           }
         },
@@ -268,6 +274,7 @@
           ],
           "uses": ["media"],
           "entities": ["listing", "seller"],
+          "needs": ["storage"],
           "alwaysOn": true,
           "designs": {
             "gallery": ["thumbnails beside", "grid", "full bleed", "scroller"],
@@ -391,7 +398,7 @@
           "uses": [],
           "entities": ["listing", "price"],
           "designs": {
-            "buy box": ["stacked", "sticky bar"],
+            "buy box": ["stacked", "sticky bar", "plain"],
             "bag summary": ["drawer", "panel"]
           }
         },
@@ -421,7 +428,7 @@
           "pages": ["checkout", "guest checkout", "confirmation"],
           "widgets": ["order summary", "express checkout"],
           "uses": ["payments", "taxes"],
-          "entities": ["order", "address", "listing"],
+          "entities": ["order", "address", "listing", "offer"],
           "needs": ["selling"],
           "core": ["processes"]
         },
@@ -1335,10 +1342,14 @@
           "name": "messages",
           "pages": ["conversations", "conversation", "blocked people"],
           "widgets": ["contact seller", "unread messages", "quick replies"],
+          "parts": ["message thread", "message composer", "offer bubble"],
           "uses": [],
-          "entities": ["conversation"],
+          "entities": ["conversation", "offer", "listing", "seller"],
+          "core": ["session"],
+          "needs": ["localization", "notifications"],
           "designs": {
-            "contact seller": ["form", "chat", "phone number"]
+            "contact seller": ["form", "chat", "phone number"],
+            "unread messages": ["button", "compact"]
           }
         },
         {
@@ -1486,7 +1497,7 @@
           ],
           "designs": {
             "search hero": ["centred", "split", "with map"],
-            "product hero": ["single", "trio"],
+            "product hero": ["single", "trio", "stage", "turning"],
             "editorial hero": ["magazine", "portrait"]
           }
         },
@@ -11211,6 +11222,7 @@
     {
       "name": "category",
       "uses": ["market"],
+      "core": ["media"],
       "views": ["row", "tile"]
     },
     {
@@ -11234,6 +11246,7 @@
     {
       "name": "collection",
       "uses": ["listing"],
+      "core": ["media"],
       "views": ["row", "tile"]
     },
     {
@@ -12070,7 +12083,7 @@
       "group": "live",
       "purpose": "One live connection to the backend",
       "libraries": ["data-access", "util", "testing"],
-      "uses": ["api", "session"]
+      "uses": ["api", "session", "configuration"]
     },
     {
       "name": "offline",
@@ -12286,27 +12299,44 @@
     },
     {
       "via": "action",
+      "name": "message.open",
+      "from": "communication/inbox",
+      "to": "communication/messages",
+      "in": "widget-contact-seller"
+    },
+    {
+      "via": "action",
+      "name": "checkout.start",
+      "from": "communication/messages",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "action",
       "name": "message.start",
       "from": "listing/details",
-      "to": "communication/messages"
+      "to": "communication/messages",
+      "in": "widget-contact-seller"
     },
     {
       "via": "action",
       "name": "message.start",
       "from": "listing/sellers",
-      "to": "communication/messages"
+      "to": "communication/messages",
+      "in": "widget-contact-seller"
     },
     {
       "via": "action",
       "name": "message.start",
       "from": "orders/history",
-      "to": "communication/messages"
+      "to": "communication/messages",
+      "in": "widget-contact-seller"
     },
     {
       "via": "action",
       "name": "message.start",
       "from": "selling/sales",
-      "to": "communication/messages"
+      "to": "communication/messages",
+      "in": "widget-contact-seller"
     },
     {
       "via": "action",
@@ -12511,6 +12541,12 @@
       "name": "review.posted",
       "from": "listing/reviews",
       "to": "selling/reputation"
+    },
+    {
+      "via": "topic",
+      "name": "message.received",
+      "from": "communication/messages",
+      "to": "communication/inbox"
     },
     {
       "via": "topic",
@@ -13074,7 +13110,8 @@
       "via": "action",
       "name": "message.start",
       "from": "customers/timelines",
-      "to": "communication/messages"
+      "to": "communication/messages",
+      "in": "widget-contact-seller"
     },
     {
       "via": "action",
@@ -13486,7 +13523,15 @@
       "purpose": "Reads and changes everything a market has, and decides who may",
       "uses": ["http", "session", "open-market"],
       "core": ["api", "editor", "configuration", "selling"],
-      "entities": ["article", "guide", "listing", "order", "payment"]
+      "entities": [
+        "article",
+        "bid",
+        "guide",
+        "listing",
+        "offer",
+        "order",
+        "payment"
+      ]
     },
     {
       "name": "publishing",
@@ -13512,7 +13557,14 @@
       "name": "live",
       "purpose": "Tells people what happens while they are here, or writes to them",
       "uses": ["session", "open-market", "entities"],
-      "core": ["configuration", "notifications"]
+      "core": ["configuration", "notifications", "realtime"]
+    },
+    {
+      "name": "made-up-people",
+      "purpose": "Bid, buy, make offers and answer while somebody tries the demo",
+      "uses": ["http", "session", "open-market", "entities", "live"],
+      "core": ["session"],
+      "entities": ["bid", "conversation", "listing", "offer", "order"]
     },
     {
       "name": "requests",

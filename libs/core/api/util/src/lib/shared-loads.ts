@@ -9,16 +9,22 @@ import {
   resource,
   untracked,
 } from '@angular/core';
+import { startWith } from './remembered';
 
 interface SharedLoad<T> {
   /** Of the state the server sends along, so it says exactly what this is. */
   readonly id: string;
   readonly loader: () => Promise<T>;
+  /** Seen before, such as in a list. It shows until the newest is here. */
+  readonly known?: () => T | undefined;
+  /** Hears from elsewhere that it changed. Asked once, however many show it. @returns stops it */
+  readonly whenChanged?: (reload: () => void) => () => void;
 }
 
 interface Held {
   readonly resource: ResourceRef<unknown>;
   readonly users: Set<object>;
+  readonly stopHearing?: () => void;
 }
 
 /** For nothing to load. It stays idle. */
@@ -54,24 +60,29 @@ export class SharedLoads {
 
   private hold<T>(user: object, load: SharedLoad<T> | undefined) {
     const id = load?.id ?? NOTHING;
-    const held = this.held.get(id) ?? {
-      users: new Set(),
-      resource: resource<unknown, true | undefined>({
-        id,
-        params: () => (load ? true : undefined),
-        loader: async () => load?.loader(),
-        injector: this.injector,
-      }),
-    };
+    const held = this.held.get(id) ?? this.start(id, load);
     this.held.set(id, held);
     held.users.add(user);
     return held.resource;
   }
 
+  private start<T>(id: string, load: SharedLoad<T> | undefined): Held {
+    const started = resource<unknown, true | undefined>({
+      id,
+      params: () => (load ? true : undefined),
+      loader: async () => load?.loader(),
+      injector: this.injector,
+    });
+    startWith(started, load?.known?.());
+    const stopHearing = load?.whenChanged?.(() => started.reload());
+    return { users: new Set(), resource: started, stopHearing };
+  }
+
   private letGo(user: object, except?: ResourceRef<unknown>): void {
-    for (const [id, { resource, users }] of this.held) {
+    for (const [id, { resource, users, stopHearing }] of this.held) {
       if (resource === except || !users.delete(user) || users.size) continue;
       this.held.delete(id);
+      stopHearing?.();
       resource.destroy();
     }
   }

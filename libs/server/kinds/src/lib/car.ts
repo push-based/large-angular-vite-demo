@@ -34,7 +34,14 @@ export const car: ListingType = {
       filter: 'list',
     }),
     attribute('body', 'Body', 'single-choice', {
-      options: ['Small car', 'Hatchback', 'Estate', 'Van', 'Convertible'],
+      options: [
+        'Small car',
+        'Hatchback',
+        'Estate',
+        'Van',
+        'Coupé',
+        'Convertible',
+      ],
       filter: 'list',
     }),
     attribute('seats', 'Seats', 'number', { filter: 'range' }),

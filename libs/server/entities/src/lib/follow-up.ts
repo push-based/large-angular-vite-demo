@@ -1,7 +1,9 @@
 import { Item } from '@marketplace/server/open-market';
 import { wordsOfBlocks, countWords } from '@marketplace/core/editor/util';
 import type { Article } from '@marketplace/entities/article/model';
+import type { Bid } from '@marketplace/entities/bid/model';
 import { Guide, canGuideBecome } from '@marketplace/entities/guide/model';
+import { Offer, amountOnTheTable } from '@marketplace/entities/offer/model';
 import { Order, canOrderBecome } from '@marketplace/entities/order/model';
 import { Payment, canPaymentBecome } from '@marketplace/entities/payment/model';
 import type { EntityChange } from './entity-routes';
@@ -10,7 +12,7 @@ const WORDS_A_MINUTE = 200;
 
 /**
  * What happens by itself once an order, parcel or article moves on: money goes
- * back, a label waits for the seller, a guide says what its article says. In a real market
+ * back, fewer are left, a lot costs what was bid last, a label waits for the seller, a guide says what its article says. In a real market
  * the systems behind us do most of this, and this file goes away.
  *
  * @returns what changed because of it, so people hear about that as well
@@ -21,10 +23,82 @@ export async function followUp(
   const { kind, item, before } = change;
   // Every word counts here, not only the status.
   if (kind === 'article') return afterArticle(change);
+  if (kind === 'bid' && !before) return afterBid(change);
+  if (kind === 'order' && !before) return afterSale(change);
   if (item['status'] === before?.['status']) return [];
   if (kind === 'order') return afterOrder(change);
   if (kind === 'shipment') return afterShipment(change);
   return [];
+}
+
+/** The listing says what it stands at, for every list and page that shows it. */
+async function afterBid(
+  change: EntityChange,
+): Promise<readonly EntityChange[]> {
+  const { data } = change.market;
+  const bid = change.item as Item & Bid;
+  const [before] = await data.find('listing', [bid.listingId]);
+  const { amount = 0 } = (before?.['price'] ?? {}) as Partial<Bid['amount']>;
+  if (!before || bid.amount.amount < amount) return [];
+  const { length } = await data.all('bid', {
+    filters: { listingId: before.id },
+  });
+  const item = await data.change('listing', before.id, {
+    price: bid.amount,
+    bids: Math.max(Number(before['bids'] ?? 0) + 1, length),
+  });
+  return [{ ...change, kind: 'listing', item, before }];
+}
+
+/**
+ * Fewer are left. The last one stays: one can also mean that nobody counts
+ * them, such as the seats of a course.
+ */
+async function afterSale(
+  change: EntityChange,
+): Promise<readonly EntityChange[]> {
+  const { data } = change.market;
+  const { lines = [] } = change.item as Item & Partial<Order>;
+  const changes: EntityChange[] = [];
+  for (const { listingId, quantity } of lines) {
+    const [before] = await data.find('listing', [listingId]);
+    const left = Number(before?.['quantity'] ?? 0);
+    if (!before || left <= 1) continue;
+    const item = await data.change('listing', listingId, {
+      quantity: Math.max(1, left - quantity),
+    });
+    changes.push({ ...change, kind: 'listing', item, before });
+  }
+  return [...changes, ...(await payOffers(change))];
+}
+
+/** Whoever pays what both agreed on, doesn't have to do it again. */
+async function payOffers(
+  change: EntityChange,
+): Promise<readonly EntityChange[]> {
+  const { data } = change.market;
+  const { buyerId, lines = [] } = change.item as Item & Partial<Order>;
+  const found = await Promise.all(
+    lines.map(async ({ listingId, price }) => {
+      const filters = {
+        listingId,
+        buyerId: String(buyerId),
+        status: 'accepted',
+      };
+      const offers = await data.all('offer', { filters });
+      return offers.filter(
+        (offer) =>
+          amountOnTheTable(offer as Item & Offer).amount === price?.amount,
+      );
+    }),
+  );
+  const paid = await Promise.all(
+    found.flat().map((offer) => move(change, 'offer', offer, 'paid')),
+  );
+  const isAgreed = found.length > 0 && found.every(({ length }) => length > 0);
+  return isAgreed
+    ? [...paid, await move(change, 'order', change.item, 'paid')]
+    : paid;
 }
 
 async function afterOrder(

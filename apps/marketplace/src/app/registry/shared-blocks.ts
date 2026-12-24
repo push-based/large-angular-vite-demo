@@ -297,6 +297,7 @@ export const sharedBlocks: SharedBlocks = {
     { name: 'identity.submitted', label: 'Identity: submitted' },
     { name: 'identity.approved', label: 'Identity: approved' },
     { name: 'review.posted', label: 'Review: posted' },
+    { name: 'message.received', label: 'Message: received' },
     { name: 'question.asked', label: 'Question: asked' },
     { name: 'market.published', label: 'Market: published' },
     { name: 'market.announcement', label: 'Market: announcement' },

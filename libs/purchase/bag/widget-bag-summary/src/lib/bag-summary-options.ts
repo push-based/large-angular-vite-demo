@@ -1,6 +1,7 @@
 /** What a market can choose about this widget. */
 export interface BagSummaryOptions {
   readonly title: string;
+  /** Empty where people are paying already. */
   readonly button: string;
   readonly whenEmpty: 'hide' | 'say';
 }

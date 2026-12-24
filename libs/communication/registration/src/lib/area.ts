@@ -31,13 +31,22 @@ export const communicationArea: AreaRegistration = {
   ),
   actions: [
     {
+      name: 'message.open',
+      module: 'communication/messages',
+      signedIn: true,
+      load: () =>
+        import(
+          '@marketplace/communication/messages/widget-contact-seller'
+        ).then((m) => m.messageOpen),
+    },
+    {
       name: 'message.start',
       module: 'communication/messages',
       signedIn: true,
       load: () =>
-        import('@marketplace/communication/messages/data-access').then(
-          (m) => m.messageStart,
-        ),
+        import(
+          '@marketplace/communication/messages/widget-contact-seller'
+        ).then((m) => m.messageStart),
     },
     {
       name: 'report.start',

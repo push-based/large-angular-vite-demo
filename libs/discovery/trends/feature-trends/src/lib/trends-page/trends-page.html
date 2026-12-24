@@ -17,18 +17,13 @@
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
-        <entity-category-ways
-          [categories]="found.items"
-          link="discovery/categories/category"
-        >
-          <core-arrangement [label]="'Categories' | text">
-            <entity-category-card
-              *coreEach="let category of found.items"
-              [category]="category"
-              [link]="'discovery/categories/category/' + category.id"
-            />
-          </core-arrangement>
-        </entity-category-ways>
+        <core-arrangement small [label]="'Categories' | text">
+          <entity-category-tile
+            *coreEach="let category of found.items"
+            [category]="category"
+            [link]="'discovery/categories/category/' + category.id"
+          />
+        </core-arrangement>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"
@@ -49,7 +44,7 @@
         (retry)="list.reload()"
       />
     } @else {
-      <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />
+      <ds-loading-state like="tile" [count]="8" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>

@@ -37,10 +37,10 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 
 | Piece                                                       | Part of              |  Domains |    Pages |  Widgets | Libraries |     Parts | Components |
 | ----------------------------------------------------------- | -------------------- | -------: | -------: | -------: | --------: | --------: | ---------: |
-| [`discovery`](#discovery)                                   | Buying               |       10 |       16 |       21 |         1 |        68 |        110 |
-| [`search`](#search)                                         | Buying               |       11 |       13 |       28 |         1 |        74 |         96 |
+| [`discovery`](#discovery)                                   | Buying               |       10 |       16 |       23 |         1 |        70 |        114 |
+| [`search`](#search)                                         | Buying               |       11 |       13 |       28 |         1 |        74 |         97 |
 | [`listing`](#listing)                                       | Buying               |       12 |       14 |       30 |         1 |        79 |        116 |
-| [`purchase`](#purchase)                                     | Buying               |       12 |       20 |       22 |         1 |        80 |        116 |
+| [`purchase`](#purchase)                                     | Buying               |       12 |       20 |       22 |         1 |        80 |        117 |
 | [`orders`](#orders)                                         | Buying               |       11 |       20 |       12 |         1 |        78 |        104 |
 | [`selling`](#selling)                                       | Selling              |       14 |       29 |       17 |        16 |       107 |        157 |
 | [`insights`](#insights)                                     | Selling              |       13 |       22 |       17 |         1 |        67 |         60 |
@@ -48,9 +48,9 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`advertising`](#advertising)                               | Selling              |        5 |        7 |        6 |         1 |        29 |         37 |
 | [`services`](#services)                                     | For everyone         |        8 |       15 |        9 |         1 |        64 |         94 |
 | [`account`](#account)                                       | For everyone         |       10 |       24 |       10 |         1 |        69 |        116 |
-| [`communication`](#communication)                           | For everyone         |        8 |       15 |       12 |         1 |        50 |         78 |
+| [`communication`](#communication)                           | For everyone         |        8 |       15 |       12 |         1 |        51 |         82 |
 | [`community`](#community)                                   | For everyone         |        5 |       12 |        5 |         1 |        32 |         53 |
-| [`blocks`](#blocks)                                         | For everyone         |       15 |        0 |       55 |         1 |        86 |         86 |
+| [`blocks`](#blocks)                                         | For everyone         |       15 |        0 |       55 |         1 |        86 |         88 |
 | [`product`](#product)                                       | For everyone         |       25 |       31 |       92 |        27 |       190 |        267 |
 | [`warehouse`](#warehouse)                                   | Running the company  |       10 |       22 |        9 |         1 |        59 |        105 |
 | [`fleet`](#fleet)                                           | Running the company  |       10 |       22 |        8 |         1 |        58 |        104 |
@@ -120,22 +120,22 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Design system                                               |                      |          |          |          |         1 |        94 |        282 |
 | Toolkit                                                     |                      |          |          |          |         1 |        14 |            |
 | Shell                                                       |                      |          |          |          |         1 |        10 |         11 |
-| Server                                                      |                      |          |          |          |         1 |        34 |            |
-| **Total**                                                   |                      | **1060** | **3072** | **1019** |   **707** | **7,609** | **16,852** |
+| Server                                                      |                      |          |          |          |         1 |        35 |            |
+| **Total**                                                   |                      | **1060** | **3072** | **1021** |   **707** | **7,613** | **16,864** |
 
-The parts import each other 114,148 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 115,298 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |
 | `feature`      |  2830 | A page opened by a route, or a few that always change together                   |
-| `widget`       |  1019 | A self-contained piece that a layout can place on any page                       |
-| `ui`           |   386 | Presentational components                                                        |
+| `widget`       |  1021 | A self-contained piece that a layout can place on any page                       |
+| `ui`           |   387 | Presentational components                                                        |
 | `data-access`  |   976 | State and API calls                                                              |
 | `testing`      |   952 | Fakes and sample data for the tests of other parts                               |
 | `shell`        |   830 | A domain's routes, and how the app gives them an address                         |
 | `registration` |    76 | The names of what an area has, and where to load it                              |
 | `util`         |   225 | Types and plain functions                                                        |
-| `server`       |   202 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `server`       |   203 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`     |   113 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain
@@ -177,7 +177,7 @@ flowchart LR
   discovery_collections_pages --- discovery_collections_widgets["collection carousel<br/>collection grid"]:::widgets
   discovery --- discovery_recommendations["<b>recommendations</b>"]
   discovery_recommendations --- discovery_recommendations_pages["picked for you"]:::pages
-  discovery_recommendations_pages --- discovery_recommendations_widgets["similar listings<br/>recently viewed<br/>bought together<br/>picked for your group"]:::widgets
+  discovery_recommendations_pages --- discovery_recommendations_widgets["similar listings<br/>recently viewed<br/>because you looked<br/>picked for you<br/>bought together<br/>picked for your group"]:::widgets
   discovery --- discovery_guides["<b>guides</b>"]
   discovery_guides --- discovery_guides_pages["guide index<br/>guide<br/>guide topic"]:::pages
   discovery_guides_pages --- discovery_guides_widgets["guide teaser<br/>related guides"]:::widgets

@@ -16,14 +16,13 @@ import {
 import { RecentlyViewedWidget } from '../recently-viewed-widget/recently-viewed-widget';
 
 describe(RecentlyViewedWidget, () => {
-  it('remembers the page it is on, and leaves it out', async () => {
+  it('leaves out the one on the page', async () => {
     mountRecentlyViewed({ context: { listingId: 'demo:2' } });
 
     await screen.findAllByText(listingMother.list(1)[0].title);
     await expect
       .poll(() => screen.queryByText(listingMother.list(2)[1].title))
       .toBeNull();
-    expect(TestBed.inject(SeenListings).ids()[0]).toBe('demo:2');
   });
 
   it('shows no more than the market wants', async () => {
@@ -42,6 +41,13 @@ describe(RecentlyViewedWidget, () => {
     await expect
       .poll(() => screen.queryByText(listingMother.list(4)[3].title))
       .toBeNull();
+  });
+
+  it('asks nothing where the market decides', async () => {
+    mountRecentlyViewed({ options: { howMany: 'fixed' } });
+
+    await screen.findAllByText(listingMother.list(1)[0].title);
+    expect(screen.queryByRole('combobox')).toBeNull();
   });
 
   it('disappears when there is nothing to show', async () => {

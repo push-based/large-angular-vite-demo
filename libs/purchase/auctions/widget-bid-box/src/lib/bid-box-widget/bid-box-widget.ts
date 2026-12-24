@@ -42,6 +42,20 @@ import { BidBoxSimple } from '../bid-box-simple/bid-box-simple';
       font: 600 1.375rem / 1.3 var(--font-heading);
       text-wrap: balance;
     }
+    ds-alert {
+      margin-block-start: calc(var(--space) * 3);
+    }
+    .outbid {
+      animation: nudges calc(var(--motion) * 2.5) var(--ease-out);
+    }
+    @keyframes nudges {
+      25% {
+        translate: -6px 0;
+      }
+      60% {
+        translate: 5px 0;
+      }
+    }
   `,
   host: {
     '[hidden]': `options.whenEmpty === 'hide' && (!listingId || (listing.hasValue() && listing.value().saleMode !== 'auction'))`,
@@ -86,6 +100,31 @@ export class BidBoxWidget {
   });
   protected readonly bidding = new Attempt();
   protected readonly mine = signal<Money | undefined>(undefined);
+  protected readonly ownId = computed(() => this.session.user()?.id);
+  /** Also what somebody bid yesterday, or on their phone. */
+  private readonly ownBids = this.store.list(() => {
+    const [listingId, bidderId] = [this.listingId, this.ownId()];
+    // Bids that stay secret say nothing about each other.
+    return listingId && bidderId && this.design !== 'sealed'
+      ? { filters: { listingId, bidderId }, sort: '-amount', pageSize: 1 }
+      : undefined;
+  });
+  protected readonly own = computed((): Money | undefined => {
+    const mine = this.mine();
+    const known = this.ownBids.hasValue()
+      ? highestBid(this.ownBids.value()?.items ?? [])?.amount
+      : undefined;
+    return (mine?.amount ?? 0) >= (known?.amount ?? 0) ? mine : known;
+  });
+  protected readonly isBeaten = computed(() => {
+    const [own, highest] = [this.own(), highestBid(this.latest())];
+    if (!own || !highest || this.design === 'sealed') return false;
+    return (
+      highest.amount.amount > own.amount ||
+      (highest.amount.amount === own.amount &&
+        highest.bidderId !== this.ownId())
+    );
+  });
 
   protected async place(amount: number): Promise<void> {
     const user = this.session.user();

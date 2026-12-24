@@ -23,6 +23,7 @@
     "@marketplace/core/processes": "0.0.1",
     "@marketplace/core/seo": "0.0.1",
     "@marketplace/core/session": "0.0.1",
+    "@marketplace/core/storage": "0.0.1",
     "@marketplace/core/tables": "0.0.1",
     "@marketplace/core/tracking": "0.0.1",
     "@marketplace/core/widgets": "0.0.1",

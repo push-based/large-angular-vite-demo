@@ -38,7 +38,8 @@ import {
     }
     h2 {
       margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
+      font: 600 var(--text-section) / 1.15 var(--font-heading);
+      letter-spacing: -0.02em;
       text-wrap: balance;
     }
     a[dsLink] {
@@ -59,12 +60,13 @@ export class CategoryGridWidget {
   protected readonly categories = this.store.list(() => ({
     sort: 'position',
     filters: { status: 'visible' },
-    pageSize: 60,
+    pageSize: 100,
   }));
   protected readonly shown = computed(() => {
-    const all = this.categories.hasValue()
-      ? (this.categories.value()?.items ?? [])
-      : [];
+    const { level } = this.options;
+    const all = (
+      this.categories.hasValue() ? (this.categories.value()?.items ?? []) : []
+    ).filter(({ parentId }) => level === 'all' || !parentId);
     const fitting = all.filter(({ listings }) => listings > 0);
     return (fitting.length ? fitting : all).slice(0, this.options.count);
   });

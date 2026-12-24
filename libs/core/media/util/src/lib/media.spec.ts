@@ -1,5 +1,13 @@
 import { checkFile } from './check-file';
-import { focusOf, resizedTo, sizesOf, srcsetOf, withFocus } from './picture';
+import { readPicture } from './read-picture';
+import {
+  backdropOf,
+  focusOf,
+  resizedTo,
+  sizesOf,
+  srcsetOf,
+  withFocus,
+} from './picture';
 
 describe(srcsetOf, () => {
   it('offers smaller versions, and never a larger one', () => {
@@ -12,6 +20,15 @@ describe(srcsetOf, () => {
   it('leaves drawings and previews alone', () => {
     expect(srcsetOf(pictureAt('/media/plan.svg', 500))).toBeUndefined();
     expect(resizedTo('blob:made-up', 320)).toBe('blob:made-up');
+  });
+
+  it('offers the files that exist, where nobody makes smaller ones', () => {
+    const shoe = {
+      ...pictureAt('/shoe.avif', 1200),
+      smaller: [{ src: '/shoe-520.avif', width: 520 }],
+    };
+
+    expect(srcsetOf(shoe)).toBe('/shoe-520.avif 520w, /shoe.avif 1200w');
   });
 
   function pictureAt(src: string, width: number) {
@@ -50,6 +67,21 @@ describe(withFocus, () => {
   });
 });
 
+describe(backdropOf, () => {
+  it('puts a cut-out in front of its own color', () => {
+    expect(backdropOf({ color: '#c4212b', isCutOut: true })).toContain(
+      '#c4212b',
+    );
+  });
+
+  it('leaves alone what fills its frame, and what is no color', () => {
+    expect(backdropOf({ color: '#c4212b' })).toBeUndefined();
+    expect(
+      backdropOf({ color: 'red); color: blue', isCutOut: true }),
+    ).toBeUndefined();
+  });
+});
+
 describe(sizesOf, () => {
   it('starts with the desktop, because the first match counts', () => {
     expect(sizesOf({ phone: '100vw', desktop: '50vw' })).toBe(
@@ -79,4 +111,36 @@ describe(checkFile, () => {
       values: { max: 20 },
     });
   });
+});
+
+describe(readPicture, () => {
+  const shoe = { src: '/shoe.avif', alt: 'A shoe', width: 1200, height: 900 };
+
+  it('keeps everything it understands', () => {
+    const complete = {
+      ...shoe,
+      color: '#c4212b',
+      isCutOut: true,
+      smaller: [{ src: '/shoe-520.avif', width: 520 }],
+      turntable: { src: '/shoe-turn.avif', columns: 6, rows: 4 },
+    };
+
+    expect(readPicture({ ...complete, taste: 'sweet' })).toEqual(complete);
+  });
+
+  it('does without what makes no sense', () => {
+    const odd = {
+      ...shoe,
+      color: 7,
+      smaller: [{ src: '/shoe-520.avif' }, null],
+      turntable: { src: '/shoe-turn.avif', columns: 0, rows: 4 },
+    };
+
+    expect(readPicture(odd)).toEqual({ ...shoe, smaller: [] });
+  });
+
+  it.each([null, 'shoe.avif', [], { ...shoe, width: '1200' }])(
+    'is none without a size and an address: %j',
+    (value) => expect(readPicture(value)).toBeUndefined(),
+  );
 });

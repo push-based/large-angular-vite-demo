@@ -291,6 +291,20 @@ export const blocks: AreaBlocks = {
       isForStaff: false,
     },
     {
+      name: 'discovery/recommendations/because-you-looked',
+      label: 'Because you looked',
+      module: 'discovery/recommendations',
+      designs: ['carousel', 'grid'],
+      isForStaff: false,
+    },
+    {
+      name: 'discovery/recommendations/picked-for-you',
+      label: 'Picked for you',
+      module: 'discovery/recommendations',
+      designs: ['grid', 'carousel'],
+      isForStaff: false,
+    },
+    {
       name: 'discovery/recommendations/bought-together',
       label: 'Bought together',
       module: 'discovery/recommendations',
@@ -374,5 +388,13 @@ export const blocks: AreaBlocks = {
       import('@marketplace/discovery/categories/widget-breadcrumbs').then(
         (m) => m.breadcrumbsSettings,
       ),
+    'discovery/recommendations/because-you-looked': () =>
+      import(
+        '@marketplace/discovery/recommendations/widget-because-you-looked'
+      ).then((m) => m.becauseYouLookedSettings),
+    'discovery/recommendations/picked-for-you': () =>
+      import(
+        '@marketplace/discovery/recommendations/widget-picked-for-you'
+      ).then((m) => m.pickedForYouSettings),
   },
 };

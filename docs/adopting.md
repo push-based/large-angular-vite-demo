@@ -34,6 +34,7 @@ All from the environment. A value that makes no sense stops the server at the st
 | `LOG_LEVEL`                     | `warn`           | Of the request log                                                      |
 | `DATA_FILE`                     | nothing is kept  | The SQLite file. The container uses `/data/marketplace.db`              |
 | `DEMO`                          | `true`           | `false` closes the demo sign-in, see [below](#sign-in)                  |
+| `LIVELY`                        | `true`           | In a demo: `false` keeps made-up people from bidding and answering      |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | needed if closed | The one staff account. The password needs 10 characters                 |
 | `SESSION_HOURS`                 | `12`             | How long somebody stays signed in at most                               |
 | `SESSION_IDLE_MINUTES`          | no limit         | How long they may do nothing                                            |
@@ -125,6 +126,6 @@ For real data, write sources that fulfil the contracts in `libs/entities/<entity
 
 **Running it.** One process. `GET /api/markets` answers when it is up. It stops cleanly on `SIGTERM`. There are no metrics or traces, and errors only reach the log.
 
-**License.** `package.json` says MIT and there is no `LICENSE` file. Ask the owner before you use the code.
+**License.** `package.json` says MIT and there is no `LICENSE` file. Ask the owner before you use the code. The pictures of the demo are in `apps/marketplace/public/demo`, with a `credits.txt` in each folder. The sneakers and the cars are renders of models under CC BY 4.0: whoever keeps those pictures keeps the credits too. All other pictures are free of any condition (CC0). Some of the tractors are photographs with the real maker's name on them.
 
 See also [known gaps](known-gaps.md) and [later](later.md).

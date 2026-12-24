@@ -1,0 +1,38 @@
+@let one = listing();
+<div class="track" #track>
+  <section class="stage">
+    <h2>{{ options().title || one.title | text }}</h2>
+    @if (one.pictures[0]; as picture) {
+      <a
+        class="thing"
+        [coreMarketLink]="'listing/details/' + one.id"
+        [attr.aria-label]="one | listingTitle"
+      >
+        @if (picture.turntable) {
+          <core-media-turntable
+            bare
+            fixed
+            [label]="picture.alt"
+            [picture]="picture"
+            [degrees]="degrees()"
+          />
+        } @else {
+          <core-media-image
+            bare
+            [picture]="picture"
+            [sizes]="{ phone: '100vw', desktop: '50vw' }"
+          />
+        }
+      </a>
+    }
+    <ol>
+      @for (one of options().points; track $index) {
+        <li [class.now]="$index === point()">
+          <span class="number" aria-hidden="true">{{ $index + 1 }}</span>
+          <strong>{{ one.title | text }}</strong>
+          <p>{{ one.text | text }}</p>
+        </li>
+      }
+    </ol>
+  </section>
+</div>

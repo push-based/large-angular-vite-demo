@@ -13,8 +13,8 @@
     @switch (design) {
       @case ('chat') {
         <communication-contact-seller-chat
-          [busy]="sending.isBusy()"
-          (submitted)="send($event)"
+          [questions]="questions()"
+          (asked)="ask($event)"
         />
       }
       @case ('phone-number') {

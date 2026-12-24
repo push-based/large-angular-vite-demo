@@ -60,13 +60,21 @@ footer {
 
 @media (width >= 48rem) {
   :host {
-    padding: calc(var(--space) * 6) calc(var(--space) * 8);
+    padding: calc(var(--space) * 6)
+      max(calc(var(--space) * 8), var(--frame-edge, 0px));
   }
   .opener {
     display: none;
   }
   .summary {
     margin-block-end: calc(var(--space) * 6);
+  }
+  :host([data-summary='beside']) .summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: calc(var(--space) * 4) calc(var(--space) * 8);
   }
   .body {
     display: flex;

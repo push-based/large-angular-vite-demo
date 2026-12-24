@@ -11,7 +11,7 @@
   font-family: var(--font-body);
 }
 .mark {
-  inline-size: 40px;
+  inline-size: var(--listing-row-picture, 40px);
 }
 .mark {
   flex: none;

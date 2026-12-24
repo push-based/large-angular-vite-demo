@@ -1,6 +1,6 @@
 <strong>{{ price().amount | money }}</strong>
 @if (price().per !== 'once') {
-  <span class="per">/ {{ per().label | text }}</span>
+  <span class="per unit">/ {{ per().label | text }}</span>
 }
 @if (discount()) {
   <del>{{ price().before | money }}</del>

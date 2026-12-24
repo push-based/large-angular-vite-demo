@@ -9,10 +9,12 @@ img {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+  background: center / cover no-repeat;
 }
 
 :host(.whole) img {
   object-fit: contain;
+  background-size: contain;
 }
 
 span {

@@ -10,15 +10,18 @@ import {
   SHOPPING,
 } from './module-groups';
 import {
+  BECAUSE_YOU_LOOKED,
   DETAILS,
   HOW_IT_WORKS,
   LANDING,
-  greeting,
+  PICKED_FOR_YOU,
+  RESULTS,
   section,
   sections,
 } from './page-parts';
 import { POINTS_PAGES } from './personal-pages';
 import { cleanShop } from './presets';
+import { SOLESTEAD_WORDS } from './solestead-words';
 
 /** Sneakers, new and worn once. */
 export const solestead: MarketDefinition = {
@@ -29,25 +32,40 @@ export const solestead: MarketDefinition = {
     name: 'Solestead',
     language: 'en',
     currency: 'EUR',
+    // A studio: grey walls, black type. The shoes bring the color.
     theme: {
-      'color-primary': '#cf3600',
+      'color-primary': '#111113',
       'color-on-primary': '#ffffff',
       'color-background': '#ffffff',
-      'color-surface': '#f5f4f1',
-      'color-text': '#141413',
-      'color-text-muted': '#5c5b56',
-      'color-border': '#dddbd4',
+      'color-surface': '#f2f3f5',
+      'color-text': '#111113',
+      'color-text-muted': '#5a5d66',
+      'color-border': '#dcdee3',
+      'color-danger': '#c22f00',
       'color-focus': '#1450d2',
-      radius: '2px',
-      shadow: '0 8px 24px rgb(20 20 19 / 10%)',
-      'font-body': '"Helvetica Neue", Arial, sans-serif',
-      'font-heading': '"Avenir Next", "Helvetica Neue", Arial, sans-serif',
+      radius: '12px',
+      'radius-button': '999px',
+      'radius-card': '24px',
+      shadow: '0 24px 60px -24px rgb(17 17 19 / 28%)',
+      'font-body': 'Archivo, "Helvetica Neue", Arial, sans-serif',
+      'font-heading':
+        '"Archivo Wide", Archivo, "Helvetica Neue", Arial, sans-serif',
+      motion: '320ms',
+    },
+    frameOptions: { width: 'full', header: 'clear', footer: 'dark' },
+    interactions: {
+      'changing-page': 'picture-grows-into-the-next-page',
+      'adding-to-the-bag': 'fly-to-the-bag',
+      'appearing-on-screen': 'one-after-another',
+      'picking-a-variant': 'slide-to-the-image',
+      scrolling: 'hide-header-on-the-way-down',
     },
     texts: {
       [HOW_IT_WORKS]:
         'Find your size, buy at the price or make an offer. Every pair comes to us first, and to you once we know it is real.',
       'What are you looking for?': 'Model, brand or size',
     },
+    translations: SOLESTEAD_WORDS,
     modules: [
       ...BROWSING,
       ...COMPANY,
@@ -91,11 +109,23 @@ export const solestead: MarketDefinition = {
     pages: {
       ...POINTS_PAGES,
       [LANDING]: {
+        template: 'story',
+        options: { start: 'under', rhythm: 'close', extra: 'plain' },
         slots: {
-          ...greeting({
-            title: 'Sneakers, checked by hand',
-            text: 'Pairs from collectors and small shops. We look at each one before it goes to you.',
-          }).slots,
+          hero: [
+            section('stack', [
+              {
+                widget: 'blocks/heroes/product-hero',
+                design: 'stage',
+                options: {
+                  title: 'Sneakers, checked by hand',
+                  text: 'Pairs from collectors and small shops. We look at each one before it goes to you.',
+                  label: 'Find your pair',
+                  whenEmpty: 'say',
+                },
+              },
+            ]),
+          ],
           main: [
             // Who comes back wants to know where their pair is.
             {
@@ -112,7 +142,37 @@ export const solestead: MarketDefinition = {
               when: { signedIn: true },
             },
             section('stack', ['discovery/categories/category-grid']),
+            section('stack', [PICKED_FOR_YOU]),
+            section('stack', [
+              {
+                widget: 'blocks/heroes/product-hero',
+                design: 'turning',
+                options: {
+                  show: 'newest',
+                  title: 'Nothing leaves before we turned it over',
+                  points: [
+                    {
+                      title: 'The sole',
+                      text: 'We measure how much tread is left, at the heel and at the toe.',
+                    },
+                    {
+                      title: 'The stitching',
+                      text: 'Every seam gets a look under the lamp. Copies give themselves away here.',
+                    },
+                    {
+                      title: 'The inside',
+                      text: 'Insole out, label checked, and we press the foam to see how it comes back.',
+                    },
+                    {
+                      title: 'The number',
+                      text: 'The pair gets a tag. Its number tells you who checked it, and when.',
+                    },
+                  ],
+                },
+              },
+            ]),
             section('stack', ['blocks/listings/listing-carousel']),
+            section('stack', [BECAUSE_YOU_LOOKED]),
             section('stack', ['discovery/collections/collection-grid']),
           ],
           extra: [
@@ -125,18 +185,38 @@ export const solestead: MarketDefinition = {
           ],
         },
       },
+      [RESULTS]: {
+        options: { summary: 'beside' },
+      },
       [DETAILS]: {
         template: 'two-columns',
+        options: { media: 'wide', actions: 'bar' },
         slots: {
-          summary: [
+          media: [
             section('stack', [
-              'listing/details/key-facts',
-              'listing/variants/variant-picker',
-              'purchase/bag/buy-box',
-              'purchase/offers/offer-button',
+              { widget: 'listing/details/gallery', options: { ratio: '1' } },
+            ]),
+          ],
+          summary: [
+            section(
+              'stack',
+              ['listing/details/key-facts', 'listing/variants/variant-picker'],
+              { gap: 'large' },
+            ),
+          ],
+          // On a phone the price and the button stay within reach.
+          actions: [
+            section('stack', [
+              { widget: 'purchase/bag/buy-box', design: 'plain' },
             ]),
           ],
           main: [
+            section('stack', [
+              {
+                widget: 'purchase/offers/offer-button',
+                options: { look: 'quiet' },
+              },
+            ]),
             sections('accordion', [
               {
                 ...section('stack', [
@@ -152,6 +232,15 @@ export const solestead: MarketDefinition = {
                 ]),
                 label: 'Reviews',
               },
+            ]),
+          ],
+          related: [
+            section('stack', [
+              {
+                widget: 'discovery/recommendations/similar-listings',
+                options: { card: 'simple' },
+              },
+              'discovery/recommendations/recently-viewed',
             ]),
           ],
         },

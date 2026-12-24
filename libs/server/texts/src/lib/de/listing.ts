@@ -132,6 +132,7 @@ export const listing: Words = {
   'Sold by: any': 'Verkauft von: allen',
   'Sold out': 'Ausverkauft',
   Specifications: 'Technische Angaben',
+  'Stop turning': 'Nicht mehr drehen',
   Taken: 'Belegt',
   'Tell me when it gets cheaper': 'Bescheid geben, wenn es günstiger wird',
   'Tell others what you would have liked to know.':
@@ -171,6 +172,7 @@ export const listing: Words = {
   'This seller has nothing else at the moment':
     'Dieser Anbieter hat gerade nichts anderes',
   'This seller is new here': 'Dieser Anbieter ist neu hier',
+  'Turn it around': 'Rundum ansehen',
   'Turn left': 'Nach links drehen',
   'Turn right': 'Nach rechts drehen',
   'Usually answers within {hours} hours':

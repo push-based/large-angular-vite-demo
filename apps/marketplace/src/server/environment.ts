@@ -7,6 +7,8 @@ export interface Environment {
   readonly dataFile?: string;
   /** Anybody can sign in as one of the demo people. */
   readonly isDemo: boolean;
+  /** Made-up people bid, buy and answer while somebody looks. */
+  readonly isLively: boolean;
   readonly admin?: { readonly email: string; readonly password: string };
   readonly sessions: { readonly length?: number; readonly idle?: number };
   /** See Fastify's `trustProxy`. */
@@ -60,6 +62,8 @@ export function readEnvironment(variables: Variables): Environment {
     logLevel: read('LOG_LEVEL') ?? 'warn',
     dataFile: read('DATA_FILE'),
     isDemo,
+    // Never among real people.
+    isLively: isDemo && flag('LIVELY', true),
     admin: !isDemo && email && password ? { email, password } : undefined,
     sessions: {
       ...(hours && { length: hours * 60 * 60 * 1000 }),

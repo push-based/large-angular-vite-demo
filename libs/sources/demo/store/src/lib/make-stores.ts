@@ -23,6 +23,7 @@ export function makeStores(
       street,
       picture: draw({
         motif: 'house',
+        subject: { type: 'store' },
         hue: (index * 73) % 360,
         view: index % 3,
         alt: name,

@@ -48,6 +48,7 @@ const app = createServer({
   demoPeople: environment.isDemo
     ? DEMO_PEOPLE.map((person) => ({ ...person, password: DEMO_PASSWORD }))
     : [],
+  isLively: environment.isLively,
   logger: { level: environment.logLevel },
   pages: {
     files: resolve(dirname(fileURLToPath(import.meta.url)), '../browser'),

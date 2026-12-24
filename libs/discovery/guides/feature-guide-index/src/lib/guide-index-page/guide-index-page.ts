@@ -21,7 +21,7 @@ import { ListFilter } from '@marketplace/core/tables/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { GuidesStore } from '@marketplace/discovery/guides/data-access';
 import { GUIDE_KIND_OPTIONS } from '@marketplace/entities/guide/model';
-import { GuideCard, GuideWays } from '@marketplace/entities/guide/ui';
+import { GuideCard } from '@marketplace/entities/guide/ui';
 
 const ORDERS: readonly ListOrder[] = [
   { value: '-publishedAt', label: 'Newest first' },
@@ -41,7 +41,6 @@ const FILTERS: readonly ListFilter[] = [
     Each,
     ErrorMessage,
     GuideCard,
-    GuideWays,
     ListEmpty,
     ListFilters,
     ListPages,

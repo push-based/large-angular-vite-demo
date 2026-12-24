@@ -1,0 +1,27 @@
+@if (subject(); as listing) {
+  @if (others().length) {
+    <header>
+      <entity-listing-picture
+        plain
+        ratio="1"
+        sizes="64px"
+        [listing]="listing"
+      />
+      <h2>
+        <span>{{ 'Because you looked at' | text }}</span>
+        <a [coreMarketLink]="'listing/details/' + listing.id">{{
+          listing | listingTitle
+        }}</a>
+      </h2>
+    </header>
+    <entity-listing-collection
+      link="listing/details"
+      [like]="like"
+      [card]="options.card === 'simple' ? 'minimal' : undefined"
+      [label]="
+        ('Because you looked at' | text) + ' ' + (listing | listingTitle)
+      "
+      [listings]="others()"
+    />
+  }
+}

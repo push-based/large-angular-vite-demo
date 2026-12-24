@@ -92,9 +92,11 @@ export class SaleAbout {
   );
 
   protected ask(): void {
+    const { id: orderId, buyerId: userId, lines } = this.order();
+    const [first] = lines;
     void this.actions.run({
       name: 'message.start',
-      params: { orderId: this.order().id },
+      params: { orderId, userId, ...(first && { listingId: first.listingId }) },
     });
   }
 }

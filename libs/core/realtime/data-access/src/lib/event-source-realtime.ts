@@ -11,6 +11,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { MarketStore } from '@marketplace/core/configuration/util';
 import {
   Realtime,
   RealtimeStatus,
@@ -26,10 +27,16 @@ export const OPEN_EVENTS = new InjectionToken<() => EventSource | undefined>(
     factory: () => {
       const isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
       const view = inject(DOCUMENT).defaultView;
-      return () =>
-        isBrowser && view && 'EventSource' in view
-          ? new EventSource('/api/events')
-          : undefined;
+      const { configuration } = inject(MarketStore);
+      return () => {
+        if (!isBrowser || !view || !('EventSource' in view)) return undefined;
+        const { market } = untracked(configuration);
+        return new EventSource(
+          market
+            ? `/api/events?market=${encodeURIComponent(market)}`
+            : '/api/events',
+        );
+      };
     },
   },
 );
@@ -47,6 +54,7 @@ interface Topic {
 export class EventSourceRealtime extends Realtime {
   private readonly open = inject(OPEN_EVENTS);
   private readonly session = inject(Session);
+  private readonly market = inject(MarketStore);
   private readonly topics = new Map<string, Topic>();
   private readonly state = signal<RealtimeStatus>('off');
   private source: EventSource | undefined;
@@ -130,11 +138,12 @@ export class EventSourceRealtime extends Realtime {
     this.state.set('off');
   }
 
-  /** The backend only sends what this person may see, for the company they act for. */
+  /** The backend only sends what this person may see, for the company they act for, and what happens in this market. */
   private reconnectForSomebodyElse(): void {
     const person = computed(() => {
       const user = this.session.user();
-      return user && `${user.id} for ${user.organization}`;
+      const { market } = this.market.configuration();
+      return `${user?.id} for ${user?.organization} in ${market}`;
     });
     let connectedFor = untracked(person);
     effect(() => {

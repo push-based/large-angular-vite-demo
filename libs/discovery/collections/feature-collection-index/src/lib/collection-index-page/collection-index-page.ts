@@ -21,10 +21,7 @@ import { ListFilter } from '@marketplace/core/tables/util';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CollectionsStore } from '@marketplace/discovery/collections/data-access';
 import { COLLECTION_KIND_OPTIONS } from '@marketplace/entities/collection/model';
-import {
-  CollectionCard,
-  CollectionWays,
-} from '@marketplace/entities/collection/ui';
+import { CollectionTile } from '@marketplace/entities/collection/ui';
 
 const ORDERS: readonly ListOrder[] = [
   { value: '-updatedAt', label: 'Newest first' },
@@ -40,8 +37,7 @@ const FILTERS: readonly ListFilter[] = [
   selector: 'discovery-collection-index-page',
   imports: [
     Arrangement,
-    CollectionCard,
-    CollectionWays,
+    CollectionTile,
     Each,
     ErrorMessage,
     ListEmpty,

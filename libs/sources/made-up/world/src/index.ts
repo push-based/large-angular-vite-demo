@@ -14,6 +14,8 @@ export * from './lib/company';
 export * from './lib/company-goods';
 export * from './lib/company-stores';
 export * from './lib/company-warehouse';
+export { photographedOf } from './lib/photographs/photographed';
+export type { Photographed } from './lib/photographs/photographed';
 export { MADE_UP_FORMS, answersTo, formAbout } from './lib/form-about';
 export type { MadeUpForm } from './lib/form-about';
 export * from './lib/developers';

@@ -11,6 +11,8 @@ const ORDER: Item = {
   deliveryMode: 'parcel',
 };
 
+const euros = (amount: number) => ({ amount, currency: 'EUR' });
+
 describe(followUp, () => {
   it.each([
     ['paid', 'refunded'],
@@ -52,6 +54,78 @@ describe(followUp, () => {
     const [moved] = await after('shipment', 'preparing', 'sent', things);
 
     expect(moved).toMatchObject({ kind: 'order', item: { status: 'shipped' } });
+  });
+
+  it('shows what was bid last as the price of the lot', async () => {
+    const listing = { id: 'demo:lot', bids: 4, price: euros(200) };
+    const bid = { id: 'demo:8', listingId: 'demo:lot', status: 'leading' };
+    const things = { listing: [listing], bid: [bid] };
+
+    const [moved] = await follow(
+      'bid',
+      { ...bid, amount: euros(220) },
+      things,
+      null,
+    );
+
+    expect(moved).toMatchObject({
+      kind: 'listing',
+      item: { bids: 5, price: euros(220) },
+    });
+    expect(
+      await follow('bid', { ...bid, amount: euros(150) }, things, null),
+    ).toEqual([]);
+  });
+
+  it('has fewer left after a sale, but never none', async () => {
+    const listing = (id: string, quantity: number) => ({ id, quantity });
+    const things = {
+      listing: [listing('demo:many', 5), listing('demo:last', 1)],
+    };
+    const lines = [
+      { listingId: 'demo:many', quantity: 2 },
+      { listingId: 'demo:last', quantity: 1 },
+    ];
+
+    const changes = await follow('order', { ...ORDER, lines }, things, null);
+
+    expect(changes.map(({ item }) => item)).toEqual([listing('demo:many', 3)]);
+  });
+
+  it('knows that an offer is paid once somebody ordered it for that', async () => {
+    const euros = (amount: number) => ({ amount, currency: 'EUR' });
+    const offer = {
+      id: 'demo:o1',
+      listingId: 'demo:last',
+      buyerId: ORDER['buyerId'] ?? 'demo:ada',
+      status: 'accepted',
+      amount: euros(80),
+      counterAmount: euros(90),
+    };
+    const order = (price: number) => ({
+      ...ORDER,
+      buyerId: offer.buyerId,
+      lines: [{ listingId: 'demo:last', quantity: 1, price: euros(price) }],
+    });
+
+    const paid = await follow(
+      'order',
+      order(90),
+      { listing: [], offer: [offer], order: [ORDER] },
+      null,
+    );
+    const other = await follow(
+      'order',
+      order(70),
+      { listing: [], offer: [offer], order: [ORDER] },
+      null,
+    );
+
+    expect(paid).toMatchObject([
+      { kind: 'offer', item: { id: 'demo:o1', status: 'paid' } },
+      { kind: 'order', item: { status: 'paid' } },
+    ]);
+    expect(other).toEqual([]);
   });
 
   describe('of an article', () => {
@@ -120,7 +194,8 @@ describe(followUp, () => {
     kind: string,
     item: Item,
     things: Record<string, Item[]>,
-    before = item,
+    /** Null for something new. */
+    before: Item | null = item,
   ) {
     const data = {
       find: async (one: string, ids: readonly string[]) =>
@@ -141,7 +216,7 @@ describe(followUp, () => {
       market: { data },
       kind,
       item,
-      before,
+      before: before ?? undefined,
       visitor: {},
     } as unknown as EntityChange);
   }

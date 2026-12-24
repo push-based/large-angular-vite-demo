@@ -2,6 +2,7 @@ import { Component, computed, inject } from '@angular/core';
 import { Actions } from '@marketplace/core/actions/util';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
+import { Session } from '@marketplace/core/session/util';
 import { injectWidget } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
@@ -76,13 +77,18 @@ export class SellerCardWidget {
       (this.offered.hasValue() ? this.offered.value()?.sellerId : undefined),
   );
   private readonly actions = inject(Actions);
+  private readonly session = inject(Session);
   protected readonly subject =
     this.widget.context['sellerId'] ?? this.widget.context['listingId'];
   protected readonly design = this.widget.design ?? 'detailed';
   protected readonly options = readSellerCardOptions(this.widget.options);
   protected readonly seller = this.store.one(() => this.sellerId());
-  protected readonly canWrite = computed(() =>
-    this.actions.isAvailable('message.start'),
+  protected readonly canWrite = computed(
+    () =>
+      this.actions.isAvailable('message.start') &&
+      // Nobody writes to themselves.
+      (this.seller.hasValue() ? this.seller.value()?.userId : undefined) !==
+        this.session.user()?.id,
   );
 
   protected write(): void {

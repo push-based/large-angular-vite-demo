@@ -12,15 +12,15 @@ const colour = { name: 'look', label: 'Colour', type: 'colour' };
 
 describe(versionsOf, () => {
   it('offers sizes of shoes for a shoe, and its own as the first one left', () => {
-    const versions = draw('Sneakers', { fits: '41', look: 'Sand' });
+    const versions = draw('Sneakers', { fits: '41', look: 'Beige' });
 
     expect(
       versions.map((version) => version.split(' | ')[0]).slice(0, 4),
     ).toEqual([
-      'Colour=Sand #d8c3a5; Size=40',
-      'Colour=Sand #d8c3a5; Size=41',
-      'Colour=Sand #d8c3a5; Size=42',
-      'Colour=Sand #d8c3a5; Size=43',
+      'Colour=Beige #cdb594; Size=40',
+      'Colour=Beige #cdb594; Size=41',
+      'Colour=Beige #cdb594; Size=42',
+      'Colour=Beige #cdb594; Size=43',
     ]);
     expect(versions.find((version) => !version.includes(' | 0 | '))).toContain(
       'Size=41',

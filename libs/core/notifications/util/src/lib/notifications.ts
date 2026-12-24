@@ -7,6 +7,8 @@ import {
 export interface NewNotification {
   /** What it is about, such as `offer.accepted`. */
   readonly topic: string;
+  /** The id of what it is about, such as of the offer. */
+  readonly about?: string;
   /** In English, with `{name}` for each value. Markets can replace it. */
   readonly text: string;
   readonly values?: Readonly<Record<string, string | number>>;
@@ -30,13 +32,19 @@ export interface Notification extends NewNotification {
 export class Notifications {
   private readonly market = inject(MarketStore);
   private readonly all = signal<readonly Notification[]>([]);
+  private readonly seenElsewhere = new Set<
+    (notification: NewNotification) => boolean
+  >();
   private lastId = 0;
 
   readonly open = this.all.asReadonly();
 
   /** @param show where, when neither the market's rules nor its usual place decide */
   push(notification: NewNotification, show?: NotificationRule['show']): void {
-    const decided = show ?? this.ruleFor(notification.topic);
+    const isSeen = [...this.seenElsewhere].some((sees) => sees(notification));
+    const decided = isSeen
+      ? 'inbox'
+      : (show ?? this.ruleFor(notification.topic));
     this.all.update((all) => [
       ...all,
       {
@@ -46,6 +54,15 @@ export class Notifications {
         hasRule: decided !== undefined,
       },
     ]);
+  }
+
+  /**
+   * While somebody looks at what they would hear about, such as an open
+   * conversation, it only goes into the inbox. @returns ends it
+   */
+  keepQuiet(sees: (notification: NewNotification) => boolean): () => void {
+    this.seenElsewhere.add(sees);
+    return () => this.seenElsewhere.delete(sees);
   }
 
   /** What was pushed about something, newest last, also when it isn't shown. */

@@ -19,6 +19,7 @@ export const blocks: Words = {
   'Can I ask something before I decide?':
     'Kann ich etwas fragen, bevor ich mich entscheide?',
   'Cheaper together': 'Zusammen günstiger',
+  'Choose what to look at': 'Wählen Sie, was Sie ansehen möchten',
   'Close to me': 'In meiner Nähe',
   closed: 'geschlossen',
   'Closed today: {reason}': 'Heute geschlossen: {reason}',

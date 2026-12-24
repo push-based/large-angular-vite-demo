@@ -39,6 +39,8 @@
     display: flex;
     flex-direction: row-reverse;
     min-block-size: var(--frame-height, 100dvh);
+    /* Its share of the row. A percentage would be one of the whole row. */
+    --fill: calc(100% * 1.25 / 2.25);
   }
   :host([data-summary-side='start']) {
     flex-direction: row;
@@ -54,11 +56,18 @@
     min-inline-size: 0;
     padding: calc(var(--space) * 10)
       clamp(calc(var(--space) * 6), 4vw, calc(var(--space) * 12));
-    padding-inline-start: max(calc(var(--space) * 6), calc(100% - 660px));
+    padding-inline-start: max(
+      calc(var(--space) * 6),
+      calc(var(--fill) - 660px)
+    );
   }
   :host([data-summary-side='start']) .fill {
     padding-inline: clamp(calc(var(--space) * 6), 4vw, calc(var(--space) * 12))
-      max(calc(var(--space) * 6), calc(100% - 660px));
+      max(calc(var(--space) * 6), calc(var(--fill) - 660px));
+  }
+  /* Without the order beside it, it stands in the middle. */
+  .fill:only-child {
+    padding-inline: max(calc(var(--space) * 6), calc((100% - 612px) / 2));
   }
   aside {
     flex: 1;

@@ -60,7 +60,7 @@ describe(BagPage, () => {
       await screen.findByRole('button', { name: 'Take Small lamp, M out' }),
     );
 
-    expect(await screen.findByText('1 things')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('One thing')).toBeInstanceOf(HTMLElement);
     expect(screen.getByText('L')).toBeInstanceOf(HTMLElement);
     expect(screen.queryByText('M')).toBeNull();
   });
@@ -76,7 +76,7 @@ describe(BagPage, () => {
       await screen.findByRole('button', { name: 'Back into the bag' }),
     );
 
-    expect(await screen.findByText('1 things')).toBeInstanceOf(HTMLElement);
+    expect(await screen.findByText('One thing')).toBeInstanceOf(HTMLElement);
   });
 
   function openPage(attributes: Listing['attributes'] = {}) {

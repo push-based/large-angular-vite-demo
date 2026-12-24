@@ -1,5 +1,5 @@
 import type { DemoStart } from '@marketplace/sources/demo/connection';
-import { type Chance, draw } from '@marketplace/sources/made-up/world';
+import type { Chance } from '@marketplace/sources/made-up/world';
 import type { User } from '@marketplace/entities/user/model';
 
 const ABOUT = [
@@ -22,9 +22,6 @@ export function makeUsers(demo: DemoStart, chance: Chance): readonly User[] {
         ? 'active'
         : chance.weighted({ active: 20, invited: 1, blocked: 1, closed: 1 }),
     phone: chance.happens(0.6) ? `+447700900${100 + index}` : undefined,
-    picture: chance.happens(0.7)
-      ? draw({ motif: 'person', hue: (index * 47) % 360, alt: name })
-      : undefined,
     city: city.name,
     language: demo.configuration.language,
     about: chance.happens(0.5) ? chance.pick(ABOUT) : undefined,

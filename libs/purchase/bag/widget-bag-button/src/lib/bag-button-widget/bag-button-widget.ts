@@ -14,13 +14,27 @@ import { BagButtonOptions } from '../bag-button-options';
   selector: 'purchase-bag-button-widget',
   imports: [Button, Icon, MarketLink, NotificationDot, TextPipe],
   template: `@let one = counts()[0];
-    <a dsButton variant="secondary" size="small" [coreMarketLink]="one.path">
-      <ds-icon [name]="one.icon" /> {{ one.name | text }}
+    <a
+      dsButton
+      [size]="isCompact ? 'medium' : 'small'"
+      [variant]="isCompact ? 'ghost' : 'secondary'"
+      [iconOnly]="isCompact"
+      [coreMarketLink]="one.path"
+    >
       <ds-notification-dot
         [count]="total()"
         [label]="'{count} waiting' | text: { count: total() }"
         [visible]="total() > 0"
-      />
+      >
+        <ds-icon
+          [name]="one.icon"
+          [size]="isCompact ? 22 : undefined"
+          [label]="isCompact ? (one.name | text) : undefined"
+        />
+      </ds-notification-dot>
+      @if (!isCompact) {
+        {{ one.name | text }}
+      }
     </a>`,
   styles: `
     :host {
@@ -32,6 +46,8 @@ import { BagButtonOptions } from '../bag-button-options';
 export class BagButtonWidget {
   private readonly widget = injectWidget<BagButtonOptions>();
   private readonly store = inject(BagStore);
+  /** Only the picture of a bag, such as in a header. */
+  protected readonly isCompact = this.widget.design === 'compact';
 
   protected readonly counts = computed((): readonly BagButtonCount[] => [
     {

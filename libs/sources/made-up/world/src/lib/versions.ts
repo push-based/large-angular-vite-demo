@@ -2,6 +2,7 @@ import type { AttributeDefinition } from '@marketplace/core/catalog/util';
 import type { Chance } from './chance';
 import type { Goods, Motif } from './goods';
 import type { InEveryLanguage, Language } from './languages';
+import { SHOE_COLORS, shoeColorCode } from './shoe-pictures';
 import { WORDS } from './words';
 
 interface Choice {
@@ -88,7 +89,7 @@ export function versionsOf(
     };
   };
   const colors = COLORED.includes(motif)
-    ? twoColors(ownOf('colour').own, language, chance)
+    ? twoColors(ownOf('colour').own, motif, language, chance)
     : [undefined];
   const size = ownOf('size');
   const sizes = comesIn
@@ -108,22 +109,31 @@ export function versionsOf(
         : isOwn
           ? chance.between(1, 6)
           : chance.between(0, 8);
-      return `${told} | ${left} | ${number + 1}`;
+      const picture = number * picturesOfEach(motif) + 1;
+      return `${told} | ${left} | ${picture}`;
     }),
   );
 }
 
+/** A sneaker has pictures from all sides in each of its colours. */
+const picturesOfEach = (motif: Motif) => (motif === 'shoe' ? 4 : 1);
+
 /** Its own colour and another one. */
 function twoColors(
   own: string | undefined,
+  motif: Motif,
   language: Language,
   chance: Chance,
 ): readonly string[] {
-  const { colors } = WORDS[language];
+  const colors =
+    motif === 'shoe' ? SHOE_COLORS[language] : WORDS[language].colors;
   const first = own ?? chance.pick(colors);
   const second = chance.pick(colors.filter((color) => color !== first));
   return [first, second].map((color) => {
-    const hex = HEX[colors.indexOf(color)];
+    const hex =
+      motif === 'shoe'
+        ? shoeColorCode(color, language)
+        : HEX[colors.indexOf(color)];
     return hex ? `${color} ${hex}` : color;
   });
 }

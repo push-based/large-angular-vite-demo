@@ -15,15 +15,6 @@ export type VenueEventRecord = Omit<
   | 'revenue'
 >;
 
-const MOTIFS = {
-  concert: 'instrument',
-  theatre: 'person',
-  conference: 'screen',
-  fair: 'landscape',
-  sport: 'shirt',
-  party: 'record',
-} as const;
-
 /** Events on the first day, the same ones every time the server starts. */
 export function makeVenueEvents(demo: DemoStart): readonly VenueEventRecord[] {
   return demo.world.venues.events.map((event, index) => ({
@@ -31,9 +22,8 @@ export function makeVenueEvents(demo: DemoStart): readonly VenueEventRecord[] {
     // Noor looks after most of them.
     managerId: index % 4 === 3 ? undefined : 'demo:3',
     picture: draw({
-      motif: MOTIFS[event.kind],
-      hue: (index * 47 + 200) % 360,
-      view: index,
+      motif: 'ticket',
+      hue: index,
       alt: event.title,
     }),
     description: `${event.subtitle}. The doors open an hour before.`,

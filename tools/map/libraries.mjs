@@ -235,7 +235,7 @@ const REACTS = [
   ['searching', /^search bar|search hero/],
   ['sharing', /share menu/],
   ['swiping-a-card', /card stack/],
-  ['changing-page', /^gallery$/],
+  ['changing-page', /^gallery$|^product hero$|^buy box$/],
   ['viewing-images', /^gallery|gallery block|photos|close-up viewer/],
   ['waiting', /search chat|result list/],
 ];
@@ -469,6 +469,10 @@ export function planLibraries() {
         at(name, 'contract'),
         core('api', 'util'),
         core('configuration', 'util'),
+        // What others change while somebody looks at it.
+        core('realtime', 'util'),
+        // What somebody looked at is kept only if they agreed.
+        ...(name === 'listing' ? [core('consent', 'util')] : []),
       ],
       ui: [
         at(name, 'model'),
@@ -486,6 +490,8 @@ export function planLibraries() {
               core('catalog', 'util'),
               core('configuration', 'util'),
               core('layout', 'ui'),
+              core('media', 'util'),
+              'interactions/changing-page',
               'interactions/opening-a-listing',
               'interactions/pointing-at-a-card',
             ]
@@ -1061,8 +1067,10 @@ export function planLibraries() {
         ...(sends('action', 'to')
           ? [core('actions', 'util'), core('navigation', 'util')]
           : []),
-        // What can be done next with one of these.
-        ...(domain.entities.length ? [core('processes', 'util')] : []),
+        // What can be done next with one of these, and what others do with them.
+        ...(domain.entities.length
+          ? [core('processes', 'util'), core('realtime', 'util')]
+          : []),
         ...(REMEMBERS.includes(`${area.name}/${domain.name}`)
           ? [core('storage', 'util'), core('consent', 'util')]
           : []),

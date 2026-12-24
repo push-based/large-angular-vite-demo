@@ -57,6 +57,30 @@ describe(SharedLoads, () => {
     expect(asked).toEqual(['demo:1', 'demo:1']);
   });
 
+  it('shows what a list knew already, until the newest is here', async () => {
+    const { mountWidget } = createPage();
+
+    const { shown } = mountWidget('demo:1', 'demo:1, from a list');
+
+    expect(shown()).toBe('demo:1, from a list');
+    await expect.poll(shown).toBe('demo:1, version 1');
+  });
+
+  it('hears once from elsewhere that it changed, while somebody shows it', async () => {
+    const { mountWidget, changed } = createPage();
+    const [one, other] = [mountWidget('demo:1'), mountWidget('demo:1')];
+    await expect.poll(() => one.shown()).toBe('demo:1, version 1');
+    expect(changed.size).toBe(1);
+
+    changed.forEach((reload) => reload());
+    await expect.poll(() => other.shown()).toBe('demo:1, version 2');
+
+    one.leave();
+    expect(changed.size).toBe(1);
+    other.leave();
+    expect(changed.size).toBe(0);
+  });
+
   it('loads nothing without knowing what', () => {
     const { mountWidget, asked } = createPage();
 
@@ -69,7 +93,8 @@ describe(SharedLoads, () => {
 
   function createPage() {
     const asked: string[] = [];
-    const mountWidget = (start: string | undefined) => {
+    const changed = new Set<() => void>();
+    const mountWidget = (start: string | undefined, known?: string) => {
       const id = signal(start);
       const injector = createEnvironmentInjector(
         [],
@@ -82,6 +107,11 @@ describe(SharedLoads, () => {
             ? undefined
             : {
                 id: one,
+                known: () => known,
+                whenChanged: (reload: () => void) => {
+                  changed.add(reload);
+                  return () => changed.delete(reload);
+                },
                 loader: async () => {
                   asked.push(one);
                   const version = asked.filter((other) => other === one).length;
@@ -97,6 +127,6 @@ describe(SharedLoads, () => {
         leave: () => injector.destroy(),
       };
     };
-    return { mountWidget, asked };
+    return { mountWidget, asked, changed };
   }
 });

@@ -10,9 +10,14 @@ import {
   LiveHub,
   liveRoutes,
   remindAboutSale,
+  tellEverybody,
   tellPeople,
   tellPerson,
 } from '@marketplace/server/live';
+import {
+  MadeUpPeople,
+  noticeWhoLooks,
+} from '@marketplace/server/made-up-people';
 import { mapRoutes } from '@marketplace/server/maps';
 import { MarketDefinition } from '@marketplace/server/markets';
 import { NewMarket, marketListRoutes } from '@marketplace/server/publishing';
@@ -44,12 +49,15 @@ export interface ApiOptions {
   readonly sourcesFor: SourcesFor;
   /** Who a demo can be tried as. Nobody, where real people sign in. */
   readonly demoPeople?: readonly DemoPerson[];
+  /** Others bid, buy and answer while somebody looks. Never where people do that themselves. */
+  readonly isLively?: boolean;
   /** Keeps what people did. In memory unless somebody says otherwise. */
   readonly storage?: Storage;
   readonly sessions?: Pick<SessionStoreOptions, 'length' | 'idle'>;
 }
 
 export interface DemoPerson {
+  readonly id: string;
   readonly name: string;
   readonly email: string;
   readonly password: string;
@@ -74,6 +82,7 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
     markets,
     sourcesFor,
     demoPeople = [],
+    isLively = false,
     storage = memoryStorage(),
     sessions: sessionLimits,
   },
@@ -138,12 +147,25 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
     app.log.error(error, what),
   );
   const onChange = announceChanges({
-    tell: (change) => {
+    tell: async (change) => {
       listeners.tell(change);
-      return tellPeople(hub, change);
+      await Promise.all([tellPeople(hub, change), tellEverybody(hub, change)]);
     },
     log: app.log,
   });
+  if (isLively) {
+    const others = new MadeUpPeople({
+      markets: open,
+      hub,
+      onChange,
+      report: (error, what) => app.log.error(error, what),
+      played: demoPeople.map(({ id }) => id),
+    });
+    listeners.add((change) => others.hear(change));
+    noticeWhoLooks(app, others);
+    const stopOthers = others.start();
+    app.addHook('onClose', async () => stopOthers());
+  }
   const lateSales = new LateSales({
     markets: open,
     onChange,

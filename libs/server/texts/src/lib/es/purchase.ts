@@ -404,4 +404,13 @@ export const purchase: Words = {
   'What both sides put in writing.': 'Lo que ambas partes ponen por escrito.',
   'What comes again by itself.': 'Lo que vuelve solo.',
   'What somebody is about to buy.': 'Lo que alguien está a punto de comprar.',
+  'Somebody bid more than you': 'Alguien ha pujado más que tú',
+  'Somebody bid more than your {amount}': 'Alguien ha superado tus {amount}',
+  'You lead with {amount}': 'Vas ganando con {amount}',
+  'Under the hammer right now': 'Ahora mismo en subasta',
+  'Somebody just bought one': 'Alguien acaba de comprar uno',
+  'What you agreed on': 'Lo que habéis acordado',
+  'You and {seller} agreed on this price':
+    'Tú y {seller} habéis acordado este precio',
+  'See your order': 'Ver tu pedido',
 };

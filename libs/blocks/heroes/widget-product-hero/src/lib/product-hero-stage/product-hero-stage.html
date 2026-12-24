@@ -1,0 +1,94 @@
+<div
+  class="stage"
+  dsTurns
+  #turns="turns"
+  [count]="listings().length"
+  [seconds]="6"
+  [(at)]="at"
+  [style.--x]="gaze().x"
+  [style.--y]="gaze().y"
+>
+  @for (one of [word()]; track one) {
+    <p
+      class="behind"
+      aria-hidden="true"
+      animate.enter="arrives"
+      animate.leave="leaves"
+      [style.--letters]="one.length"
+    >
+      {{ one }}
+    </p>
+  }
+  <div class="things">
+    @for (listing of listings(); track listing.id) {
+      <a
+        class="thing"
+        [attr.data-place]="placeOf($index)"
+        [attr.inert]="$index === at() ? null : ''"
+        [coreMarketLink]="'listing/details/' + listing.id"
+        [attr.aria-label]="listing | listingTitle"
+      >
+        @if (listing.pictures[0]; as picture) {
+          <core-media-image
+            bare
+            [interactionSharedPicture]="
+              $index === at() ? listing.id : undefined
+            "
+            [picture]="picture"
+            [priority]="$first"
+            [sizes]="{ phone: '110vw', desktop: '62vw' }"
+          />
+        }
+      </a>
+    }
+  </div>
+
+  <div class="words">
+    @if (options().title) {
+      <h1>{{ options().title | text }}</h1>
+    }
+    @if (options().text) {
+      <p>{{ options().text | text }}</p>
+    }
+    <a dsButton size="large" coreMarketLink="search/results">{{
+      options().label | text
+    }}</a>
+  </div>
+
+  <div class="about">
+    @for (listing of [current()]; track listing.id) {
+      <a
+        class="name"
+        animate.enter="rises"
+        [coreMarketLink]="'listing/details/' + listing.id"
+      >
+        <strong>{{ listing | listingTitle }}</strong>
+        <span>{{ listing.price | money }}</span>
+      </a>
+    }
+    <div
+      class="picks"
+      role="group"
+      [attr.aria-label]="'Choose what to look at' | text"
+    >
+      @for (listing of listings(); track listing.id) {
+        <button
+          type="button"
+          class="pick"
+          [attr.aria-label]="listing | listingTitle"
+          [attr.aria-pressed]="$index === at()"
+          [style.--own]="colorOf(listing)"
+          (click)="at.set($index)"
+        ></button>
+      }
+      <button
+        type="button"
+        class="play"
+        [attr.aria-label]="(turns.isPlaying() ? 'Pause' : 'Play') | text"
+        (click)="turns.toggle()"
+      >
+        <ds-icon [name]="turns.isPlaying() ? 'pause' : 'play'" [size]="16" />
+      </button>
+    </div>
+  </div>
+</div>

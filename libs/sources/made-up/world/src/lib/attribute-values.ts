@@ -7,6 +7,7 @@ import type { Chance } from './chance';
 import type { Motif, Per } from './goods';
 import type { Language } from './languages';
 import { City, personName, shopName, streetName } from './made-up-names';
+import { SHOE_COLORS } from './shoe-pictures';
 import { WORDS } from './words';
 
 /** What the other parts of a listing already say, so its details don't contradict them. */
@@ -171,8 +172,13 @@ const MAKERS: Readonly<Record<string, Maker>> = {
       optionsOf(attribute, WORDS[language].tags),
       chance.between(1, 4),
     ),
-  colour: (chance, attribute, { language }) =>
-    chance.pick(optionsOf(attribute, WORDS[language].colors)),
+  colour: (chance, attribute, { language, motif }) =>
+    chance.pick(
+      optionsOf(
+        attribute,
+        motif === 'shoe' ? SHOE_COLORS[language] : WORDS[language].colors,
+      ),
+    ),
   size: (chance, attribute) =>
     chance.pick(optionsOf(attribute, ['XS', 'S', 'M', 'L', 'XL'])),
   grade: (chance, attribute, { language }) =>
@@ -281,6 +287,8 @@ const MAKERS: Readonly<Record<string, Maker>> = {
   table: (chance, attribute, { today }) => {
     if (/nutrition/.test(attribute.name)) return nutrition(chance);
     const columns = columnsOf(attribute);
+    // Everybody has the same one, unless a seller writes another.
+    if (attribute.settings?.['standard']) return undefined;
     const lines = columns[0].options?.length ?? 3;
     return Array.from({ length: lines }, (_, line) =>
       columns

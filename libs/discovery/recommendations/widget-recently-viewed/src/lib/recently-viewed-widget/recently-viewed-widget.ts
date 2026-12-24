@@ -1,4 +1,4 @@
-import { Component, afterNextRender, computed, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
 import {
@@ -7,10 +7,7 @@ import {
 } from '@marketplace/core/widgets/util';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import {
-  RecommendationsStore,
-  SeenListings,
-} from '@marketplace/discovery/recommendations/data-access';
+import { SeenListings } from '@marketplace/discovery/recommendations/data-access';
 import { ListingCollection } from '@marketplace/entities/listing/ui';
 import {
   RecentlyViewedOptions,
@@ -37,18 +34,21 @@ import {
         @if (!label) {
           <h2>{{ options.title | text }}</h2>
         }
-        <label class="how-many">
-          {{ 'How many' | text }}
-          <select (change)="choose($event)">
-            @for (count of COUNTS; track count) {
-              <option [value]="count" [selected]="count === wanted()">
-                {{ count }}
-              </option>
-            }
-          </select>
-        </label>
+        @if (options.howMany === 'ask') {
+          <label class="how-many">
+            {{ 'How many' | text }}
+            <select (change)="choose($event)">
+              @for (count of COUNTS; track count) {
+                <option [value]="count" [selected]="count === wanted()">
+                  {{ count }}
+                </option>
+              }
+            </select>
+          </label>
+        }
         <entity-listing-collection
           [like]="like"
+          [card]="options.card === 'simple' ? 'minimal' : undefined"
           [label]="options.title | text"
           link="listing/details"
           [listings]="shown()"
@@ -69,7 +69,8 @@ import {
     }
     h2 {
       margin: 0 0 calc(var(--space) * 4);
-      font: 600 1.375rem / 1.3 var(--font-heading);
+      font: 600 var(--text-section, 1.375rem) / 1.2 var(--font-heading);
+      letter-spacing: -0.02em;
       text-wrap: balance;
     }
     .how-many {
@@ -85,12 +86,8 @@ import {
 export class RecentlyViewedWidget {
   private readonly widget = injectWidget<RecentlyViewedOptions>();
   protected readonly label = this.widget.label;
-  private readonly store = inject(RecommendationsStore);
   private readonly seen = inject(SeenListings);
   private readonly listingId = this.widget.context['listingId'];
-  private readonly remembered = afterNextRender(() => {
-    if (this.listingId) this.seen.remember(this.listingId);
-  });
   protected readonly design = this.widget.design ?? 'rows';
   protected readonly options = readRecentlyViewedOptions(this.widget.options);
   protected readonly listings = this.seen.list();

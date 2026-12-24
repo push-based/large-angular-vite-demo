@@ -21,6 +21,7 @@ import {
   chosenVariant,
   isListingAvailable,
 } from '@marketplace/entities/listing/model';
+import { SharedPictures } from '@marketplace/interactions/changing-page';
 import { BagStore } from '@marketplace/purchase/bag/data-access';
 import { BuyBoxOptions, readBuyBoxOptions } from '../buy-box-options';
 import { BuyBoxStacked } from '../buy-box-stacked/buy-box-stacked';
@@ -67,6 +68,7 @@ export class BuyBoxWidget {
   private readonly widget = injectWidget<BuyBoxOptions>();
   private readonly store = inject(BagStore);
   private readonly actions = inject(Actions);
+  private readonly pictures = inject(SharedPictures);
   private readonly chosen = readFromPage(CHOSEN_VARIANT);
   protected readonly howMany = shareWithPage(CHOSEN_QUANTITY);
   private readonly terms = personalSetting(
@@ -78,6 +80,10 @@ export class BuyBoxWidget {
   protected readonly design = this.widget.design ?? 'stacked';
   protected readonly options = readBuyBoxOptions(this.widget.options);
   protected readonly listing = this.store.listing(() => this.listingId);
+  /** The large one in the gallery, if there is one. */
+  protected readonly picture = computed(() =>
+    this.listingId ? this.pictures.find(this.listingId) : undefined,
+  );
   protected readonly variant = computed(() =>
     chosenVariant(
       this.listing.hasValue() ? this.listing.value() : undefined,
@@ -123,7 +129,9 @@ export class BuyBoxWidget {
     return way && this.actions.isAvailable(ACTIONS[way]) ? way : undefined;
   });
 
-  protected press(): void {
+  protected async press(
+    button: Pick<BuyBoxStacked, 'celebrate'>,
+  ): Promise<void> {
     const listing = this.listing.value();
     const way = this.way();
     if (!listing || !way) return;
@@ -133,9 +141,11 @@ export class BuyBoxWidget {
       way === 'buy'
         ? { quantity: String(this.quantity()), ...(variant && { variant }) }
         : { sellerId };
-    void this.actions.run({
+    const before = this.store.count();
+    await this.actions.run({
       name: ACTIONS[way],
       params: { listingId, ...more },
     });
+    if (this.store.count() > before) button.celebrate();
   }
 }

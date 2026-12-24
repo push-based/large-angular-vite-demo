@@ -28,6 +28,12 @@ const PLACES: readonly Place[] = [
     module: 'orders/overview',
   },
   {
+    label: 'Messages',
+    path: 'communication/messages',
+    icon: 'message',
+    module: 'communication/messages',
+  },
+  {
     label: 'Favourites',
     path: 'discovery/saved',
     icon: 'heart',

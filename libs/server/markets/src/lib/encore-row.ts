@@ -9,7 +9,13 @@ import {
   SELLING,
   SHOPPING,
 } from './module-groups';
-import { DETAILS, HOW_IT_WORKS, LANDING, section } from './page-parts';
+import {
+  BECAUSE_YOU_LOOKED,
+  DETAILS,
+  HOW_IT_WORKS,
+  LANDING,
+  section,
+} from './page-parts';
 import { appLike } from './presets';
 
 /** Concert tickets that change hands at a fair price. A dark market. */
@@ -85,6 +91,7 @@ export const encoreRow: MarketDefinition = {
           main: [
             section('stack', ['blocks/listings/listing-carousel']),
             section('stack', ['discovery/events/upcoming-events']),
+            section('stack', [BECAUSE_YOU_LOOKED]),
             section('stack', ['discovery/trends/trending-now']),
           ],
         },

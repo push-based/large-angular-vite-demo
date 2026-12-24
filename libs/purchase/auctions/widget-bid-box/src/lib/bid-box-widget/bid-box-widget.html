@@ -18,6 +18,7 @@
             [least]="least()"
             [count]="count()"
             [bids]="latest()"
+            [ownId]="ownId()"
             [busy]="bidding.isBusy()"
             (placed)="place($event)"
           />
@@ -42,12 +43,23 @@
           />
         }
       }
-      @if (mine(); as bid) {
-        <ds-alert tone="success">{{
-          'Your bid of {amount} is in' | text: { amount: bid | money }
-        }}</ds-alert>
-      } @else if (bidding.problem(); as problem) {
+      @if (bidding.problem(); as problem) {
         <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+      } @else if (own(); as bid) {
+        @if (isBeaten()) {
+          <ds-alert class="outbid" tone="warning">{{
+            'Somebody bid more than your {amount}'
+              | text: { amount: bid | money }
+          }}</ds-alert>
+        } @else if (mine()) {
+          <ds-alert tone="success">{{
+            'Your bid of {amount} is in' | text: { amount: bid | money }
+          }}</ds-alert>
+        } @else {
+          <ds-alert tone="success">{{
+            'You lead with {amount}' | text: { amount: bid | money }
+          }}</ds-alert>
+        }
       }
     } @else {
       <ds-alert>{{

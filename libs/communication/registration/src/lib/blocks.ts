@@ -206,7 +206,7 @@ export const blocks: AreaBlocks = {
       name: 'communication/messages/unread-messages',
       label: 'Unread messages',
       module: 'communication/messages',
-      designs: [],
+      designs: ['button', 'compact'],
       isForStaff: false,
     },
     {

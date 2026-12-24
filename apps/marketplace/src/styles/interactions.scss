@@ -118,6 +118,28 @@ header:has([data-header='hidden'][data-header]) {
   }
 }
 
+/*
+ * One page into the next. The old one leaves fast, so that people never read two
+ * at once, and a picture that both have moves and grows.
+ */
+::view-transition-group(*) {
+  animation-duration: calc(var(--motion) * 1.4);
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(root) {
+  animation-duration: calc(var(--motion) * 0.6);
+}
+
+::view-transition-new(root) {
+  animation-duration: calc(var(--motion) * 1.2);
+}
+
+/* Two pictures of the same thing in frames of another form: neither is stretched. */
+::view-transition-image-pair(*) {
+  overflow: clip;
+}
+
 /* The header stays where it is while the page below it changes. */
 @media (width >= 48rem) {
   header:has([data-header]) {

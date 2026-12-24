@@ -29,8 +29,9 @@
   animation: pop var(--motion) ease-out;
 
   &.number {
-    inset-block-start: calc(var(--space) * -1);
-    inset-inline-end: calc(var(--space) * -1);
+    // Far enough out to tell what is underneath.
+    inset-block-start: calc(var(--space) * -2);
+    inset-inline-end: calc(var(--space) * -2.5);
     min-inline-size: calc(var(--space) * 4.5);
     block-size: calc(var(--space) * 4.5);
     padding-inline: var(--space);

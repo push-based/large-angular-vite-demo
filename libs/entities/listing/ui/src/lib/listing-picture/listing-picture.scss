@@ -3,14 +3,36 @@
   display: block;
   min-inline-size: 0;
 }
+.frame {
+  position: relative;
+  overflow: clip;
+  block-size: 100%;
+  border-radius: inherit;
+}
 ds-image {
   inline-size: 100%;
   block-size: 100%;
+  border-radius: 0;
+  background-color: transparent;
+  transition: scale calc(var(--motion) * 2) var(--ease-out);
+}
+.second {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  scale: 1.06;
+  transition:
+    opacity var(--motion),
+    scale calc(var(--motion) * 2) var(--ease-out);
+}
+.second.shown {
+  opacity: 1;
+  scale: 1;
 }
 .notes {
   position: absolute;
-  inset-block-start: calc(var(--space) * 2);
-  inset-inline-start: calc(var(--space) * 2);
+  inset-block-start: calc(var(--space) * 3);
+  inset-inline-start: calc(var(--space) * 3);
   display: flex;
   flex-wrap: wrap;
   gap: var(--space);

@@ -1,10 +1,11 @@
-import { Component, computed, input, model } from '@angular/core';
+import { Component, computed, inject, input, model } from '@angular/core';
 import {
   ChoicePipe,
   DatePipe,
   NumberPipe,
   TextPipe,
 } from '@marketplace/core/localization/ui';
+import { Session } from '@marketplace/core/session/util';
 import { SortedBy } from '@marketplace/core/tables/ui';
 import {
   NOTHING_SELECTED,
@@ -22,6 +23,7 @@ import {
 import {
   CONVERSATION_KIND_OPTIONS,
   Conversation,
+  unreadFor,
 } from '@marketplace/entities/conversation/model';
 import {
   ConversationLabel,
@@ -66,10 +68,16 @@ export class ConversationsPageTable {
   protected readonly kindOptions = CONVERSATION_KIND_OPTIONS;
   readonly chosen = model<Selection>(NOTHING_SELECTED);
 
+  private readonly session = inject(Session);
   private readonly ids = computed(() => this.items().map(({ id }) => id));
   protected readonly state = computed(() =>
     selectionState(this.chosen(), this.ids()),
   );
+
+  /** Never what somebody wrote themselves. */
+  protected unread(conversation: Conversation): number {
+    return unreadFor(this.session.user()?.id, conversation);
+  }
 
   protected choose(id: string): void {
     this.chosen.update((chosen) => toggle(chosen, id));

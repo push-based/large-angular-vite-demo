@@ -5,6 +5,7 @@ import {
   lastMessageOf,
   nextConversationStatuses,
   otherPersonIn,
+  unreadFor,
 } from './conversation-rules';
 
 const conversation: Conversation = {
@@ -56,6 +57,13 @@ describe('the rules of a conversation', () => {
 
     expect(otherPersonIn(conversation, 'demo:1').name).toBe('Milo');
     expect(otherPersonIn(conversation, 'demo:2').name).toBe('Ada');
+  });
+
+  it('counts what is new only for whoever didn’t write it', () => {
+    const conversation = create({ unread: 2 });
+
+    expect(unreadFor('demo:1', conversation)).toBe(0);
+    expect(unreadFor('demo:2', conversation)).toBe(2);
   });
 
   it('knows what was said last', () => {

@@ -24,7 +24,7 @@ export function makeCategories(
         'From people nearby and shops we know.',
       ]),
       picture: draw({
-        motif: goods.motif,
+        ...goods,
         hue: (index * 53) % 360,
         view: index % 3,
         alt: name,

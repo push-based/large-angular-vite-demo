@@ -39,7 +39,7 @@ export function makeCollections(
       status: chance.weighted({ published: 8, draft: 1, archived: 1 }),
       description: `From ${title} to ${listings[listings.length - 1].title}.`,
       cover: draw({
-        motif: goods.motif,
+        ...goods,
         hue: (number * 67) % 360,
         view: number % 3,
         alt: name,

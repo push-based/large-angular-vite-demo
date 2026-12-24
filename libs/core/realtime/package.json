@@ -4,6 +4,7 @@
   "peerDependencies": {
     "@angular/common": "^22.3.0",
     "@angular/core": "^22.3.0",
+    "@marketplace/core/configuration": "0.0.1",
     "@marketplace/core/session": "0.0.1",
     "rxjs": "^7.8.0"
   },

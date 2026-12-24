@@ -30,6 +30,8 @@ import {
   isMarketingKind,
   makeMarketing,
 } from './marketing';
+import { agreeingFacts } from './shoe-facts';
+import { shoePictures } from './shoe-pictures';
 import { exampleValue, fits, shownValue } from './shown-attributes';
 import {
   BRANDS,
@@ -41,7 +43,9 @@ import {
   streetName,
 } from './made-up-names';
 import { SAID_ANYWHERE } from './said-anywhere';
-import { titleOf } from './titles';
+import { Photographed, photographedOf } from './photographs/photographed';
+import { placeOf, placePictures } from './photographs/places';
+import { titleOf, titleOfPhotographed } from './titles';
 import { VenueKind, VenueWorld, makeVenues } from './venues';
 import { versionsOf } from './versions';
 import { WORDS } from './words';
@@ -446,7 +450,14 @@ function makeCategories({
       9,
     )) {
       const path = `${slug(label)}-${slug(name)}`;
-      all.push({ id: idOf(all.length + 1), name, path, parentId, type, goods });
+      all.push({
+        id: idOf(all.length + 1),
+        name,
+        path,
+        parentId,
+        type,
+        goods: { ...goods, subject: { type, kind: name } },
+      });
     }
   }
   return all;
@@ -471,13 +482,28 @@ export function makeListings(
 ): readonly WorldListing[] {
   const types = typesOf(market.catalog);
   const language = languageOf(market.language);
+  const things = new Map(
+    types.map(([type, { attributes }]) => [
+      type,
+      inAnyOrder(
+        photographedOf(type, attributes.find(isMainChoice)?.options),
+        new Chance(`${market.market}/things/${type}`),
+      ),
+    ]),
+  );
   return count(length, (number) => {
     const [type, definition] = types[(number - 1) % types.length];
     const goods = goodsOf(type, definition.label);
+    const choice = definition.attributes.find(isMainChoice);
+    const round = Math.floor((number - 1) / types.length);
+    const all = things.get(type) ?? [];
+    const thing = all.at(round % all.length);
     // Those who can be signed in as have more to look at.
     const seller = number % 6 === 1 ? sellers[0] : chance.pick(sellers);
     const price = {
-      amount: roundPrice(chance.mostlyLow(goods.from, goods.to)),
+      amount: roundPrice(
+        chance.mostlyLow((thing ?? goods).from, (thing ?? goods).to),
+      ),
       currency: market.currency,
     };
     const about = {
@@ -492,8 +518,12 @@ export function makeListings(
     };
     // What widgets show. Drawn apart, so a new one leaves everything else as it was.
     const apart = new Chance(`${market.market}/shown/${number}`);
-    const which = apart.between(0, 11);
     const examples = examplesOf(language, type);
+    const which = exampleFor(
+      thing?.kind,
+      choice && examples[choice.name],
+      apart.between(0, 11),
+    );
     const attributes: Record<string, unknown> = {};
     for (const attribute of definition.attributes) {
       const written = examples[attribute.name];
@@ -506,32 +536,43 @@ export function makeListings(
         : attributeValue(chance, attribute, about);
       if (value !== undefined) attributes[attribute.name] = value;
     }
+    if (thing)
+      Object.assign(attributes, saidBy(thing, choice, definition.attributes));
     const versions = versionsOf(
       { goods, definitions: definition.attributes, attributes, language },
       apart,
     );
-    if (versions) attributes['variants'] ??= versions;
+    // There is only the one in the picture. Of food there is more, by weight.
+    if (versions && (!thing || goods.motif === 'plate'))
+      attributes['variants'] ??= versions;
     for (const attribute of SAID_ANYWHERE) {
       if (attribute.name === 'variants' || !fits(attribute.name, goods))
         continue;
       const value = shownValue(attribute, about, apart);
       if (value !== undefined) attributes[attribute.name] ??= value;
     }
-    const choice = definition.attributes.find(isMainChoice);
+    // Only where people can see the condition do the rest have to agree with it.
+    const saysCondition = definition.attributes.some(
+      ({ name }) => name === 'condition',
+    );
+    if (goods.motif === 'shoe' && saysCondition)
+      Object.assign(attributes, agreeingFacts(attributes, price, now, apart));
     const own = categories.filter((category) => category.type === type);
     const category =
       own.find(({ name }) => choice && name === attributes[choice.name]) ??
       chance.pick(own);
     const kind = choice && attributes[choice.name];
-    const title = titleOf(
-      {
-        ...about,
-        goods,
-        label: definition.label,
-        kind: typeof kind === 'string' ? kind : undefined,
-      },
-      chance,
-    );
+    const title = thing
+      ? titleOfPhotographed(thing, { ...about, goods }, chance)
+      : titleOf(
+          {
+            ...about,
+            goods,
+            label: definition.label,
+            kind: typeof kind === 'string' ? kind : undefined,
+          },
+          chance,
+        );
     const hue = chance.between(0, 359);
     return {
       id: idOf(number),
@@ -551,13 +592,21 @@ export function makeListings(
       categoryId: category.id,
       categoryName: category.name,
       attributes,
-      pictures: count(chance.between(2, 4), (view) =>
-        draw({
-          motif: goods.motif,
-          hue,
-          view: view - 1,
-          alt: view === 1 ? title : `${title}, ${PICTURE[language]} ${view}`,
-        }),
+      pictures: numberedPictures(
+        thing?.pictures(title) ??
+          picturesOf(
+            {
+              goods: { ...goods, subject: { type, kind: category.name } },
+              attributes,
+              language,
+              title,
+              hue,
+            },
+            chance.between(2, 4),
+            goods.motif === 'truck' && kind ? which : round,
+          ),
+        title,
+        language,
       ),
       city: seller.city,
       publishedAt: new Date(
@@ -565,6 +614,101 @@ export function makeListings(
       ).toISOString(),
     };
   });
+}
+
+/** Every one once, and always in the same order. */
+const inAnyOrder = <T>(all: readonly T[], chance: Chance): readonly T[] =>
+  all
+    .map((one) => ({ one, at: chance.next() }))
+    .sort((a, b) => a.at - b.at)
+    .map(({ one }) => one);
+
+/** Which of the examples is about this kind, starting to look at one of them. */
+function exampleFor(
+  kind: string | undefined,
+  kinds: readonly unknown[] = [],
+  start: number,
+): number {
+  const next = kinds.findIndex(
+    (_, index) => kinds[(start + index) % kinds.length] === kind,
+  );
+  return next < 0 ? start : start + next;
+}
+
+/** What people see in the picture anyway: the kind, the colour, what it is made of. */
+function saidBy(
+  { kind, color, material }: Photographed,
+  choice: AttributeDefinition | undefined,
+  definitions: readonly AttributeDefinition[],
+): Readonly<Record<string, unknown>> {
+  const colored = definitions.find(({ type }) => type === 'colour');
+  const made = definitions.find(
+    ({ options }) => material && options?.includes(material),
+  );
+  return {
+    ...(choice && { [choice.name]: kind }),
+    ...(colored && color && { [colored.name]: color }),
+    ...(made && {
+      [made.name]: made.type === 'multiple-choice' ? [material] : material,
+    }),
+  };
+}
+
+/** The first says what it is, the others which picture they are. */
+const numberedPictures = (
+  pictures: readonly Picture[],
+  title: string,
+  language: Language,
+): readonly Picture[] =>
+  pictures.map((picture, index) => ({
+    ...picture,
+    alt: index ? `${title}, ${PICTURE[language]} ${index + 1}` : title,
+  }));
+
+/** A sneaker in both of its colours, from all sides, a place from several. Anything else as often as somebody drew it. */
+function picturesOf(
+  {
+    goods,
+    attributes,
+    language,
+    title,
+    hue,
+  }: {
+    readonly goods: Goods;
+    readonly attributes: Readonly<Record<string, unknown>>;
+    readonly language: Language;
+    readonly title: string;
+    readonly hue: number;
+  },
+  length: number,
+  which: number,
+): readonly Picture[] {
+  const colors = goods.motif === 'shoe' ? colorsIn(attributes) : [];
+  const { kind } = attributes;
+  if (colors.length)
+    return colors.flatMap((color) =>
+      shoePictures({
+        kind: typeof kind === 'string' ? kind : undefined,
+        color,
+        language,
+        alt: title,
+      }),
+    );
+  const place = goods.subject && placeOf(goods.subject.type);
+  if (place) return placePictures(place, which, title, goods.subject?.kind);
+  return count(length, (view) =>
+    draw({ motif: goods.motif, hue, view: view - 1, alt: title }),
+  );
+}
+
+/** The colours it comes in, its own first. */
+function colorsIn({
+  variants,
+}: Readonly<Record<string, unknown>>): readonly string[] {
+  const names = Array.isArray(variants)
+    ? variants.map((one) => /=([^=;|]+?) #/.exec(String(one))?.[1])
+    : [];
+  return [...new Set(names)].filter((name) => name !== undefined);
 }
 
 const statusOf = (chance: Chance): WorldStatus =>

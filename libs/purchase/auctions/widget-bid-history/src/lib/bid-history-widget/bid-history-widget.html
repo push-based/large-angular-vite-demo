@@ -13,8 +13,9 @@
         <core-arrangement like="carousel" [label]="options.title | text">
           <entity-bid-card
             *coreEach="let bid of bids.value().items"
+            [animate.enter]="isShown() ? 'comes' : ''"
             [bid]="bid"
-            [link]="'purchase/auctions/' + bid.id"
+            [link]="linkOf(bid)"
           />
         </core-arrangement>
       }
@@ -22,8 +23,9 @@
         <core-arrangement like="rows" [label]="options.title | text">
           <entity-bid-row
             *coreEach="let bid of bids.value().items"
+            [animate.enter]="isShown() ? 'comes' : ''"
             [bid]="bid"
-            [link]="'purchase/auctions/' + bid.id"
+            [link]="linkOf(bid)"
           />
         </core-arrangement>
       }

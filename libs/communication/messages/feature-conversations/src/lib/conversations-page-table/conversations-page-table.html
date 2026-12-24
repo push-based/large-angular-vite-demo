@@ -44,7 +44,7 @@
             }}</time>
           </td>
           <td [attr.data-label]="'Unread' | text" data-numeric>
-            {{ conversation.unread | number }}
+            {{ unread(conversation) | number }}
           </td>
         </tr>
       }

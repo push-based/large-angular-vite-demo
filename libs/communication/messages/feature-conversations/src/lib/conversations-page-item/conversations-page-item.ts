@@ -1,69 +1,79 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
+import { TextPipe } from '@marketplace/core/localization/ui';
 import { MarketLink } from '@marketplace/core/navigation/ui';
-import { Icon } from '@marketplace/design-system/icon';
-import { Link } from '@marketplace/design-system/link';
-import { Conversation } from '@marketplace/entities/conversation/model';
+import { Session } from '@marketplace/core/session/util';
+import { Avatar } from '@marketplace/design-system/avatar';
+import {
+  Conversation,
+  lastMessageOf,
+  otherPersonIn,
+  unreadFor,
+} from '@marketplace/entities/conversation/model';
 import { ConversationTitlePipe } from '@marketplace/entities/conversation/ui';
 
-/** Tells one of the conversations from the others. */
+/** Who it is with, what it is about, and what was said last. */
 @Component({
   selector: 'communication-conversations-page-item',
-  imports: [ConversationTitlePipe, Icon, Link, MarketLink],
-  template: `<span class="mark"><ds-icon name="message" [size]="20" /></span>
-    <div>
+  imports: [Avatar, ConversationTitlePipe, MarketLink, TextPipe],
+  template: `<ds-avatar [name]="other().name" />
+    <div [class.unread]="isUnread()">
       <a
-        class="title"
         [coreMarketLink]="
           'communication/messages/conversation/' + conversation().id
         "
         >{{ conversation() | conversationTitle }}</a
       >
-      <small>
-        <span>{{ conversation().withName }}</span>
-        @if (conversation().listingId) {
-          <a
-            dsLink
-            [coreMarketLink]="'listing/details/' + conversation().listingId"
-            >{{ conversation().listingName }}</a
-          >
-        }
-      </small>
+      <small>{{ other().name }}</small>
+      @if (last(); as last) {
+        <p>
+          @if (last.authorId === ownId()) {
+            {{ 'You' | text }}:
+          }
+          {{ last.text }}
+        </p>
+      }
     </div>`,
   styles: `
     :host {
       display: grid;
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
       align-items: start;
       gap: calc(var(--space) * 3);
       text-align: start;
     }
-    .mark {
-      inline-size: 3rem;
-      aspect-ratio: 1;
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .mark {
-      display: grid;
-      place-content: center;
-      background: color-mix(in srgb, var(--color-primary) 12%, transparent);
-      color: var(--color-primary);
-    }
-    .title {
+    a {
       color: inherit;
       font-weight: 600;
     }
     small {
-      display: flex;
-      flex-wrap: wrap;
-      column-gap: calc(var(--space) * 3);
+      display: block;
       color: var(--color-text-muted);
     }
-    small a {
-      color: inherit;
+    p {
+      max-inline-size: 48ch;
+      margin: 0;
+      overflow: hidden;
+      color: var(--color-text-muted);
+      font-weight: 400;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .unread p {
+      color: var(--color-text);
+      font-weight: 600;
     }
   `,
 })
 export class ConversationsPageItem {
   readonly conversation = input.required<Conversation>();
+
+  private readonly session = inject(Session);
+  protected readonly ownId = computed(() => this.session.user()?.id);
+  protected readonly other = computed(() =>
+    otherPersonIn(this.conversation(), this.ownId()),
+  );
+  protected readonly last = computed(() => lastMessageOf(this.conversation()));
+  protected readonly isUnread = computed(
+    () => unreadFor(this.ownId(), this.conversation()) > 0,
+  );
 }

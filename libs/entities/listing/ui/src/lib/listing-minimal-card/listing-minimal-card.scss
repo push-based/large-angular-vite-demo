@@ -1,18 +1,33 @@
 :host {
   position: relative;
   display: grid;
-  gap: calc(var(--space) * 2);
+  align-content: start;
+  gap: calc(var(--space) * 3);
   color: var(--color-text);
   font: 400 0.9375rem / 1.4 var(--font-body);
 }
 entity-listing-picture {
   overflow: clip;
-  border-radius: var(--radius);
+  border-radius: var(--radius-card, var(--radius));
+}
+/* Above the link that covers the whole card. */
+.buttons {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: calc(var(--space) * 2);
+  inset-inline-end: calc(var(--space) * 2);
 }
 .line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 calc(var(--space) * 3);
+  display: grid;
+  gap: calc(var(--space) * 0.5);
+}
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-weight: 550;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.price {
+  color: var(--color-text-muted);
 }

@@ -2,8 +2,7 @@
   position: relative;
   display: grid;
   overflow: clip;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-card, var(--radius));
   background: var(--color-surface);
   aspect-ratio: 1;
   color: var(--color-text);
@@ -19,6 +18,29 @@
   gap: var(--space);
   padding: calc(var(--space) * 8) calc(var(--space) * 3) calc(var(--space) * 3);
   background: linear-gradient(transparent, var(--color-surface) 45%);
+}
+/* It stands above its name, so nothing has to fade. */
+:host(.cut-out) {
+  core-media-image {
+    box-sizing: border-box;
+    padding-block-end: 22%;
+  }
+  .caption {
+    padding-block-start: 0;
+    background: none;
+  }
+  /* On its own color, the usual grey would be too faint. */
+  .main {
+    color: inherit;
+  }
+}
+@media (hover: hover) {
+  core-media-image {
+    transition: scale calc(var(--motion) * 2) var(--ease-out);
+  }
+  :host(:hover) core-media-image {
+    scale: 1.05;
+  }
 }
 .main {
   color: var(--color-text-muted);

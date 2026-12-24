@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { HeroesStore } from '@marketplace/blocks/heroes/data-access';
 import { ErrorMessage } from '@marketplace/core/errors/ui';
 import { TextPipe } from '@marketplace/core/localization/ui';
@@ -10,6 +10,11 @@ import {
   readProductHeroOptions,
 } from '../product-hero-options';
 import { ProductHeroSingle } from '../product-hero-single/product-hero-single';
+import {
+  ProductHeroStage,
+  inDifferentColors,
+} from '../product-hero-stage/product-hero-stage';
+import { ProductHeroTurning } from '../product-hero-turning/product-hero-turning';
 import { ProductHeroTrio } from '../product-hero-trio/product-hero-trio';
 
 /** One thing the page is about, larger than anything else on it. */
@@ -20,7 +25,9 @@ import { ProductHeroTrio } from '../product-hero-trio/product-hero-trio';
     ErrorMessage,
     LoadingState,
     ProductHeroSingle,
+    ProductHeroStage,
     ProductHeroTrio,
+    ProductHeroTurning,
     TextPipe,
   ],
   template: `@if (listings.hasValue()) {
@@ -33,6 +40,18 @@ import { ProductHeroTrio } from '../product-hero-trio/product-hero-trio';
         @switch (design) {
           @case ('trio') {
             <blocks-product-hero-trio
+              [options]="options"
+              [listings]="listings.value().items"
+            />
+          }
+          @case ('stage') {
+            <blocks-product-hero-stage
+              [options]="options"
+              [listings]="onStage()"
+            />
+          }
+          @case ('turning') {
+            <blocks-product-hero-turning
               [options]="options"
               [listings]="listings.value().items"
             />
@@ -71,6 +90,10 @@ export class ProductHeroWidget {
   protected readonly listings = this.store.listings(() => ({
     filters: { status: 'live' },
     sort: this.options.show === 'newest' ? '-publishedAt' : '-favorites',
-    pageSize: 3,
+    // More than fit on a stage, to find some in different colors.
+    pageSize: this.design === 'stage' ? 24 : 3,
   }));
+  protected readonly onStage = computed(() =>
+    inDifferentColors(this.listings.value()?.items ?? []),
+  );
 }

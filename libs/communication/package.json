@@ -16,6 +16,7 @@
     "@marketplace/core/navigation": "0.0.1",
     "@marketplace/core/notifications": "0.0.1",
     "@marketplace/core/processes": "0.0.1",
+    "@marketplace/core/realtime": "0.0.1",
     "@marketplace/core/seo": "0.0.1",
     "@marketplace/core/session": "0.0.1",
     "@marketplace/core/tables": "0.0.1",
@@ -26,8 +27,13 @@
     "@marketplace/entities/case": "0.0.1",
     "@marketplace/entities/conversation": "0.0.1",
     "@marketplace/entities/guide": "0.0.1",
+    "@marketplace/entities/listing": "0.0.1",
     "@marketplace/entities/notification": "0.0.1",
-    "@marketplace/entities/user": "0.0.1"
+    "@marketplace/entities/offer": "0.0.1",
+    "@marketplace/entities/seller": "0.0.1",
+    "@marketplace/entities/user": "0.0.1",
+    "@marketplace/toolkit": "0.0.1",
+    "rxjs": "^7.8.0"
   },
   "sideEffects": false,
   "private": true

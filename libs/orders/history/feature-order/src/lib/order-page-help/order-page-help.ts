@@ -116,9 +116,15 @@ export class OrderPageHelp {
   );
 
   protected ask(): void {
+    const { id: orderId, sellerId, lines } = this.order();
+    const [first] = lines;
     void this.actions.run({
       name: 'message.start',
-      params: { orderId: this.order().id },
+      params: {
+        orderId,
+        sellerId,
+        ...(first && { listingId: first.listingId }),
+      },
     });
   }
 }

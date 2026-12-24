@@ -19,8 +19,6 @@ export const discovery: Words = {
   Categories: 'Kategorien',
   'Choose “Compare” on two things you like, and see them side by side.':
     'Wählen Sie bei zwei Dingen, die Ihnen gefallen, „Vergleichen“, und sehen Sie sie nebeneinander.',
-  'Chosen from what you looked at and saved. Hide what doesn’t fit, and it gets better.':
-    'Ausgewählt nach dem, was Sie angesehen und gemerkt haben. Blenden Sie aus, was nicht passt, dann wird es besser.',
   Collection: 'Sammlung',
   Collections: 'Sammlungen',
   'Collections people follow': 'Beliebte Sammlungen',
@@ -125,8 +123,6 @@ export const discovery: Words = {
   'To compare': 'Zum Vergleichen',
   'Usual price': 'Üblicher Preis',
   'Views: highest first': 'Meistgesehen zuerst',
-  'We compare what you opened this month with what others liked. We never use your messages.':
-    'Wir vergleichen, was Sie diesen Monat geöffnet haben, mit dem, was anderen gefiel. Ihre Nachrichten nutzen wir nie.',
   'We couldn’t find the way back': 'Wir konnten den Weg zurück nicht finden',
   'We couldn’t load the collections': 'Die Sammlungen ließen sich nicht laden',
   'We couldn’t load what you compare': 'Ihr Vergleich ließ sich nicht laden',
@@ -185,4 +181,13 @@ export const discovery: Words = {
   'What people see first in a market.':
     'Was man auf einem Marktplatz zuerst sieht.',
   'What somebody wants to find again.': 'Was jemand wiederfinden möchte.',
+  'Because of what you looked at': 'Passend zu dem, was Sie angesehen haben',
+  'Because you looked at': 'Passend zu',
+  'Forget what I looked at': 'Vergessen, was ich angesehen habe',
+  'Many people like these': 'Das mögen viele',
+  'Chosen from what you looked at. The more you look around, the better it fits.':
+    'Ausgewählt nach dem, was Sie angesehen haben. Je mehr Sie sich umsehen, desto besser passt es.',
+  'We compare the last things you opened with everything else here: the kind, the price and the details. This happens in your browser, and the list stays there.':
+    'Wir vergleichen, was Sie zuletzt geöffnet haben, mit allem anderen hier: Art, Preis und Einzelheiten. Das passiert in Ihrem Browser, und die Liste bleibt dort.',
+  'Which categories': 'Welche Kategorien',
 };

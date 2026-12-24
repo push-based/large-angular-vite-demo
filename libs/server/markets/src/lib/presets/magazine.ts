@@ -1,5 +1,6 @@
 import { Preset } from '../market-definition';
 import {
+  BECAUSE_YOU_LOOKED,
   CHECKOUT,
   DETAILS,
   LANDING,
@@ -27,6 +28,7 @@ export const magazine: Preset = {
             section('stack', ['blocks/listings/listing-carousel']),
             section('stack', ['blocks/text/quote']),
             section('stack', ['discovery/collections/collection-grid']),
+            section('stack', [BECAUSE_YOU_LOOKED]),
           ],
           extra: [
             section('stack', [

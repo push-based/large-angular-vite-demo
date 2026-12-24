@@ -1,0 +1,61 @@
+:host {
+  display: grid;
+  gap: calc(var(--space) * 2);
+  inline-size: min(100%, 18rem);
+  padding: calc(var(--space) * 4);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) + 4px);
+  background: var(--color-background);
+  color: var(--color-text);
+  transition: border-color var(--motion);
+}
+
+:host(.agreed) {
+  border-color: var(--color-success);
+}
+
+p {
+  margin: 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: calc(var(--space) * 2);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.amount {
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--space) * 2);
+  font-variant-numeric: tabular-nums;
+
+  strong {
+    font: 700 1.625rem / 1.1 var(--font-heading);
+  }
+
+  s,
+  .gone {
+    color: var(--color-text-muted);
+  }
+}
+
+.asking {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+
+.answers,
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+  margin-block-start: var(--space);
+}
+
+ds-number-input {
+  flex: 1 1 9rem;
+}

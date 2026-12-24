@@ -139,9 +139,11 @@ export const entityRoutes: FastifyPluginAsync<EntityRoutesOptions> = async (
       const { kind, access, visitor, market, data, facts } =
         openEntity(request);
       const seller = await sellerOf(data, listingIn(request.body));
-      const signed = withOwnMessages(
-        access.sign(request.body, seller),
-        visitor,
+      const signed = await toSeller(
+        data,
+        kind,
+        withOwnMessages(access.sign(request.body, seller), visitor),
+        seller,
       );
       const draft = await checks.ask({
         market,
@@ -295,6 +297,18 @@ async function sellerOf(
   if (typeof listingId !== 'string') return undefined;
   const listing = await data.findOne('listing', listingId);
   return listing['sellerId'] as string | undefined;
+}
+
+/** Who writes about a listing knows the shop, and not always the person behind it. */
+async function toSeller(
+  data: MarketData,
+  kind: string,
+  draft: Body,
+  sellerId: string | undefined,
+): Promise<Body> {
+  if (kind !== 'conversation' || draft['withId'] || !sellerId) return draft;
+  const [seller] = await data.find('seller', [sellerId]);
+  return { ...draft, withId: seller?.['userId'] };
 }
 
 async function showAll(access: EntityAccess, items: readonly Item[]) {

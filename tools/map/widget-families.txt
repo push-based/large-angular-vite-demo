@@ -48,7 +48,6 @@ discovery/saved: favourites strip = collection
 discovery/compare: compare tray = counter
 discovery/trends: trending now = collection, price index = chart
 discovery/events: upcoming events = collection
-search/filters: quick filters = picker
 search/map-search: draw an area = map, nearby listings = map, location picker = map
 search/photo-search: photo search button = action
 search/voice-search: voice search button = action
@@ -140,7 +139,7 @@ account/privacy: consent banner = notice
 account/loyalty: points balance = goal, reward offer = spotlight
 account/organizations: company switcher = picker
 account/referrals: referral banner = notice
-communication/messages: unread messages = counter, quick replies = tags
+communication/messages: quick replies = tags
 communication/inbox: latest notifications = collection
 communication/announcements: announcement bar = notice
 communication/help: help search = check, suggested articles = collection

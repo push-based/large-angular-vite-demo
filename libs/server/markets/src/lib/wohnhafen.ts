@@ -2,9 +2,11 @@ import { attribute } from '@marketplace/server/kinds';
 import { MarketDefinition } from './market-definition';
 import { BROWSING, COMPANY, MEMBERS, RUNNING, SELLING } from './module-groups';
 import {
+  BECAUSE_YOU_LOOKED,
   DETAILS,
   HOW_IT_WORKS,
   LANDING,
+  SEEN_BEFORE,
   greeting,
   section,
   sections,
@@ -210,7 +212,9 @@ export const wohnhafen: MarketDefinition = {
               when: { signedIn: true },
             },
             section('stack', ['search/map-search/nearby-listings']),
+            section('stack', [SEEN_BEFORE]),
             section('stack', ['blocks/listings/listing-carousel']),
+            section('stack', [BECAUSE_YOU_LOOKED]),
             section('stack', ['discovery/categories/category-grid']),
           ],
         },

@@ -8,6 +8,7 @@ import {
 } from '@angular/router';
 import { Interactions } from '@marketplace/core/interactions/util';
 import { changingPage } from '../changing-page';
+import { SharedPictures } from '../shared-picture/shared-picture';
 
 const DURATION = 250;
 const DISTANCE = '4rem';
@@ -45,6 +46,7 @@ function playPageTransition({ transition }: ViewTransitionInfo): void {
     transition.skipTransition();
     return;
   }
+  inject(SharedPictures).moveDuring(transition.finished);
   // The browser fades by itself, and lets pictures with the same name grow.
   if (choice !== 'slide') return;
 

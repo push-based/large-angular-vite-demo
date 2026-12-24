@@ -1,0 +1,86 @@
+@if (isOffering()) {
+  @let asking = askingPrice();
+  <form class="offer" (submit)="$event.preventDefault(); sendOffer()">
+    <p class="head">
+      <strong>{{ 'Your offer' | text }}</strong>
+      <button
+        type="button"
+        dsButton
+        iconOnly
+        size="small"
+        variant="ghost"
+        [attr.aria-label]="'Close' | text"
+        (click)="isOffering.set(false)"
+      >
+        <ds-icon name="close" [size]="18" />
+      </button>
+    </p>
+    <ds-chip-group [label]="'Less than asked for' | text">
+      @for (one of proposals(); track one.percent) {
+        <ds-chip
+          selectable
+          [selected]="amount() === one.amount.amount"
+          (selectedChange)="amount.set(one.amount.amount)"
+          >{{ one.amount | money }} <small>−{{ one.percent }}%</small></ds-chip
+        >
+      }
+    </ds-chip-group>
+    <div class="line">
+      <ds-number-input
+        [value]="amount()"
+        (valueChange)="amount.set($event)"
+        [min]="1"
+        [max]="asking?.amount"
+        [step]="(asking?.amount ?? 0) < 200 ? 1 : 10"
+        [label]="'Your offer' | text"
+        [decreaseLabel]="'Lower' | text"
+        [increaseLabel]="'Higher' | text"
+      />
+      <button dsButton type="submit" [loading]="busy()">
+        {{ 'Send offer' | text }}
+      </button>
+    </div>
+  </form>
+} @else {
+  @if (suggestions().length || askingPrice()) {
+    <div class="chips" role="group" [attr.aria-label]="'Quick replies' | text">
+      @if (askingPrice()) {
+        <button type="button" class="chip main" (click)="startOffer()">
+          <ds-icon name="tag" [size]="16" /> {{ 'Make an offer' | text }}
+        </button>
+      }
+      @for (suggestion of suggestions(); track suggestion) {
+        <button
+          type="button"
+          class="chip"
+          [disabled]="busy()"
+          (click)="said.emit(texts.text(suggestion))"
+        >
+          {{ suggestion | text }}
+        </button>
+      }
+    </div>
+  }
+  <form class="line" (submit)="$event.preventDefault(); send()">
+    <textarea
+      dsTextarea
+      rows="1"
+      [attr.aria-label]="'Your message' | text"
+      [placeholder]="'Write a message' | text"
+      [value]="text()"
+      [maxLength]="2000"
+      (valueChange)="text.set($event)"
+      (keydown.enter)="sendByKey($event)"
+    ></textarea>
+    <button
+      dsButton
+      iconOnly
+      type="submit"
+      [disabled]="!text().trim()"
+      [loading]="busy()"
+      [attr.aria-label]="'Send' | text"
+    >
+      <ds-icon name="send" [size]="20" />
+    </button>
+  </form>
+}
