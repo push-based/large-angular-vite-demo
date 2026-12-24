@@ -2,7 +2,9 @@
 <form
   class="search"
   role="search"
+  [class.open]="isSearching()"
   (submit)="$event.preventDefault(); search(field.value().trim())"
+  (keydown.escape)="closeSearch()"
 >
   <ds-search-field
     #field
@@ -10,15 +12,29 @@
     [clearLabel]="'Clear' | text"
     [placeholder]="'What are you looking for?' | text"
   />
+  <button
+    type="button"
+    dsButton
+    iconOnly
+    class="close"
+    variant="ghost"
+    [attr.aria-label]="'Close the search' | text"
+    (click)="closeSearch()"
+  >
+    <ds-icon name="close" [size]="22" />
+  </button>
 </form>
 <div class="tools">
-  <a
-    class="search-link"
-    coreMarketLink="search/results"
+  <button
+    #opener
+    type="button"
+    class="search-opener"
     [attr.aria-label]="'Search' | text"
+    [attr.aria-expanded]="isSearching()"
+    (click)="openSearch()"
   >
     <ds-icon name="search" [size]="22" />
-  </a>
+  </button>
   @for (tool of tools(); track tool.widget) {
     @if (tool.widget === bag) {
       <core-widget-host interactionBagTarget [placement]="tool" />

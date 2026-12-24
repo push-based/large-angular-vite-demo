@@ -4,6 +4,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0 calc(var(--space) * 4);
+  position: relative;
   container: market-header / inline-size;
   inline-size: 100%;
   min-inline-size: 0;
@@ -28,6 +29,45 @@
   max-inline-size: 480px;
 }
 
+.close {
+  display: none;
+}
+
+/* Over everything else in the header, where there is no room beside it. */
+.search.open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--space) * 2);
+  max-inline-size: none;
+  animation: opens var(--motion) var(--ease-out);
+
+  ds-search-field {
+    flex: 1;
+  }
+
+  .close {
+    display: inline-grid;
+  }
+
+  ~ .tools {
+    visibility: hidden;
+  }
+}
+
+:host:has(.open) .brand {
+  visibility: hidden;
+}
+
+@keyframes opens {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
 .tools {
   display: flex;
   align-items: center;
@@ -35,13 +75,17 @@
   margin-inline-start: auto;
 }
 
-.search-link {
+.search-opener {
   display: grid;
   place-items: center;
   inline-size: 44px;
   block-size: 44px;
-  border-radius: var(--radius);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-button, var(--radius));
+  background: none;
   color: inherit;
+  cursor: pointer;
 
   &:hover {
     background: color-mix(in srgb, currentcolor 8%, transparent);
@@ -50,12 +94,13 @@
 
 /* By the space there is: a side menu is narrow on a large screen too. */
 @container market-header (min-width: 560px) {
-  .search {
-    display: block;
+  .search:not(.open) {
+    /* A frame with little room beside the name keeps it behind the button. */
+    display: var(--header-search, block);
   }
 
-  .search-link {
-    display: none;
+  .search-opener {
+    display: var(--header-search-opener, none);
   }
 }
 
