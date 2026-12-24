@@ -1,5 +1,5 @@
 import type { Money } from '@marketplace/toolkit/money';
-import type { Picture } from '@marketplace/core/media/util';
+import { readPicture, type Picture } from '@marketplace/core/media/util';
 import type { Coordinates } from '@marketplace/toolkit/geometry';
 
 /** Gives back what it understands, or `undefined`. */
@@ -63,10 +63,7 @@ export const coordinates: Reader<Coordinates> = object<Coordinates>(
   {},
 );
 
-export const picture: Reader<Picture> = object<Picture>(
-  { src: text, alt: text, width: number, height: number },
-  {},
-);
+export const picture: Reader<Picture> = readPicture;
 
 /** Leaves out the ones that don't make sense. */
 export function listOf<T>(read: Reader<T>): Reader<readonly T[]> {
