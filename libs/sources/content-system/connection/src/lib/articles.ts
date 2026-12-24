@@ -51,7 +51,7 @@ export function firstArticles({ world, chance, at }: Book): readonly Article[] {
       })),
       heroImage: toAddress(
         draw({
-          motif: goods.motif,
+          ...goods,
           hue: (index * 41) % 360,
           view: index % 2,
           alt: guide.title,

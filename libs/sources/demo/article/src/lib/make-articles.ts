@@ -55,7 +55,7 @@ export function makeArticles(
     const inLanguage = (language: (typeof LANGUAGES)[number]) => {
       const guide = guideAbout({ goods, label, language }, round);
       const picture = draw({
-        motif: goods.motif,
+        ...goods,
         hue: (number * 41) % 360,
         view: number % 2,
         alt: guide.title,

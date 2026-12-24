@@ -47,7 +47,7 @@ export function firstSelections({
         : null,
       heroImage: toAddress(
         draw({
-          motif: listings[0].goods.motif,
+          ...listings[0].goods,
           hue: (index * 67) % 360,
           view: index % 3,
           alt: '',
