@@ -15,3 +15,8 @@ del {
   font-size: max(0.75em, 0.8125rem);
   font-weight: 400;
 }
+
+/* "/ kilogram". German writes it with a capital. */
+.unit:not(:lang(de)) {
+  text-transform: lowercase;
+}
