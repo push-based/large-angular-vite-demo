@@ -16,6 +16,20 @@ describe('liveRoutes', () => {
     expect(read()).toContain('"topic":"offer.received"');
   });
 
+  it('tells nobody who looks at another market about it', async () => {
+    const { server, listen } = await setup();
+    const [here, elsewhere] = [
+      await listen('ben', 'sneakers'),
+      await listen('ben', 'other'),
+    ];
+    const ada = await server.signedIn('ada');
+
+    await ada.post('/api/markets/sneakers/offers', { listingId: 'demo:1' });
+
+    await expect.poll(here.read).toContain('event: notification\n');
+    expect(elsewhere.read()).not.toContain('event:');
+  });
+
   it('ends when somebody signs out', async () => {
     const { listen } = await setup();
     const { client, isOver } = await listen('ben');

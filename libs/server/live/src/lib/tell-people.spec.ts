@@ -127,7 +127,7 @@ describe(tellPeople, () => {
     const told: [string, string][] = [];
     const hub = {
       countFor: () => 1,
-      notify: (person: string, { topic }: { topic: string }) =>
+      notify: (person: string, _: string, { topic }: { topic: string }) =>
         told.push([person, topic]),
     } as unknown as LiveHub;
     const kinds: Readonly<Record<string, unknown[]>> = {
@@ -148,7 +148,7 @@ describe(tellPeople, () => {
     } as unknown as MarketData;
 
     await tellPeople(hub, {
-      market: { data },
+      market: { data, configuration: { market: 'sneakers' } },
       kind: change.kind,
       item: change.item,
       before: change.before,

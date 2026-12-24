@@ -43,7 +43,12 @@ async function tellBoth(
   ];
   for (const id of new Set(people)) {
     if (typeof id === 'string') {
-      hub.send(id, CHANGE_TOPIC, changeOf(kind, item));
+      hub.send(
+        id,
+        market.configuration.market,
+        CHANGE_TOPIC,
+        changeOf(kind, item),
+      );
     }
   }
 }

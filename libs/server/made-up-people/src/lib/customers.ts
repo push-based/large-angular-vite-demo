@@ -30,7 +30,7 @@ export class Customers {
       }
       const [soonest, latest] = visits ? [70, 140] : [20, 35];
       this.stage.later(key, this.stage.between(soonest, latest), async () => {
-        if (!this.stage.hub.countFor(personId)) return;
+        if (!this.stage.hub.countFor(personId, name)) return;
         this.visits.set(key, visits + 1);
         await this.come(market, seller, visits);
       });

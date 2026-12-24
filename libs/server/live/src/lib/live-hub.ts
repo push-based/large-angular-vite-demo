@@ -26,8 +26,9 @@ export class LiveHub {
     return () => this.listeners.delete(listener);
   }
 
-  countFor(personId: string): number {
-    return this.of(personId).length;
+  /** @param market only those where they would hear what happens in this one */
+  countFor(personId: string, market?: string): number {
+    return this.of(personId, market).length;
   }
 
   countFrom(address: string): number {
@@ -49,12 +50,24 @@ export class LiveHub {
     for (const listener of this.in(market)) listener.send(topic, message);
   }
 
-  send(personId: string, topic: string, message: unknown): void {
-    for (const listener of this.of(personId)) listener.send(topic, message);
+  /** Not where they look at another market, which knows nothing of this one. */
+  send(
+    personId: string,
+    market: string,
+    topic: string,
+    message: unknown,
+  ): void {
+    for (const listener of this.of(personId, market)) {
+      listener.send(topic, message);
+    }
   }
 
-  notify(personId: string, notification: NewNotification): void {
-    this.send(personId, NOTIFICATION_TOPIC, {
+  notify(
+    personId: string,
+    market: string,
+    notification: NewNotification,
+  ): void {
+    this.send(personId, market, NOTIFICATION_TOPIC, {
       ...notification,
       id: randomUUID(),
     });
@@ -74,7 +87,12 @@ export class LiveHub {
     return [...this.listeners].filter((one) => one.market === market);
   }
 
-  private of(personId: string): Listener[] {
-    return [...this.listeners].filter((one) => one.personId === personId);
+  /** A page outside of any market, such as the studio, hears about all of them. */
+  private of(personId: string, market?: string): Listener[] {
+    return [...this.listeners].filter(
+      (one) =>
+        one.personId === personId &&
+        (!market || !one.market || one.market === market),
+    );
   }
 }

@@ -117,10 +117,15 @@ export class PeopleAtHome {
     text: string,
   ): void {
     const listener = otherThan(person.id, conversation);
-    this.stage.hub.send(listener, 'message.typing', {
-      conversationId: conversation.id,
-      name: person['name'],
-    });
+    this.stage.hub.send(
+      listener,
+      market.configuration.market,
+      'message.typing',
+      {
+        conversationId: conversation.id,
+        name: person['name'],
+      },
+    );
     this.stage.later(
       `answer in ${conversation.id} of ${market.configuration.market}`,
       Math.min(6, 1.5 + text.length / LETTERS_A_SECOND),

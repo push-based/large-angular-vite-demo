@@ -227,7 +227,8 @@ export async function tellPerson(
   message: NewNotification,
   market: OpenMarket,
 ): Promise<void> {
-  if (hub.countFor(personId)) hub.notify(personId, message);
+  const { market: name } = market.configuration;
+  if (hub.countFor(personId, name)) hub.notify(personId, name, message);
   else await writeTo(personId, message, market);
 }
 
