@@ -118,4 +118,9 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: results
-      - run: node tools/measure/compare.mjs report results/*/*.json | tee -a "$GITHUB_STEP_SUMMARY"
+      # With a single machine there is no folder for each artifact. Naming the shell
+      # makes the step fail when the report does, and not only when `tee` does.
+      - shell: bash
+        run: |
+          shopt -s globstar
+          node tools/measure/compare.mjs report results/**/*.json | tee -a "$GITHUB_STEP_SUMMARY"
