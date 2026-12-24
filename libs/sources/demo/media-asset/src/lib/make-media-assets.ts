@@ -1,3 +1,4 @@
+import type { Picture } from '@marketplace/core/media/util';
 import type { DemoStart } from '@marketplace/sources/demo/connection';
 import { type Chance, draw } from '@marketplace/sources/made-up/world';
 import type { MediaAsset } from '@marketplace/entities/media-asset/model';
@@ -16,10 +17,10 @@ const PRESS_PICTURES = [
   ],
   ['tool', 'In the workshop', 'In der Werkstatt', 'En el taller'],
   [
-    'person',
-    'Ines Aldermoor, chief executive',
-    'Ines Aldermoor, Geschäftsführung',
-    'Ines Aldermoor, dirección general',
+    'landscape',
+    'Where the first market stood',
+    'Wo der erste Markt stand',
+    'Donde estuvo el primer mercado',
   ],
   [
     'box',
@@ -41,10 +42,10 @@ const PRESS_PICTURES = [
     'En bici por el casco antiguo',
   ],
   [
-    'person',
-    'Tobiah Renn, money and planning',
-    'Tobiah Renn, Finanzen und Planung',
-    'Tobiah Renn, finanzas y planificación',
+    'ticket',
+    'The hall of the yearly meeting',
+    'Der Saal der Jahresversammlung',
+    'La sala de la reunión anual',
   ],
   [
     'coin',
@@ -68,7 +69,9 @@ export function makeMediaAssets(
       // The one film the demo has, about a few of them.
       const isFilm = index % 24 === 5;
       const words = title.toLowerCase().replace(/[^a-z\d]+/g, '-');
-      const name = isFilm ? `${words}-film.mp4` : `${words}-${view + 1}.svg`;
+      const name = isFilm
+        ? `${words}-film.mp4`
+        : `${words}-${view + 1}${endingOf(picture)}`;
       return {
         id: `demo:${index + 1}`,
         status: chance.weighted({
@@ -86,7 +89,7 @@ export function makeMediaAssets(
         credit: chance.happens(0.4) ? 'Studio Orrin' : undefined,
         folder: chance.pick(['Products', 'Guides', 'Banners']),
         tags: chance.some(['front', 'detail', 'outdoor', 'studio'], 2),
-        bytes: isFilm ? FILM.bytes : picture.src.length,
+        bytes: isFilm ? FILM.bytes : sizeOf(picture),
         ownerId:
           demo.world.sellers.find(({ id }) => id === sellerId)?.userId ??
           'demo:2',
@@ -105,7 +108,7 @@ export function makeMediaAssets(
     return {
       id: `demo:${ofSellers.length + index + 1}`,
       status: 'ready' as const,
-      name: `press-${String(index + 1).padStart(2, '0')}.svg`,
+      name: `press-${String(index + 1).padStart(2, '0')}${endingOf(picture)}`,
       kind: 'image' as const,
       picture,
       address: picture.src,
@@ -113,10 +116,16 @@ export function makeMediaAssets(
       credit: ['Studio Orrin', 'Lindis Farrow', 'Archive'][index % 3],
       folder: 'Press',
       tags: ['press'],
-      bytes: picture.src.length,
+      bytes: sizeOf(picture),
       ownerId: 'demo:3',
       uploadedAt: demo.at(-20 * (index + 1)),
     };
   });
   return [...ofSellers, ...forThePress];
 }
+
+/** Drawings are part of their address, photographs are files. */
+const endingOf = ({ src }: Picture) => /\.[a-z]+$/.exec(src)?.[0] ?? '.svg';
+/** About what a photograph of this size takes. */
+const sizeOf = ({ src, width, height }: Picture) =>
+  src.startsWith('data:') ? src.length : Math.round((width * height) / 14);

@@ -27,6 +27,7 @@ export function makeSellers(
   demo: DemoStart,
   chance: Chance,
 ): readonly SellerRecord[] {
+  const sellsForFarms = demo.world.listings[0]?.goods.motif === 'truck';
   return demo.world.sellers.map(
     ({ id, name, userId, kind, city, addressId }, index) => {
       const status = index
@@ -50,6 +51,7 @@ export function makeSellers(
             : undefined,
         cover: draw({
           motif: 'landscape',
+          subject: { type: sellsForFarms ? 'farm' : 'store' },
           hue: (index * 71) % 360,
           view: index % 2,
           alt: `Where ${name} works`,
