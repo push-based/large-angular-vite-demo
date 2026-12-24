@@ -7,14 +7,14 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Where                   | Components | How it is counted                                                                                 |
 | ----------------------- | ---------: | ------------------------------------------------------------------------------------------------- |
 | Pages                   |     12,798 | 3072 pages, 4.2 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs          |      1,144 | 104 of the 1021 widgets have several designs to choose from, the others have one                  |
+| Widget designs          |      1,145 | 104 of the 1021 widgets have several designs to choose from, the others have one                  |
 | Shared parts of domains |        135 | What several pages and widgets of a domain show, where there is any                               |
 | Fields                  |        238 | 34 types, shown in 7 places                                                                       |
 | Layouts                 |        119 | 62 frames, page templates and arrangements, each with a loading state                             |
 | Entities                |       2002 | 2 views each, and more where a page shows them                                                    |
 | Design system           |        282 | 94 components with 2 inner parts each                                                             |
 | Core                    |        122 | 32 chart parts, 16 printed documents and others                                                   |
-| **Total**               | **16,859** |                                                                                                   |
+| **Total**               | **16,860** |                                                                                                   |
 
 <!-- /map -->
 
@@ -92,6 +92,7 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 | result calendar        | `search/results`            | month, agenda                                 |
 | search bar             | `search/query`              | simple, with category, with place and dates   |
 | suggestions            | `search/query`              | text, with images                             |
+| quick filters          | `search/filters`            | chips, list, tiles                            |
 | filter panel           | `search/filters`            | sidebar, top bar                              |
 | gallery                | `listing/details`           | thumbnails beside, grid, full bleed, scroller |
 | key facts              | `listing/details`           | icons, table                                  |
@@ -162,7 +163,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | turn       | something seen from all sides                 | one                    |       3 |
 | player     | something to hear or to watch                 | one                    |       2 |
 | map        | places, and what is there                     | one                    |       9 |
-| picker     | one of several to choose                      | list, tiles            |       9 |
+| picker     | one of several to choose                      | list, tiles            |       8 |
 | action     | one thing to do                               | one                    |      12 |
 | notice     | something to know right now                   | one                    |      30 |
 | badge      | a promise somebody checked                    | one                    |       6 |

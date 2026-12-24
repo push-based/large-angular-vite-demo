@@ -38,7 +38,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Piece                                                       | Part of              |  Domains |    Pages |  Widgets | Libraries |     Parts | Components |
 | ----------------------------------------------------------- | -------------------- | -------: | -------: | -------: | --------: | --------: | ---------: |
 | [`discovery`](#discovery)                                   | Buying               |       10 |       16 |       23 |         1 |        70 |        114 |
-| [`search`](#search)                                         | Buying               |       11 |       13 |       28 |         1 |        74 |         96 |
+| [`search`](#search)                                         | Buying               |       11 |       13 |       28 |         1 |        74 |         97 |
 | [`listing`](#listing)                                       | Buying               |       12 |       14 |       30 |         1 |        79 |        116 |
 | [`purchase`](#purchase)                                     | Buying               |       12 |       20 |       22 |         1 |        80 |        117 |
 | [`orders`](#orders)                                         | Buying               |       11 |       20 |       12 |         1 |        78 |        104 |
@@ -121,9 +121,9 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Toolkit                                                     |                      |          |          |          |         1 |        14 |            |
 | Shell                                                       |                      |          |          |          |         1 |        10 |         11 |
 | Server                                                      |                      |          |          |          |         1 |        34 |            |
-| **Total**                                                   |                      | **1060** | **3072** | **1021** |   **707** | **7,611** | **16,859** |
+| **Total**                                                   |                      | **1060** | **3072** | **1021** |   **707** | **7,611** | **16,860** |
 
-The parts import each other 114,218 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 114,217 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |
