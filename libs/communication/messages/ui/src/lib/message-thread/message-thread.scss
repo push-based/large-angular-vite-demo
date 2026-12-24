@@ -1,0 +1,143 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--space) * 4);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+/* The newest one is at the bottom, also when there are only a few. */
+:host > :first-child {
+  margin-block-start: auto;
+}
+
+section,
+ol {
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h3 {
+  margin: 0;
+  color: var(--color-text-muted);
+  font: 600 0.75rem / 1.4 var(--font-body);
+  text-align: center;
+}
+
+li {
+  display: grid;
+  justify-items: start;
+  justify-self: start;
+  gap: var(--space);
+  max-inline-size: 85%;
+}
+
+.own {
+  justify-items: end;
+  justify-self: end;
+}
+
+.goes-on {
+  margin-block-start: calc(var(--space) * -2);
+}
+
+.bubble {
+  inline-size: fit-content;
+  margin: 0;
+  padding: calc(var(--space) * 2.5) calc(var(--space) * 4);
+  border-radius: 18px;
+  border-end-start-radius: 4px;
+  background: color-mix(in srgb, var(--color-text) 8%, var(--color-background));
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.own .bubble,
+.bubble.own {
+  border-radius: 18px;
+  border-end-end-radius: 4px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.on-its-way {
+  align-self: flex-end;
+  max-inline-size: 85%;
+  opacity: 0.7;
+}
+
+small {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.typing {
+  display: grid;
+  gap: var(--space);
+  margin: 0;
+
+  .bubble {
+    display: flex;
+    gap: 5px;
+    padding-block: calc(var(--space) * 3.5);
+  }
+
+  i {
+    inline-size: 7px;
+    block-size: 7px;
+    border-radius: 50%;
+    background: var(--color-text-muted);
+    animation: bounces 1.2s ease-in-out infinite;
+  }
+
+  i:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+
+  i:nth-child(3) {
+    animation-delay: 0.3s;
+  }
+}
+
+.new {
+  animation: arrives var(--motion) var(--ease-out);
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@keyframes arrives {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+
+@keyframes bounces {
+  30% {
+    transform: translateY(-5px);
+  }
+  60% {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .new,
+  .typing i {
+    animation: none;
+  }
+}

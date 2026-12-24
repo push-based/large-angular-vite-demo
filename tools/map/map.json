@@ -428,7 +428,7 @@
           "pages": ["checkout", "guest checkout", "confirmation"],
           "widgets": ["order summary", "express checkout"],
           "uses": ["payments", "taxes"],
-          "entities": ["order", "address", "listing"],
+          "entities": ["order", "address", "listing", "offer"],
           "needs": ["selling"],
           "core": ["processes"]
         },
@@ -1342,10 +1342,14 @@
           "name": "messages",
           "pages": ["conversations", "conversation", "blocked people"],
           "widgets": ["contact seller", "unread messages", "quick replies"],
+          "parts": ["message thread", "message composer", "offer bubble"],
           "uses": [],
-          "entities": ["conversation"],
+          "entities": ["conversation", "offer", "listing", "seller"],
+          "core": ["session"],
+          "needs": ["localization", "notifications"],
           "designs": {
-            "contact seller": ["form", "chat", "phone number"]
+            "contact seller": ["form", "chat", "phone number"],
+            "unread messages": ["button", "compact"]
           }
         },
         {
@@ -12295,27 +12299,44 @@
     },
     {
       "via": "action",
+      "name": "message.open",
+      "from": "communication/inbox",
+      "to": "communication/messages",
+      "in": "widget-contact-seller"
+    },
+    {
+      "via": "action",
+      "name": "checkout.start",
+      "from": "communication/messages",
+      "to": "purchase/checkout"
+    },
+    {
+      "via": "action",
       "name": "message.start",
       "from": "listing/details",
-      "to": "communication/messages"
+      "to": "communication/messages",
+      "in": "widget-contact-seller"
     },
     {
       "via": "action",
       "name": "message.start",
       "from": "listing/sellers",
-      "to": "communication/messages"
+      "to": "communication/messages",
+      "in": "widget-contact-seller"
     },
     {
       "via": "action",
       "name": "message.start",
       "from": "orders/history",
-      "to": "communication/messages"
+      "to": "communication/messages",
+      "in": "widget-contact-seller"
     },
     {
       "via": "action",
       "name": "message.start",
       "from": "selling/sales",
-      "to": "communication/messages"
+      "to": "communication/messages",
+      "in": "widget-contact-seller"
     },
     {
       "via": "action",
@@ -13083,7 +13104,8 @@
       "via": "action",
       "name": "message.start",
       "from": "customers/timelines",
-      "to": "communication/messages"
+      "to": "communication/messages",
+      "in": "widget-contact-seller"
     },
     {
       "via": "action",
@@ -13495,7 +13517,7 @@
       "purpose": "Reads and changes everything a market has, and decides who may",
       "uses": ["http", "session", "open-market"],
       "core": ["api", "editor", "configuration", "selling"],
-      "entities": ["article", "bid", "guide", "listing", "order", "payment"]
+      "entities": ["article", "bid", "guide", "listing", "offer", "order", "payment"]
     },
     {
       "name": "publishing",

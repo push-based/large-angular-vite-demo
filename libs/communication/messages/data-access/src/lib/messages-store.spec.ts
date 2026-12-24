@@ -5,6 +5,8 @@ import {
   conversationMother,
   provideConversationRepositoryFake,
 } from '@marketplace/entities/conversation/testing';
+import { provideListingRepositoryFake } from '@marketplace/entities/listing/testing';
+import { provideSellerRepositoryFake } from '@marketplace/entities/seller/testing';
 import { MessagesStore } from './messages-store';
 
 describe(MessagesStore, () => {
@@ -48,6 +50,8 @@ describe(MessagesStore, () => {
       providers: [
         provideMarket({ market: 'wheels' }),
         provideConversationRepositoryFake(),
+        provideListingRepositoryFake(),
+        provideSellerRepositoryFake(),
       ],
     });
     return {

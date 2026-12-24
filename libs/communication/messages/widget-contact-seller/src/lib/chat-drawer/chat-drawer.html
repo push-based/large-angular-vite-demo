@@ -1,0 +1,61 @@
+<ds-drawer
+  [open]="isOpen()"
+  [heading]="chat.otherName() ?? ('Messages' | text)"
+  [closeLabel]="'Close' | text"
+  (openChange)="!$event && close()"
+>
+  <div class="inside">
+    <div class="about">
+      @if (chat.listing(); as listing) {
+        <a [coreMarketLink]="'listing/details/' + listing.id">
+          @if (listing.pictures[0]; as picture) {
+            <ds-image [src]="picture.src" alt="" />
+          }
+          <span>
+            <strong>{{ listing | listingTitle }}</strong>
+            <span>{{ listing.price | money }}</span>
+          </span>
+        </a>
+      }
+      @if (hint(); as hours) {
+        <p>
+          <ds-icon name="clock" [size]="14" />
+          {{ 'Usually answers within {hours} hours' | text: { hours } }}
+        </p>
+      }
+    </div>
+    @if (chat.isLooking()) {
+      <ds-loading-state like="row" [count]="3" [label]="'Loading' | text" />
+    } @else if (chat.loaded.error()) {
+      <core-error-message
+        message="We couldn’t load the messages"
+        (retry)="chat.loaded.reload()"
+      />
+    } @else {
+      <communication-message-thread
+        [attr.aria-label]="'Messages' | text"
+        [conversation]="chat.conversation()"
+        [ownId]="chat.ownId()"
+        [offers]="chat.offers()"
+        [typing]="chat.typing()"
+        [sending]="chat.sending()"
+        [busy]="work.isBusy()"
+        (answered)="answer($event.offer, $event.answer)"
+        (paid)="pay($event)"
+      />
+    }
+  </div>
+  <div slot="actions" class="write">
+    @if (work.problem(); as problem) {
+      <ds-alert tone="danger">{{ problem | text }}</ds-alert>
+    }
+    <communication-message-composer
+      [(text)]="written"
+      [suggestions]="suggestions()"
+      [askingPrice]="chat.openToOffers()"
+      [busy]="work.isBusy() || chat.isLooking()"
+      (said)="say($event)"
+      (offered)="offer($event)"
+    />
+  </div>
+</ds-drawer>

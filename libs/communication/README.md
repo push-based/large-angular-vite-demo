@@ -9,6 +9,7 @@ One library with these parts. Import each by its own path, such as `@marketplace
 - [messages/widget-contact-seller](messages/widget-contact-seller/README.md): Talk to people and get help (messages). The "contact seller" widget.
 - [messages/widget-unread-messages](messages/widget-unread-messages/README.md): Talk to people and get help (messages). The "unread messages" widget.
 - [messages/widget-quick-replies](messages/widget-quick-replies/README.md): Talk to people and get help (messages). The "quick replies" widget.
+- [messages/ui](messages/ui/README.md): Talk to people and get help (messages). How it looks.
 - [messages/data-access](messages/data-access/README.md): Talk to people and get help (messages). Loads, keeps and changes it.
 - [messages/testing](messages/testing/README.md): Talk to people and get help (messages). Fakes and sample data for tests.
 - [inbox/feature-shell](inbox/feature-shell/README.md): Talk to people and get help (inbox). The routes.

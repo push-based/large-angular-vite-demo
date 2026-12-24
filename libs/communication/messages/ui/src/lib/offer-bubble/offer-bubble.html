@@ -1,0 +1,69 @@
+@let made = offer();
+<p class="head">
+  <span>{{
+    (made.status === 'countered' ? 'Counter-offer' : 'Offer') | text
+  }}</span>
+  <entity-offer-label [offer]="made" />
+</p>
+<p class="amount">
+  <strong [class.gone]="isOver()">{{ amount() | money }}</strong>
+  @if (made.status === 'countered') {
+    <s>{{ made.amount | money }}</s>
+  }
+</p>
+<p class="asking">
+  {{ 'Asked for {amount}' | text: { amount: (made.askingPrice | money) } }}
+</p>
+@if (isAsking()) {
+  <form (submit)="$event.preventDefault(); counter()">
+    <ds-number-input
+      [value]="asked()"
+      (valueChange)="asked.set($event)"
+      [min]="made.amount.amount + 1"
+      [max]="made.askingPrice.amount"
+      [step]="step()"
+      [label]="'Your price' | text"
+      [decreaseLabel]="'Lower' | text"
+      [increaseLabel]="'Higher' | text"
+    />
+    <button dsButton type="submit" [loading]="busy()">
+      {{ 'Send' | text }}
+    </button>
+  </form>
+} @else if (canAnswer()) {
+  <div class="answers">
+    <button
+      dsButton
+      type="button"
+      [loading]="busy()"
+      (click)="answered.emit({ status: 'accepted' })"
+    >
+      {{ 'Accept' | text }}
+    </button>
+    @if (made.status === 'open') {
+      <button
+        dsButton
+        type="button"
+        variant="secondary"
+        [disabled]="busy()"
+        (click)="isAsking.set(true)"
+      >
+        {{ 'Ask for more' | text }}
+      </button>
+    }
+    <button
+      dsButton
+      type="button"
+      variant="ghost"
+      [disabled]="busy()"
+      (click)="answered.emit({ status: 'declined' })"
+    >
+      {{ 'Decline' | text }}
+    </button>
+  </div>
+} @else if (canPay()) {
+  <button dsButton wide type="button" (click)="paid.emit()">
+    <ds-icon name="check" [size]="18" />
+    {{ 'Pay {amount} now' | text: { amount: (amount() | money) } }}
+  </button>
+}

@@ -46,4 +46,6 @@ import { Conversation } from '@marketplace/entities/conversation/model';
 })
 export class ConversationPageFacts {
   readonly conversation = input.required<Conversation>();
+  /** The name of who whoever looks at it talks to. */
+  readonly other = input.required<string>();
 }

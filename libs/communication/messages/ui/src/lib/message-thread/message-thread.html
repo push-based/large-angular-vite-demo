@@ -1,0 +1,55 @@
+@for (day of days(); track day.day) {
+  <section>
+    <h3>
+      @switch (day.name) {
+        @case ('today') {
+          {{ 'Today' | text }}
+        }
+        @case ('yesterday') {
+          {{ 'Yesterday' | text }}
+        }
+        @default {
+          {{ day.day | date }}
+        }
+      }
+    </h3>
+    <ol>
+      @for (message of day.messages; track message.id) {
+        <li
+          [class.own]="message.isOwn"
+          [class.goes-on]="message.goesOn"
+          [class.new]="message.isOwn ? false : isNew(message.sentAt)"
+        >
+          <span class="visually-hidden">{{ message.authorName }}:</span>
+          @if (message.offerId && offers().get(message.offerId); as offer) {
+            <communication-offer-bubble
+              [offer]="offer"
+              [ownId]="ownId()"
+              [busy]="busy()"
+              (answered)="answered.emit({ offer, answer: $event })"
+              (paid)="paid.emit(offer)"
+            />
+          }
+          <p class="bubble">{{ message.text }}</p>
+          <small>
+            <time [attr.datetime]="message.sentAt">{{
+              clock(message.sentAt)
+            }}</time>
+            @if (message.id === lastOwnId()) {
+              · {{ (isSeen() ? 'Seen' : 'Sent') | text }}
+            }
+          </small>
+        </li>
+      }
+    </ol>
+  </section>
+}
+@if (sending(); as text) {
+  <p class="bubble own new on-its-way">{{ text }}</p>
+}
+@if (typing(); as name) {
+  <p class="typing new" role="status">
+    <span class="bubble" aria-hidden="true"><i></i><i></i><i></i></span>
+    <small>{{ '{name} is typing' | text: { name } }}</small>
+  </p>
+}

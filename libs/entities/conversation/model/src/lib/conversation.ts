@@ -45,4 +45,6 @@ export type ConversationDraft = Omit<
 > & {
   /** Without it, a new one starts as `open`. */
   readonly status?: ConversationStatus;
+  /** Zero, once whoever they were written to has seen them. */
+  readonly unread?: number;
 };

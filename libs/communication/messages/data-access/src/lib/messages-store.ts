@@ -1,13 +1,16 @@
 import {
+  DestroyRef,
   ResourceRef,
   Service,
   Signal,
   computed,
   inject,
   signal,
+  untracked,
 } from '@angular/core';
 import { ListRequest, Page, reloadOn } from '@marketplace/core/api/util';
 import { NextStep } from '@marketplace/core/processes/util';
+import { LiveChanges } from '@marketplace/core/realtime/util';
 import {
   ConversationLoader,
   ConversationRepository,
@@ -15,9 +18,14 @@ import {
 import {
   Conversation,
   ConversationDraft,
+  ConversationMessage,
   ConversationStatus,
   nextConversationStatuses,
 } from '@marketplace/entities/conversation/model';
+import { ListingLoader } from '@marketplace/entities/listing/data-access';
+import { Listing } from '@marketplace/entities/listing/model';
+import { SellerLoader } from '@marketplace/entities/seller/data-access';
+import { Seller } from '@marketplace/entities/seller/model';
 
 /** What can be done here. Others may do more elsewhere. */
 const STEPS: readonly NextStep<ConversationStatus>[] = [
@@ -30,19 +38,26 @@ const STEPS: readonly NextStep<ConversationStatus>[] = [
 @Service()
 export class MessagesStore {
   private readonly conversationsLoader = inject(ConversationLoader);
+  private readonly listingsLoader = inject(ListingLoader);
+  private readonly sellersLoader = inject(SellerLoader);
   private readonly repository = inject(ConversationRepository);
+  private readonly changes = inject(LiveChanges);
   private readonly version = signal(0);
 
-  /** Conversations, a page at a time. Loads again when something changed here, and nothing while there is no request. */
+  /** Conversations, a page at a time. Loads again when something changed here or somebody wrote, and nothing while there is no request. */
   list(
     request: () => ListRequest | undefined = () => ({}),
   ): ResourceRef<Page<Conversation> | undefined> {
     const found = this.conversationsLoader.list(request);
+    this.whenSomebodyWrites(() => found.reload());
     return reloadOn(found, this.version);
   }
 
+  /** Follows what the other one writes. */
   one(id: () => string | undefined): ResourceRef<Conversation | undefined> {
-    return this.conversationsLoader.one(id);
+    const found = this.conversationsLoader.one(id);
+    this.whenSomebodyWrites(() => found.reload(), id);
+    return found;
   }
 
   /** How many there are, such as `count({ status: 'open' })`. */
@@ -74,6 +89,19 @@ export class MessagesStore {
     return conversation;
   }
 
+  /** Adds one more message. The backend signs it, and keeps what was said before. */
+  say(
+    { id, messages }: Conversation,
+    message: ConversationMessage,
+  ): Promise<Conversation> {
+    return this.change(id, { messages: [...messages, message] });
+  }
+
+  /** Whoever they were written to has seen all of them. */
+  read({ id }: Conversation): Promise<Conversation> {
+    return this.change(id, { unread: 0 });
+  }
+
   async change(
     id: string,
     changes: Partial<ConversationDraft>,
@@ -91,5 +119,26 @@ export class MessagesStore {
   /** Lists that are open load again. */
   refresh(): void {
     this.version.update((version) => version + 1);
+  }
+
+  /** What a conversation is about, or could be. */
+  listing(id: () => string | undefined): ResourceRef<Listing | undefined> {
+    return this.listingsLoader.one(id);
+  }
+
+  seller(id: () => string | undefined): ResourceRef<Seller | undefined> {
+    return this.sellersLoader.one(id);
+  }
+
+  private whenSomebodyWrites(
+    heard: () => void,
+    only?: () => string | undefined,
+  ): void {
+    const stop = this.changes.listen(
+      ({ kind, id }) =>
+        kind === 'conversation' && (!only || untracked(only) === id),
+      heard,
+    );
+    inject(DestroyRef).onDestroy(stop);
   }
 }

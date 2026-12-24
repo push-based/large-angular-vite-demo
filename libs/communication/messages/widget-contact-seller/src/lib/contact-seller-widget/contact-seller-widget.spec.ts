@@ -6,6 +6,10 @@ import {
   MessagesSeed,
   provideMessagesFakes,
 } from '@marketplace/communication/messages/testing';
+import {
+  ActionsFake,
+  provideActionsFake,
+} from '@marketplace/core/actions/testing';
 import { fillInForm } from '@marketplace/core/forms/testing';
 import { PlacedWidget, provideWidget } from '@marketplace/core/widgets/util';
 import { ContactSellerWidget } from '../contact-seller-widget/contact-seller-widget';
@@ -38,6 +42,23 @@ describe(ContactSellerWidget, () => {
     expect(screen.queryByText('Your message is on its way')).toBeNull();
   });
 
+  it('opens the conversation with what others often ask', async () => {
+    mountContactSeller({ design: 'chat' });
+
+    await userEvent.click(
+      await screen.findByRole('button', {
+        name: /How long does delivery take/,
+      }),
+    );
+
+    expect(TestBed.inject(ActionsFake).ran()).toEqual([
+      {
+        name: 'message.start',
+        params: { listingId: 'demo:1', text: 'How long does delivery take?' },
+      },
+    ]);
+  });
+
   it('needs a page that is about one', async () => {
     mountContactSeller({ context: {} });
 
@@ -54,6 +75,7 @@ describe(ContactSellerWidget, () => {
       providers: [
         provideWidget({ context: { listingId: 'demo:1' }, ...placed }),
         provideMessagesFakes(seed),
+        provideActionsFake(),
         provideRouter([{ path: '**', children: [] }]),
       ],
     });
