@@ -48,7 +48,7 @@ discovery/saved: favourites strip = collection
 discovery/compare: compare tray = counter
 discovery/trends: trending now = collection, price index = chart
 discovery/events: upcoming events = collection
-search/filters: quick filters = picker
+search/filters: 
 search/map-search: draw an area = map, nearby listings = map, location picker = map
 search/photo-search: photo search button = action
 search/voice-search: voice search button = action
