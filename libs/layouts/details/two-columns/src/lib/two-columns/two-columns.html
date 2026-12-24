@@ -11,7 +11,12 @@
       </section>
     }
     @if (slots()['actions']; as actions) {
-      <div class="actions" role="group" [attr.aria-label]="'Actions' | text">
+      <div
+        class="actions"
+        role="group"
+        [coreOnly]="actions.only"
+        [attr.aria-label]="'Actions' | text"
+      >
         <ng-container [ngTemplateOutlet]="actions.content" />
       </div>
     }
