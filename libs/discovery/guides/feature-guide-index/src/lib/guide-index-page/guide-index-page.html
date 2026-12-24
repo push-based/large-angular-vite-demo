@@ -21,15 +21,13 @@
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
-        <entity-guide-ways [guides]="found.items" link="discovery/guides/guide">
-          <core-arrangement [label]="'Guides' | text">
-            <entity-guide-card
-              *coreEach="let guide of found.items"
-              [guide]="guide"
-              [link]="'discovery/guides/guide/' + guide.id"
-            />
-          </core-arrangement>
-        </entity-guide-ways>
+        <core-arrangement [label]="'Guides' | text">
+          <entity-guide-card
+            *coreEach="let guide of found.items"
+            [guide]="guide"
+            [link]="'discovery/guides/guide/' + guide.id"
+          />
+        </core-arrangement>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"

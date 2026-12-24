@@ -18,7 +18,7 @@ import {
 } from '@marketplace/core/tables/ui';
 import { LoadingState } from '@marketplace/design-system/skeleton';
 import { CategoriesStore } from '@marketplace/discovery/categories/data-access';
-import { CategoryCard, CategoryWays } from '@marketplace/entities/category/ui';
+import { CategoryTile } from '@marketplace/entities/category/ui';
 
 const ORDERS: readonly ListOrder[] = [
   { value: 'position', label: 'Position: lowest first' },
@@ -31,8 +31,7 @@ const ORDERS: readonly ListOrder[] = [
   selector: 'discovery-category-index-page',
   imports: [
     Arrangement,
-    CategoryCard,
-    CategoryWays,
+    CategoryTile,
     Each,
     ErrorMessage,
     ListEmpty,

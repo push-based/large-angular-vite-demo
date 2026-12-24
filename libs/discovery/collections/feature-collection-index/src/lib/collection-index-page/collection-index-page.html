@@ -21,18 +21,13 @@
     @if (list.hasValue()) {
       @let found = list.value();
       @if (found.items.length) {
-        <entity-collection-ways
-          [collections]="found.items"
-          link="discovery/collections/collection"
-        >
-          <core-arrangement [label]="'Collections' | text">
-            <entity-collection-card
-              *coreEach="let collection of found.items"
-              [collection]="collection"
-              [link]="'discovery/collections/collection/' + collection.id"
-            />
-          </core-arrangement>
-        </entity-collection-ways>
+        <core-arrangement small [label]="'Collections' | text">
+          <entity-collection-tile
+            *coreEach="let collection of found.items"
+            [collection]="collection"
+            [link]="'discovery/collections/collection/' + collection.id"
+          />
+        </core-arrangement>
         <core-list-pages
           [count]="address.pageCount(found.total)"
           [page]="address.page()"
@@ -53,7 +48,7 @@
         (retry)="list.reload()"
       />
     } @else {
-      <ds-loading-state like="card" [count]="8" [label]="'Loading' | text" />
+      <ds-loading-state like="tile" [count]="8" [label]="'Loading' | text" />
     }
   </ng-template>
 </core-page-layout>
