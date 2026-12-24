@@ -71,6 +71,14 @@ describe(OfferButtonWidget, () => {
     ).toBeGreaterThan(0);
   });
 
+  it('steps back where another button is the first choice', async () => {
+    mountOfferButton({ options: { look: 'quiet' } });
+
+    const button = await screen.findByRole('button', { name: 'Make an offer' });
+
+    expect(button.dataset['variant']).toBe('secondary');
+  });
+
   function mountOfferButton({
     seed = { listings: [listing] },
     ...placed

@@ -32,6 +32,7 @@ import {
             dsButton
             size="large"
             wide
+            [variant]="options.look === 'quiet' ? 'secondary' : 'primary'"
             [loading]="working.isBusy()"
             (click)="press()"
           >
@@ -48,7 +49,7 @@ import {
     }
     .view {
       display: block;
-      max-inline-size: 28rem;
+      max-inline-size: 30rem;
     }
     p {
       margin: calc(var(--space) * 2) 0 0;
