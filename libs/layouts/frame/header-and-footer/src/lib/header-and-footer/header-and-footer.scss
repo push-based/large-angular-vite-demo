@@ -158,23 +158,28 @@ footer {
   }
 }
 
-/* Dark and light change places, also for everything somebody puts in here. */
-:host([data-footer='dark']) footer {
+/*
+ * Dark and light change places, also for everything somebody puts in here. The
+ * name of the market gets the room of a poster.
+ */
+:host([data-footer='dark']) {
   --ink: var(--color-text);
   --paper: var(--color-background);
-
-  border: 0;
-  background: var(--ink);
-  color: color-mix(in srgb, var(--paper) 72%, var(--ink));
 }
 
-:host([data-footer='dark']) footer > * {
+:host([data-footer='dark']) footer {
+  --footer-about: 1 0 100%;
+  --footer-name: clamp(3rem, 12vw, 13rem);
   --color-text: var(--paper);
   --color-text-muted: color-mix(in srgb, var(--paper) 72%, var(--ink));
   --color-background: var(--ink);
   --color-surface: color-mix(in srgb, var(--paper) 10%, var(--ink));
   --color-border: color-mix(in srgb, var(--paper) 28%, var(--ink));
   --color-focus: var(--paper);
+
+  border: 0;
+  background: var(--ink);
+  color: var(--color-text-muted);
 }
 
 @media (width >= 48rem) {
