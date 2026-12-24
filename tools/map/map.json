@@ -12079,7 +12079,7 @@
       "group": "live",
       "purpose": "One live connection to the backend",
       "libraries": ["data-access", "util", "testing"],
-      "uses": ["api", "session"]
+      "uses": ["api", "session", "configuration"]
     },
     {
       "name": "offline",
@@ -13495,7 +13495,7 @@
       "purpose": "Reads and changes everything a market has, and decides who may",
       "uses": ["http", "session", "open-market"],
       "core": ["api", "editor", "configuration", "selling"],
-      "entities": ["article", "guide", "listing", "order", "payment"]
+      "entities": ["article", "bid", "guide", "listing", "order", "payment"]
     },
     {
       "name": "publishing",
@@ -13521,7 +13521,14 @@
       "name": "live",
       "purpose": "Tells people what happens while they are here, or writes to them",
       "uses": ["session", "open-market", "entities"],
-      "core": ["configuration", "notifications"]
+      "core": ["configuration", "notifications", "realtime"]
+    },
+    {
+      "name": "made-up-people",
+      "purpose": "Bid, buy, make offers and answer while somebody tries the demo",
+      "uses": ["session", "open-market", "entities", "live"],
+      "core": ["configuration", "realtime"],
+      "entities": ["bid", "conversation", "listing", "offer", "order"]
     },
     {
       "name": "requests",

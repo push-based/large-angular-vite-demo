@@ -469,6 +469,8 @@ export function planLibraries() {
         at(name, 'contract'),
         core('api', 'util'),
         core('configuration', 'util'),
+        // What others change while somebody looks at it.
+        core('realtime', 'util'),
         // What somebody looked at is kept only if they agreed.
         ...(name === 'listing' ? [core('consent', 'util')] : []),
       ],
@@ -1065,8 +1067,10 @@ export function planLibraries() {
         ...(sends('action', 'to')
           ? [core('actions', 'util'), core('navigation', 'util')]
           : []),
-        // What can be done next with one of these.
-        ...(domain.entities.length ? [core('processes', 'util')] : []),
+        // What can be done next with one of these, and what others do with them.
+        ...(domain.entities.length
+          ? [core('processes', 'util'), core('realtime', 'util')]
+          : []),
         ...(REMEMBERS.includes(`${area.name}/${domain.name}`)
           ? [core('storage', 'util'), core('consent', 'util')]
           : []),
