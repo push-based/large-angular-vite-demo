@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { mergeConfiguration } from '@marketplace/core/configuration/util';
