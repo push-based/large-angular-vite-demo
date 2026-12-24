@@ -1,4 +1,10 @@
-<entity-listing-picture [listing]="listing()" ratio="1" plain />
+<entity-listing-picture
+  [listing]="listing()"
+  [turned]="pointing.effect() === 'second-image'"
+  ratio="1"
+  plain
+/>
+<div class="buttons"><ng-content select="[slot=actions]" /></div>
 <div class="line">
   <div class="title">
     @if (link(); as path) {

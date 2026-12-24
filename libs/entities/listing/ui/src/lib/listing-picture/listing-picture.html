@@ -1,8 +1,29 @@
-<ds-image
-  [ratio]="ratio()"
-  [src]="listing().pictures[0]?.src"
-  [alt]="listing().pictures[0]?.alt ?? ''"
-/>
+<div
+  class="frame"
+  [interactionSharedPicture]="listing().id"
+  [style.background]="backdrop()"
+>
+  <ds-image
+    [ratio]="ratio()"
+    [src]="first()?.src"
+    [srcset]="srcsetOf(first())"
+    [sizes]="sizes()"
+    [alt]="first()?.alt ?? ''"
+    [fit]="first()?.isCutOut ? 'contain' : 'cover'"
+  />
+  @if (second(); as other) {
+    <ds-image
+      class="second"
+      alt=""
+      [class.shown]="turned()"
+      [style.background]="backdrop()"
+      [src]="other.src"
+      [srcset]="srcsetOf(other)"
+      [sizes]="sizes()"
+      [fit]="other.isCutOut ? 'contain' : 'cover'"
+    />
+  }
+</div>
 @if (!plain()) {
   <span class="notes">
     @if (listing().sponsored) {
