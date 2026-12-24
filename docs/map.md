@@ -48,7 +48,7 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | [`advertising`](#advertising)                               | Selling              |        5 |        7 |        6 |         1 |        29 |         37 |
 | [`services`](#services)                                     | For everyone         |        8 |       15 |        9 |         1 |        64 |         94 |
 | [`account`](#account)                                       | For everyone         |       10 |       24 |       10 |         1 |        69 |        116 |
-| [`communication`](#communication)                           | For everyone         |        8 |       15 |       12 |         1 |        50 |         78 |
+| [`communication`](#communication)                           | For everyone         |        8 |       15 |       12 |         1 |        51 |         82 |
 | [`community`](#community)                                   | For everyone         |        5 |       12 |        5 |         1 |        32 |         53 |
 | [`blocks`](#blocks)                                         | For everyone         |       15 |        0 |       55 |         1 |        86 |         88 |
 | [`product`](#product)                                       | For everyone         |       25 |       31 |       92 |        27 |       190 |        267 |
@@ -120,22 +120,22 @@ The groups only sort the areas by activity. They aren't kinds of user: the same 
 | Design system                                               |                      |          |          |          |         1 |        94 |        282 |
 | Toolkit                                                     |                      |          |          |          |         1 |        14 |            |
 | Shell                                                       |                      |          |          |          |         1 |        10 |         11 |
-| Server                                                      |                      |          |          |          |         1 |        34 |            |
-| **Total**                                                   |                      | **1060** | **3072** | **1021** |   **707** | **7,611** | **16,860** |
+| Server                                                      |                      |          |          |          |         1 |        35 |            |
+| **Total**                                                   |                      | **1060** | **3072** | **1021** |   **707** | **7,613** | **16,864** |
 
-The parts import each other 114,217 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
+The parts import each other 115,298 times, before counting the design system and toolkit. [Decision 28](decisions/0028-one-library-per-area.md) explains what is one library, and [Components](components.md) how the last column is counted.
 
 | Type           | Parts | Holds                                                                            |
 | -------------- | ----: | -------------------------------------------------------------------------------- |
 | `feature`      |  2830 | A page opened by a route, or a few that always change together                   |
 | `widget`       |  1021 | A self-contained piece that a layout can place on any page                       |
-| `ui`           |   386 | Presentational components                                                        |
+| `ui`           |   387 | Presentational components                                                        |
 | `data-access`  |   976 | State and API calls                                                              |
 | `testing`      |   952 | Fakes and sample data for the tests of other parts                               |
 | `shell`        |   830 | A domain's routes, and how the app gives them an address                         |
 | `registration` |    76 | The names of what an area has, and where to load it                              |
 | `util`         |   225 | Types and plain functions                                                        |
-| `server`       |   202 | Runs on the server only: its own parts, what an area does there, and the sources |
+| `server`       |   203 | Runs on the server only: its own parts, what an area does there, and the sources |
 | `contract`     |   113 | What the app needs from a source, as an interface                                |
 
 ## Inside a domain

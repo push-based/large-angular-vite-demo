@@ -169,14 +169,14 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 | `client`             | platform, records                                                                                                                                                                                                                                                                                                                                                                                      |
 | `market`             | studio, analytics, operations, platform, contract-pricing, commissions, seller-relations, cross-border, treasury, records                                                                                                                                                                                                                                                                              |
 | `category`           | discovery, search, selling, insights, blocks, studio, analytics, sourcing, seller-success, catalog-ops, commissions, seller-relations, personalization, merchandising, returns-center, cross-border, planning, quality, records                                                                                                                                                                        |
-| `seller`             | discovery, listing, selling, advertising, blocks, analytics, operations, seller-success, trust-safety, commissions, seller-relations, records                                                                                                                                                                                                                                                          |
-| `listing`            | discovery, search, listing, purchase, orders, selling, insights, advertising, services, blocks, product, stores, business, repairs, saleroom, marketing, developers, live, studio, operations, procurement, contract-pricing, seller-success, catalog-ops, trust-safety, commissions, personalization, merchandising, cross-border, sustainability, records                                            |
+| `seller`             | discovery, listing, selling, advertising, communication, blocks, analytics, operations, seller-success, trust-safety, commissions, seller-relations, records                                                                                                                                                                                                                                           |
+| `listing`            | discovery, search, listing, purchase, orders, selling, insights, advertising, services, communication, blocks, product, stores, business, repairs, saleroom, marketing, developers, live, studio, operations, procurement, contract-pricing, seller-success, catalog-ops, trust-safety, commissions, personalization, merchandising, cross-border, sustainability, records                             |
 | `collection`         | discovery, blocks, business, merchandising, records                                                                                                                                                                                                                                                                                                                                                    |
 | `guide`              | discovery, communication, community, blocks, records                                                                                                                                                                                                                                                                                                                                                   |
 | `review`             | listing, selling, blocks, trust-safety, field-service, records                                                                                                                                                                                                                                                                                                                                         |
 | `question`           | listing, community, live, records                                                                                                                                                                                                                                                                                                                                                                      |
 | `booking`            | listing, purchase, services, product, stores, learning, rentals, facilities, field-service, records                                                                                                                                                                                                                                                                                                    |
-| `offer`              | purchase, selling, saleroom, records                                                                                                                                                                                                                                                                                                                                                                   |
+| `offer`              | purchase, selling, communication, saleroom, records                                                                                                                                                                                                                                                                                                                                                    |
 | `bid`                | purchase, saleroom, sourcing, records                                                                                                                                                                                                                                                                                                                                                                  |
 | `order`              | purchase, orders, selling, insights, account, warehouse, stores, customers, business, studio, analytics, operations, procurement, quoting, seller-success, wholesale, integrations, rules-engine, rewards, fulfilment, returns-center, sustainability, field-service, records                                                                                                                          |
 | `shipment`           | orders, selling, warehouse, fleet, operations, procurement, recurring, fulfilment, returns-center, shipping-desk, cross-border, quality, sustainability, records                                                                                                                                                                                                                                       |
@@ -272,13 +272,13 @@ The chart leaves out `user`, `price`, `address`, `media-asset`, which many other
 
 ## What a change reaches
 
-How many of the 7,611 parts depend on these, directly or through others. The app depends on all of them, so it isn't counted. `nx affected` goes by whole libraries, so it tests more than that.
+How many of the 7,613 parts depend on these, directly or through others. The app depends on all of them, so it isn't counted. `nx affected` goes by whole libraries, so it tests more than that.
 
 | Library                                 | Depended on by |
 | --------------------------------------- | -------------: |
-| `core/api/data-access`                  |          5,055 |
-| `core/session/data-access`              |          5,047 |
-| `entities/listing/ui`                   |          1,698 |
+| `core/api/data-access`                  |          5,059 |
+| `core/session/data-access`              |          5,051 |
+| `entities/listing/ui`                   |          1,706 |
 | `core/reporting/ui`                     |            234 |
 | `entities/order/data-access`            |            537 |
 | `purchase/bag/data-access`              |              8 |
@@ -357,6 +357,8 @@ How many of the 7,611 parts depend on these, directly or through others. The app
 | compare.add        | `listing/details`         | `discovery/compare`           |
 | offer.start        | `listing/details`         | `purchase/offers`             |
 | checkout.start     | `purchase/offers`         | `purchase/checkout`           |
+| message.open       | `communication/inbox`     | `communication/messages`      |
+| checkout.start     | `communication/messages`  | `purchase/checkout`           |
 | message.start      | `listing/details`         | `communication/messages`      |
 | message.start      | `listing/sellers`         | `communication/messages`      |
 | message.start      | `orders/history`          | `communication/messages`      |
@@ -424,6 +426,7 @@ How many of the 7,611 parts depend on these, directly or through others. The app
 | identity.submitted       | `account/verification`          | `operations/verification-queue` |
 | identity.approved        | `operations/verification-queue` | `account/verification`          |
 | review.posted            | `listing/reviews`               | `selling/reputation`            |
+| message.received         | `communication/messages`        | `communication/inbox`           |
 | question.asked           | `listing/questions`             | `communication/inbox`           |
 | market.published         | `studio/publishing`             | `operations/audit`              |
 | market.announcement      | `studio/broadcasts`             | `communication/announcements`   |

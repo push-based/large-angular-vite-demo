@@ -139,7 +139,7 @@ account/privacy: consent banner = notice
 account/loyalty: points balance = goal, reward offer = spotlight
 account/organizations: company switcher = picker
 account/referrals: referral banner = notice
-communication/messages: unread messages = counter, quick replies = tags
+communication/messages: quick replies = tags
 communication/inbox: latest notifications = collection
 communication/announcements: announcement bar = notice
 communication/help: help search = check, suggested articles = collection

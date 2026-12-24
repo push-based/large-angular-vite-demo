@@ -7,14 +7,14 @@ This is the plan the libraries are generated from. The numbers come from [`tools
 | Where                   | Components | How it is counted                                                                                 |
 | ----------------------- | ---------: | ------------------------------------------------------------------------------------------------- |
 | Pages                   |     12,798 | 3072 pages, 4.2 parts each on average, depending on whether it is a list, a form or a detail page |
-| Widget designs          |      1,145 | 104 of the 1021 widgets have several designs to choose from, the others have one                  |
-| Shared parts of domains |        135 | What several pages and widgets of a domain show, where there is any                               |
+| Widget designs          |      1,146 | 105 of the 1021 widgets have several designs to choose from, the others have one                  |
+| Shared parts of domains |        138 | What several pages and widgets of a domain show, where there is any                               |
 | Fields                  |        238 | 34 types, shown in 7 places                                                                       |
 | Layouts                 |        119 | 62 frames, page templates and arrangements, each with a loading state                             |
 | Entities                |       2002 | 2 views each, and more where a page shows them                                                    |
 | Design system           |        282 | 94 components with 2 inner parts each                                                             |
 | Core                    |        122 | 32 chart parts, 16 printed documents and others                                                   |
-| **Total**               | **16,860** |                                                                                                   |
+| **Total**               | **16,864** |                                                                                                   |
 
 <!-- /map -->
 
@@ -106,6 +106,7 @@ Ads are ordinary widgets in `blocks/ads`. `advertising` decides which campaign f
 | bid box                | `purchase/auctions`         | simple, live, sealed                          |
 | sponsored listings     | `advertising/boosts`        | in a grid, carousel                           |
 | contact seller         | `communication/messages`    | form, chat, phone number                      |
+| unread messages        | `communication/messages`    | button, compact                               |
 | story strip            | `community/stories`         | circles, cards                                |
 | dated log              | `product/records`           | timeline, table                               |
 | class label            | `product/scales`            | ladder, badges                                |
@@ -137,7 +138,7 @@ Most widgets belong to one of 37 families, by what they show. The parts they hav
 | stat       | a number, and how it moves                    | one                    |      15 |
 | chart      | numbers over time                             | one                    |      44 |
 | ranking    | who or what comes first                       | one                    |     247 |
-| counter    | how much waits for somebody                   | one                    |       4 |
+| counter    | how much waits for somebody                   | one                    |       3 |
 | goal       | how far it is to the end                      | one                    |      98 |
 | match      | a score, and what it is made of               | one                    |      13 |
 | scale      | where something stands on a scale             | steps, dial            |       8 |
