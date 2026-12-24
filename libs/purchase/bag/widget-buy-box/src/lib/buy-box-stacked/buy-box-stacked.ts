@@ -4,6 +4,7 @@ import { Button } from '@marketplace/design-system/button';
 import { Icon } from '@marketplace/design-system/icon';
 import { NumberInput } from '@marketplace/design-system/number-input';
 import { Listing, listingPrice } from '@marketplace/entities/listing/model';
+import { ListingTitlePipe } from '@marketplace/entities/listing/ui';
 import { PriceLabel } from '@marketplace/entities/price/ui';
 import { Adding } from '@marketplace/interactions/adding-to-the-bag';
 import { BuyBoxOptions } from '../buy-box-options';
@@ -11,11 +12,20 @@ import { BuyBoxWay } from '../buy-box-way';
 
 /**
  * A box with the price, how many, and a wide button. Or plain: only the last
- * two, for a page that says the rest right above.
+ * two, for a page that says the rest right above. In a bar at the bottom of the
+ * window that becomes one line, with the name and the price again.
  */
 @Component({
   selector: 'purchase-buy-box-stacked',
-  imports: [Adding, Button, Icon, NumberInput, PriceLabel, TextPipe],
+  imports: [
+    Adding,
+    Button,
+    Icon,
+    ListingTitlePipe,
+    NumberInput,
+    PriceLabel,
+    TextPipe,
+  ],
   templateUrl: './buy-box-stacked.html',
   styles: `
     :host {
@@ -27,19 +37,39 @@ import { BuyBoxWay } from '../buy-box-way';
       background: var(--color-surface);
     }
     :host(.plain) {
+      display: var(--bar-row, grid);
+      align-items: center;
       padding: 0;
       border: 0;
       background: none;
+    }
+    .words {
+      display: var(--bar-only, none);
+      flex: 1;
+      min-inline-size: 0;
+    }
+    .words strong {
+      display: block;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    :host(.plain) .go {
+      flex: none;
+      inline-size: auto;
     }
     .price {
       font-size: 1.5rem;
     }
     .many {
-      display: flex;
+      display: var(--bar-rest, flex);
       flex-wrap: wrap;
       align-items: center;
       gap: calc(var(--space) * 3);
       color: var(--color-text-muted);
+    }
+    .note {
+      display: var(--bar-rest, block);
     }
     p {
       margin: 0;
