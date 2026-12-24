@@ -19,6 +19,8 @@
   color: var(--color-background);
 }
 h2 {
+  position: relative;
+  z-index: 1;
   margin: 0;
   font: 800 clamp(2rem, 1rem + 5cqi, 5rem) / 0.98 var(--font-heading);
   letter-spacing: -0.035em;
@@ -27,6 +29,11 @@ h2 {
 .thing {
   display: block;
   border-radius: var(--radius);
+}
+/* Larger than its link, whose outline stays in sight. */
+.thing > * {
+  inline-size: calc(100% * var(--larger, 1));
+  margin: calc(-50% * (var(--larger, 1) - 1));
 }
 .thing:focus-visible {
   outline: 2px solid var(--color-background);
@@ -85,7 +92,9 @@ p {
     align-self: center;
     justify-self: center;
     /* The sides of the sheet are empty. */
-    inline-size: min(128%, 62svh);
+    --larger: 1.28;
+
+    inline-size: min(100%, 48svh);
   }
   ol {
     /* All in the same place, as high as the longest. */
@@ -127,7 +136,9 @@ p {
       grid-template-rows: auto minmax(0, 1fr);
     }
     .thing {
-      inline-size: min(100%, 84svh);
+      --larger: 1.5;
+
+      inline-size: min(67%, 56svh);
     }
     li strong {
       font-size: 1.75rem;

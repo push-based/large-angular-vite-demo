@@ -45,7 +45,7 @@
 }
 .thing {
   grid-area: 1 / 1;
-  inline-size: min(112cqi, 40rem);
+  inline-size: min(80cqi, 28.5rem);
   translate: calc(var(--x) * 14px) calc(var(--y) * 8px);
   rotate: -7deg;
   transition:
@@ -53,6 +53,11 @@
     rotate calc(var(--motion) * 2.6) var(--ease-out),
     scale calc(var(--motion) * 2.6) var(--ease-out),
     opacity calc(var(--motion) * 1.2);
+}
+/* It may run over the edge. The link stays whole, and so does its outline. */
+.thing > * {
+  inline-size: 140%;
+  margin: -20%;
 }
 .thing[data-place='next'] {
   opacity: 0;
@@ -188,7 +193,7 @@ h1 {
     min-block-size: 0;
   }
   .thing {
-    inline-size: min(60cqi, 74rem, 88svh);
+    inline-size: min(43cqi, 53rem, 63svh);
   }
   .behind {
     inset-block-start: 48%;
