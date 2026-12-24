@@ -11,10 +11,10 @@ import { injectWidget } from '@marketplace/core/widgets/util';
 import { Button } from '@marketplace/design-system/button';
 import { EmptyState } from '@marketplace/design-system/empty-state';
 import { LoadingState } from '@marketplace/design-system/skeleton';
-import { ListingLoader } from '@marketplace/entities/listing/data-access';
 import { Listing } from '@marketplace/entities/listing/model';
 import { ListingCollection } from '@marketplace/entities/listing/ui';
 import { LoadingMore } from '@marketplace/interactions/loading-more';
+import { ResultsStore } from '@marketplace/search/results/data-access';
 import {
   ResultGridOptions,
   readResultGridOptions,
@@ -68,8 +68,7 @@ export class ResultGridWidget {
   protected readonly like = LIKE[this.design];
 
   constructor() {
-    // Who opens one of these sees it at once.
-    const listings = inject(ListingLoader);
-    effect(() => listings.remember(this.search.shown().items));
+    const results = inject(ResultsStore);
+    effect(() => results.remember(this.search.shown().items));
   }
 }
