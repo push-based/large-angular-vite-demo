@@ -4,7 +4,8 @@ import { Item, MarketData, OpenMarket } from '@marketplace/server/open-market';
 import { LiveHub } from './live-hub';
 import { writeTo } from './write-to-people';
 
-interface Told extends Pick<NewNotification, 'topic' | 'text' | 'tone'> {
+interface Told
+  extends Pick<NewNotification, 'topic' | 'text' | 'tone' | 'values'> {
   /** A button. `about` is what the action calls the id of the thing. */
   readonly action?: {
     readonly label: string;
@@ -139,7 +140,15 @@ export async function tellPeople(
   };
 
   if (kind === 'conversation') {
-    const told = { topic: 'message.received', text: 'You have a new message' };
+    const said = newMessage(item, before);
+    // Read, archived or blocked: nothing to hear.
+    if (!said) return;
+    const told: Told = {
+      topic: 'message.received',
+      text: '{name}: {text}',
+      values: { name: String(said['authorName']), text: shorten(said['text']) },
+      action: { label: 'Reply', name: 'message.open', about: 'conversationId' },
+    };
     await Promise.all([
       tell(item['startedById'], told),
       tell(item['withId'], told),
@@ -168,6 +177,20 @@ export async function tellPeople(
   await tell(item[MAKERS[kind] ?? ''], told);
   if (item['status'] === 'cancelled')
     await tell(await sellerBehind(data, item), told);
+}
+
+const LONGEST = 90;
+
+function newMessage(item: Item, before?: Item): Item | undefined {
+  const [now, then] = [item, before].map((one) =>
+    Array.isArray(one?.['messages']) ? (one['messages'] as Item[]) : [],
+  );
+  return now.length > then.length ? now.at(-1) : undefined;
+}
+
+function shorten(text: unknown): string {
+  const all = String(text);
+  return all.length > LONGEST ? `${all.slice(0, LONGEST - 1).trimEnd()}…` : all;
 }
 
 /** Who has to do something, by where a sale stands. Otherwise it is the seller. */
@@ -206,7 +229,11 @@ export async function tellPerson(
   else await writeTo(personId, message, market);
 }
 
-async function sellerBehind(data: MarketData, about: Item): Promise<unknown> {
+/** The person who sells what this is about. */
+export async function sellerBehind(
+  data: MarketData,
+  about: Item,
+): Promise<unknown> {
   const item =
     typeof about['orderId'] === 'string'
       ? await data.findOne('order', about['orderId'])

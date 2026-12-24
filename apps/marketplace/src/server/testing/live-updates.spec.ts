@@ -34,7 +34,39 @@ describe('liveRoutes', () => {
     await expect.poll(isOver).toBe(true);
   });
 
-  it('asks visitors not to come back', async () => {
+  it('tells every visitor of a market that a lot has a new bid', async () => {
+    const { server, listen } = await setup();
+    const [here, elsewhere] = [
+      await listen('nobody', 'sneakers'),
+      await listen('nobody', 'other'),
+    ];
+    const ada = await server.signedIn('ada');
+
+    await ada.post('/api/markets/sneakers/bids', {
+      listingId: 'demo:1',
+      amount: { amount: 90, currency: 'EUR' },
+    });
+
+    await expect.poll(here.read).toContain('event: changed\n');
+    expect(here.read()).toContain('"kind":"bid"');
+    // Only which one: who bid, and how much, is up to the page to ask.
+    expect(here.read()).not.toContain('amount');
+    expect(elsewhere.read()).not.toContain('changed');
+  });
+
+  it('tells nobody else about an offer', async () => {
+    const { server, listen } = await setup();
+    const visitor = await listen('nobody', 'sneakers');
+    const { read } = await listen('ben', 'sneakers');
+    const ada = await server.signedIn('ada');
+
+    await ada.post('/api/markets/sneakers/offers', { listingId: 'demo:1' });
+
+    await expect.poll(read).toContain('"kind":"offer"');
+    expect(visitor.read()).not.toContain('offer');
+  });
+
+  it('asks visitors who look at no market not to come back', async () => {
     const { server } = await setup();
 
     expect((await server.visitor().get('/api/events')).statusCode).toBe(204);
@@ -54,6 +86,7 @@ async function setup() {
       ],
       seller: [sellerMother.build({ id: 'demo:kicks', userId: 'demo:ben' })],
       offer: [],
+      bid: [],
     },
   });
   await server.app.listen({ port: 0, host: '127.0.0.1' });
@@ -61,11 +94,13 @@ async function setup() {
 
   return {
     server,
-    listen: async (name: 'ada' | 'ben') => {
-      const client = await server.signedIn(name);
-      const response = await fetch(`http://127.0.0.1:${port}/api/events`, {
-        headers: { cookie: `session=${client.cookies['session']}` },
-      });
+    listen: async (name: 'ada' | 'ben' | 'nobody', market?: string) => {
+      const client =
+        name === 'nobody' ? server.visitor() : await server.signedIn(name);
+      const response = await fetch(
+        `http://127.0.0.1:${port}/api/events${market ? `?market=${market}` : ''}`,
+        { headers: { cookie: `session=${client.cookies['session']}` } },
+      );
       let text = '';
       let isOver = false;
       const reading = async () => {

@@ -17,6 +17,7 @@
     "@marketplace/core/maps": "0.0.1",
     "@marketplace/core/media": "0.0.1",
     "@marketplace/core/notifications": "0.0.1",
+    "@marketplace/core/realtime": "0.0.1",
     "@marketplace/core/reporting": "0.0.1",
     "@marketplace/core/search": "0.0.1",
     "@marketplace/core/selling": "0.0.1",

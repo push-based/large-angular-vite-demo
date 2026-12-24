@@ -10,6 +10,7 @@ import {
   LiveHub,
   liveRoutes,
   remindAboutSale,
+  tellEverybody,
   tellPeople,
   tellPerson,
 } from '@marketplace/server/live';
@@ -138,9 +139,9 @@ export const api: FastifyPluginAsync<ApiOptions> = async (
     app.log.error(error, what),
   );
   const onChange = announceChanges({
-    tell: (change) => {
+    tell: async (change) => {
       listeners.tell(change);
-      return tellPeople(hub, change);
+      await Promise.all([tellPeople(hub, change), tellEverybody(hub, change)]);
     },
     log: app.log,
   });
