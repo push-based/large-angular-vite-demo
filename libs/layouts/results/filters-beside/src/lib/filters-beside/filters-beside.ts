@@ -17,6 +17,7 @@ import { FILTERS_BESIDE_OPTIONS } from '../filters-beside-options';
   templateUrl: './filters-beside.html',
   styleUrl: './filters-beside.scss',
   host: {
+    '[attr.data-summary]': 'options().summary',
     '[attr.data-side]': 'options().side',
     '[class.folded]': '!filtersOpen()',
   },
