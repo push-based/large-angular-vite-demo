@@ -11,6 +11,15 @@
  */
 export * from './lib/parts';
 export { car } from './lib/car';
+export {
+  art,
+  electronics,
+  fashion,
+  homeDecor,
+  kitchen,
+  sportToy,
+  tool,
+} from './lib/everyday';
 export { farmImplement } from './lib/farm-implement';
 export { furniture } from './lib/furniture';
 export { grocery } from './lib/grocery';
