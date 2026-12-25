@@ -119,7 +119,7 @@ It is a marketplace that can sell anything. One build runs 12 made-up markets, f
 
 **Why build one?** Code of real companies can't be published, open source Angular apps are much smaller, and apps generated for benchmarks don't look like something people work on. So this one follows the structure of a large company's codebase, with [layers](docs/architecture.md), lint rules that enforce them and real behavior behind the pages.
 
-**It was made big on purpose.** Much of the code [is generated](tools/generate/README.md) from [a plan](docs/map.md), and about 1,100 components are copies of another one. We [added features](docs/growth.md) until the CLI took minutes to build it. Everything in it is made up, and it isn't a product: see [known gaps](docs/known-gaps.md).
+**It was made big on purpose.** All of it is in this repository at one size, so there is nothing to generate or set up first. We [added features](docs/growth.md) until the CLI took minutes to build it. A script wrote much of the code from [a plan](docs/map.md), and about 1,100 components are copies of another one. Everything in it is made up, and it isn't a product: see [known gaps](docs/known-gaps.md).
 
 ## Find your way around
 
@@ -132,7 +132,6 @@ libs/shell/           What stands around the pages: header, menu, footer
 libs/design-system/   Buttons, dialogs, tables, ...
 libs/sources/         Where the data comes from, only for the server
 tools/measure/        The scripts behind the numbers above
-tools/generate/       What writes the generated code
 docs/                 How it is structured, and why
 ```
 
