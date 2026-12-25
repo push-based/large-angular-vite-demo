@@ -11,7 +11,7 @@ Both use Vite with vite-plugin-ngp: [Migrating to Vite](migrating-to-vite.md) sa
 
 ## How long everything takes
 
-Measured on December 23, 2026, with 162 libraries, about 617,000 lines and 10,800 tests, on a laptop with 16 cores and a virus scanner. Nothing is cached unless it says so.
+From source or every library first? Measured on December 23, 2026, before the app grew to 707 libraries: it had 162 then, about 617,000 lines and 10,800 tests. On a laptop with 16 cores and a virus scanner. Nothing is cached unless it says so. The comparison of the Angular CLI with Vite is [below](#the-angular-cli-against-vite).
 
 |                          | From source                  | Libraries first |
 | ------------------------ | ---------------------------- | --------------- |
@@ -24,7 +24,9 @@ Measured on December 23, 2026, with 162 libraries, about 617,000 lines and 10,80
 
 Lint takes 28 s and the tests take 6 min 41 s, both with nothing cached. These are single runs, except for the build from source. The edits only added a comment. A change to a public type that many use takes longer with libraries first, because everything that uses it is built again.
 
-The Angular CLI (`build-legacy`, `serve-legacy`, `test-legacy`) against Vite, on December 24, 2026 with 707 libraries. The laptop has 16 cores and 64 GB, a CI machine 4 cores and 16 GB. These are the middle of 3 rounds on the laptop, and of 5 on CI, or 3 for all tests:
+### The Angular CLI against Vite
+
+The Angular CLI (`build-legacy`, `serve-legacy`, `test-legacy`) and Vite, on December 24, 2026 with 707 libraries. The laptop has 16 cores and 64 GB, a CI machine 4 cores and 16 GB. These are the middle of 3 rounds on the laptop, and of 5 on CI, or 3 for all tests:
 
 |                                       | CLI, laptop | Vite, laptop | CLI, CI | Vite, CI |
 | ------------------------------------- | ----------: | -----------: | ------: | -------: |

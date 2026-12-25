@@ -37,7 +37,7 @@ Arrows are imports. A layer may import itself and every layer below it, never on
 
 ## Libraries and their parts
 
-**An area is one library**, such as `libs/purchase`. The two largest, `selling` and `studio`, have one per domain instead. An entity, a mechanism of the core and an outside system are one library each. The design system, the toolkit, the fields, the layouts, the interactions, the shell and the server are one each as well. That makes 162, and each is built, tested and linted in one go.
+**An area is one library**, such as `libs/purchase`. The two largest, `selling` and `studio`, have one per domain instead. An entity, a mechanism of the core and an outside system are one library each. The design system, the toolkit, the fields, the layouts, the interactions, the shell and the server are one each as well. That makes 707, and each is built, tested and linted in one go.
 
 **A library has parts**, in folders by domain and then by type, page or widget. Each part has an entry point of its own and is imported by its own path: `@marketplace/purchase/bag/data-access`. So a widget still loads on its own, and a part's `src/index.ts` is all the others see of it. [Decision 28](decisions/0028-one-library-per-area.md) has the reasons and the numbers.
 
